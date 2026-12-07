@@ -2117,7 +2117,7 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
                 background: 'var(--accent-red)', margin: '0 auto 1rem',
                 display: 'flex', alignItems: 'center', justifyContent: 'center'
               }}>
-                <Brain size={26} color="#fff" />
+                <Flame size={26} color="#fff" />
               </div>
               <span className="mono-tag" style={{ color: 'var(--accent-red)', fontWeight: 800, display: 'block', marginBottom: '4px' }}>
                 COMING // FOR THE COMMUNITY
