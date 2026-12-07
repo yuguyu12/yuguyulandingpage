@@ -71,6 +71,11 @@ body.light-theme {
   -webkit-tap-highlight-color: transparent;
 }
 
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);
@@ -79,7 +84,7 @@ body {
   text-rendering: optimizeLegibility;
   line-height: 1.65;
   letter-spacing: -0.011em;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   transition: background-color 0.5s ease;
@@ -303,7 +308,8 @@ body.light-theme .btn-primary {
 
 @media (max-width: 768px) {
   .container {
-    padding: 0 1.25rem;
+    padding: 0 1.1rem;
+    max-width: 100%;
   }
 }
 
@@ -314,7 +320,7 @@ body.light-theme .btn-primary {
 
 @media (max-width: 768px) {
   .section {
-    padding: 5rem 0;
+    padding: 3.5rem 0;
   }
 }
 
@@ -443,22 +449,50 @@ body.light-theme .nav-blur {
 /* ===================== */
 @media (max-width: 768px) {
   h1 {
-    font-size: clamp(2.2rem, 8vw, 3.2rem) !important;
-    word-break: break-word;
+    font-size: clamp(1.95rem, 7.6vw, 2.75rem) !important;
+    overflow-wrap: break-word;
   }
   
   h2 {
-    font-size: clamp(1.75rem, 6vw, 2.5rem) !important;
+    font-size: clamp(1.65rem, 6.2vw, 2.25rem) !important;
+    overflow-wrap: break-word;
+  }
+
+  p {
+    font-size: 0.98rem;
   }
 
   .glass-card {
-    padding: 1.5rem;
+    padding: 1.35rem;
     border-radius: var(--radius-md);
   }
 
+  .label-tag {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.4;
+    font-size: 0.66rem;
+    padding: 0.32rem 0.75rem;
+    text-align: left;
+  }
+
   .btn {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.9rem;
+    padding: 0.75rem 1.4rem;
+    font-size: 0.92rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .matrix-category-tab {
+    padding: 0.6rem 1rem;
+    font-size: 0.82rem;
+  }
+
+  .radar-sweep-beam {
+    width: 240px;
+    height: 240px;
+    margin-top: -120px;
+    margin-left: -120px;
   }
 
   .device-frame {
@@ -477,16 +511,16 @@ body.light-theme .nav-blur {
 /* Extra small screens */
 @media (max-width: 400px) {
   .container {
-    padding: 0 1rem;
+    padding: 0 0.95rem;
   }
   
   h1 {
-    font-size: clamp(1.8rem, 8vw, 2.5rem) !important;
+    font-size: clamp(1.75rem, 7.5vw, 2.3rem) !important;
   }
 
   .btn {
-    padding: 0.7rem 1.2rem;
-    font-size: 0.85rem;
+    padding: 0.7rem 1.15rem;
+    font-size: 0.88rem;
   }
 }
 

@@ -79,7 +79,9 @@ class ErrorBoundary extends React.Component {
 
 // ---- Media Query Hook ----
 const useMediaQuery = (query) => {
-  const [matches, setMatches] = useState(false);
+  const [matches, setMatches] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia(query).matches : false
+  );
   useEffect(() => {
     const media = window.matchMedia(query);
     if (media.matches !== matches) setMatches(media.matches);
@@ -136,7 +138,7 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
       <nav
         className="nav-blur"
         style={{
-          padding: isMobile ? '0.85rem 1.25rem' : '0.85rem 2rem',
+          padding: isMobile ? '0.75rem 1rem' : '0.85rem 2rem',
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
@@ -144,6 +146,8 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
           top: 0,
           left: 0,
           right: 0,
+          width: '100%',
+          maxWidth: '100vw',
           zIndex: 100,
           transition: 'all 0.3s ease',
           boxShadow: scrolled ? '0 10px 30px rgba(0,0,0,0.5)' : 'none'
@@ -154,21 +158,22 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
           href="#/"
           onClick={(e) => { e.preventDefault(); handleNavClick('home'); }}
           style={{
-            fontSize: isMobile ? '1.4rem' : '1.55rem',
+            fontSize: isMobile ? '1.35rem' : '1.55rem',
             fontWeight: '800',
             fontFamily: 'var(--font-logo)',
             letterSpacing: '-0.04em',
             textDecoration: 'none',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px'
+            gap: isMobile ? '6px' : '8px',
+            minWidth: 0
           }}
         >
           <span>
             <span style={{ color: 'var(--text-primary)' }}>Yugu</span>
             <span style={{ color: 'var(--accent-red)' }}>yu</span>
           </span>
-          <span className="mono-tag" style={{ fontSize: '0.6rem', padding: '2px 6px', background: 'var(--bg-tertiary)', borderRadius: '4px', border: '1px solid var(--border-light)' }}>
+          <span className="mono-tag" style={{ fontSize: isMobile ? '0.52rem' : '0.6rem', padding: '2px 6px', background: 'var(--bg-tertiary)', borderRadius: '4px', border: '1px solid var(--border-light)', whiteSpace: 'nowrap' }}>
             BAND + AI COACH
           </span>
         </a>
@@ -380,20 +385,20 @@ const BiometricRadar = ({ isMobile }) => {
         <div className="radar-corner-hud" style={{ bottom: '10px', right: '10px', borderBottom: '2px solid var(--accent-red)', borderRight: '2px solid var(--accent-red)' }} />
 
         {/* Top Console Bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', position: 'relative', zIndex: 10 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', position: 'relative', zIndex: 10, flexWrap: 'wrap', gap: '4px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="pulse-dot" style={{ width: '7px', height: '7px' }} />
-            <span className="mono-tag" style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: '0.68rem' }}>
+            <span className="mono-tag" style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: isMobile ? '0.62rem' : '0.68rem' }}>
               SCREENLESS BAND // CONCEPT PREVIEW
             </span>
           </div>
-          <div className="mono-tag" style={{ fontSize: '0.64rem', color: 'var(--text-tertiary)' }}>
+          <div className="mono-tag" style={{ fontSize: isMobile ? '0.58rem' : '0.64rem', color: 'var(--text-tertiary)' }}>
             TRAINING • SLEEP • RECOVERY
           </div>
         </div>
 
         {/* SVG Canvas Stage */}
-        <div style={{ position: 'relative', width: '100%', height: isMobile ? '300px' : '360px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'relative', width: '100%', height: isMobile ? '265px' : '360px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
 
           {/* Animated 360 Radar Conic Sweep Beam */}
           <div className="radar-sweep-beam" />
@@ -580,80 +585,112 @@ const BiometricRadar = ({ isMobile }) => {
         </div>
       </div>
 
-      {/* Floating Live Telemetry Badge: Recovery */}
-      <motion.div
-        initial={{ opacity: 0, x: 20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.6, duration: 0.7 }}
-        className="glass-card"
-        style={{
-          position: 'absolute',
-          top: '-20px',
-          right: isMobile ? '-10px' : '-24px',
-          padding: '0.85rem 1.25rem',
-          borderRadius: '16px',
-          background: 'rgba(10, 10, 15, 0.88)',
-          backdropFilter: 'blur(16px)',
-          border: `1px solid ${current.recoveryColor}`,
-          boxShadow: '0 12px 30px rgba(0,0,0,0.6)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          zIndex: 20,
-          transition: 'border-color 0.4s ease'
-        }}
-      >
-        <div style={{
-          width: '38px', height: '38px', borderRadius: '50%',
-          background: 'rgba(34, 197, 94, 0.1)', border: `2px solid ${current.recoveryColor}`,
-          display: 'flex', alignItems: 'center', justifyContent: 'center'
-        }}>
-          <Heart size={18} color={current.recoveryColor} />
-        </div>
-        <div>
-          <div className="mono-tag" style={{ fontSize: '0.65rem' }}>AI COACH MODE</div>
-          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: current.recoveryColor, fontFamily: 'var(--font-heading)' }}>
-            {current.recovery} <span style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', fontWeight: 400 }}>{current.recoveryStatus}</span>
+      {/* Floating Live Telemetry Badges (Responsive: stacked grid below console on mobile, floating on desktop) */}
+      <div style={isMobile ? {
+        display: 'grid',
+        gridTemplateColumns: '1fr 1fr',
+        gap: '0.65rem',
+        marginTop: '0.75rem'
+      } : { display: 'contents' }}>
+        {/* Badge 1: Coach Mode */}
+        <motion.div
+          initial={{ opacity: 0, x: isMobile ? 0 : 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.6, duration: 0.7 }}
+          className="glass-card"
+          style={isMobile ? {
+            padding: '0.75rem 0.85rem',
+            borderRadius: '14px',
+            background: 'rgba(10, 10, 15, 0.88)',
+            border: `1px solid ${current.recoveryColor}`,
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            minWidth: 0
+          } : {
+            position: 'absolute',
+            top: '-20px',
+            right: '-24px',
+            padding: '0.85rem 1.25rem',
+            borderRadius: '16px',
+            background: 'rgba(10, 10, 15, 0.88)',
+            backdropFilter: 'blur(16px)',
+            border: `1px solid ${current.recoveryColor}`,
+            boxShadow: '0 12px 30px rgba(0,0,0,0.6)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            zIndex: 20,
+            transition: 'border-color 0.4s ease'
+          }}
+        >
+          <div style={{
+            width: isMobile ? '30px' : '38px', height: isMobile ? '30px' : '38px', borderRadius: '50%',
+            background: 'rgba(34, 197, 94, 0.1)', border: `2px solid ${current.recoveryColor}`,
+            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+          }}>
+            <Heart size={isMobile ? 14 : 18} color={current.recoveryColor} />
           </div>
-        </div>
-      </motion.div>
+          <div style={{ minWidth: 0 }}>
+            <div className="mono-tag" style={{ fontSize: isMobile ? '0.56rem' : '0.65rem' }}>AI COACH MODE</div>
+            <div style={{ fontSize: isMobile ? '0.88rem' : '1.1rem', fontWeight: 700, color: current.recoveryColor, fontFamily: 'var(--font-heading)', lineHeight: 1.2 }}>
+              {current.recovery}{' '}
+              <span style={{ fontSize: isMobile ? '0.64rem' : '0.75rem', color: 'var(--text-secondary)', fontWeight: 400, display: isMobile ? 'block' : 'inline' }}>
+                {current.recoveryStatus}
+              </span>
+            </div>
+          </div>
+        </motion.div>
 
-      {/* Floating Live Telemetry Badge: HRV */}
-      <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: 0.8, duration: 0.7 }}
-        className="glass-card"
-        style={{
-          position: 'absolute',
-          bottom: '-25px',
-          left: isMobile ? '-10px' : '-24px',
-          padding: '0.85rem 1.25rem',
-          borderRadius: '16px',
-          background: 'rgba(10, 10, 15, 0.88)',
-          backdropFilter: 'blur(16px)',
-          border: '1px solid rgba(147, 51, 234, 0.35)',
-          boxShadow: '0 12px 30px rgba(0,0,0,0.6)',
-          display: 'flex',
-          alignItems: 'center',
-          gap: '12px',
-          zIndex: 20
-        }}
-      >
-        <div style={{
-          width: '38px', height: '38px', borderRadius: '50%',
-          background: 'rgba(147, 51, 234, 0.1)', border: '2px solid var(--accent-purple)',
-          display: 'flex', alignItems: 'center', justifyContent: 'center'
-        }}>
-          <Activity size={18} color="var(--accent-purple)" />
-        </div>
-        <div>
-          <div className="mono-tag" style={{ fontSize: '0.65rem' }}>BAND FOCUS</div>
-          <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)' }}>
-            {current.hrv} <span style={{ fontSize: '0.75rem', color: 'var(--accent-red)', fontWeight: 600 }}>{current.hrvDelta}</span>
+        {/* Badge 2: Band Focus */}
+        <motion.div
+          initial={{ opacity: 0, x: isMobile ? 0 : -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ delay: 0.8, duration: 0.7 }}
+          className="glass-card"
+          style={isMobile ? {
+            padding: '0.75rem 0.85rem',
+            borderRadius: '14px',
+            background: 'rgba(10, 10, 15, 0.88)',
+            border: '1px solid rgba(147, 51, 234, 0.35)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '8px',
+            minWidth: 0
+          } : {
+            position: 'absolute',
+            bottom: '-25px',
+            left: '-24px',
+            padding: '0.85rem 1.25rem',
+            borderRadius: '16px',
+            background: 'rgba(10, 10, 15, 0.88)',
+            backdropFilter: 'blur(16px)',
+            border: '1px solid rgba(147, 51, 234, 0.35)',
+            boxShadow: '0 12px 30px rgba(0,0,0,0.6)',
+            display: 'flex',
+            alignItems: 'center',
+            gap: '12px',
+            zIndex: 20
+          }}
+        >
+          <div style={{
+            width: isMobile ? '30px' : '38px', height: isMobile ? '30px' : '38px', borderRadius: '50%',
+            background: 'rgba(147, 51, 234, 0.1)', border: '2px solid var(--accent-purple)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
+          }}>
+            <Activity size={isMobile ? 14 : 18} color="var(--accent-purple)" />
           </div>
-        </div>
-      </motion.div>
+          <div style={{ minWidth: 0 }}>
+            <div className="mono-tag" style={{ fontSize: isMobile ? '0.56rem' : '0.65rem' }}>BAND FOCUS</div>
+            <div style={{ fontSize: isMobile ? '0.88rem' : '1.1rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)', lineHeight: 1.2 }}>
+              {current.hrv}{' '}
+              <span style={{ fontSize: isMobile ? '0.64rem' : '0.75rem', color: 'var(--accent-red)', fontWeight: 600, display: isMobile ? 'block' : 'inline' }}>
+                {current.hrvDelta}
+              </span>
+            </div>
+          </div>
+        </motion.div>
+      </div>
     </div>
   );
 };
@@ -667,9 +704,9 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
       id="hero"
       className="tech-grid-bg"
       style={{
-        minHeight: '100vh',
-        paddingTop: isMobile ? '7.5rem' : '10.5rem',
-        paddingBottom: isMobile ? '4rem' : '6rem',
+        minHeight: isMobile ? 'auto' : '100vh',
+        paddingTop: isMobile ? '5.75rem' : '10.5rem',
+        paddingBottom: isMobile ? '3rem' : '6rem',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
@@ -679,7 +716,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
       {/* Cinematic ambient rim light */}
       <div style={{
         position: 'absolute', top: '15%', left: '50%', transform: 'translate(-50%, -20%)',
-        width: isMobile ? '400px' : '900px', height: isMobile ? '400px' : '900px',
+        width: isMobile ? '280px' : '900px', height: isMobile ? '280px' : '900px',
         background: 'radial-gradient(circle, rgba(225, 29, 72, 0.12) 0%, rgba(147, 51, 234, 0.03) 40%, transparent 70%)',
         filter: 'blur(100px)', zIndex: 0, pointerEvents: 'none'
       }} />
@@ -687,13 +724,13 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
       <div className="container" style={{ position: 'relative', zIndex: 10 }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : '1.1fr 0.9fr',
-          gap: isMobile ? '3rem' : '4rem',
+          gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : '1.1fr 0.9fr',
+          gap: isMobile ? '2.25rem' : '4rem',
           alignItems: 'center'
         }}>
 
           {/* Left Narrative */}
-          <div>
+          <div style={{ minWidth: 0 }}>
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
@@ -776,29 +813,29 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                 marginBottom: '2rem'
               }}
             >
-              <div style={{ display: 'flex', alignItems: 'center' }}>
+              <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
                 <img
                   src="/images/athlete_gym_strength.jpg"
                   alt="Strength Athlete in Cohort"
-                  style={{ width: '38px', height: '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)' }}
+                  style={{ width: isMobile ? '32px' : '38px', height: isMobile ? '32px' : '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)' }}
                 />
                 <img
                   src="/images/athlete_training_run.jpg"
                   alt="Endurance Athlete in Cohort"
-                  style={{ width: '38px', height: '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
+                  style={{ width: isMobile ? '32px' : '38px', height: isMobile ? '32px' : '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
                 />
                 <img
                   src="/images/sleep_recovery_rest.jpg"
                   alt="Recovery Athlete in Cohort"
-                  style={{ width: '38px', height: '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
+                  style={{ width: isMobile ? '32px' : '38px', height: isMobile ? '32px' : '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
                 />
                 <img
                   src="/images/nutrition_fuel_prep.jpg"
                   alt="Performance Nutritionist in Cohort"
-                  style={{ width: '38px', height: '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
+                  style={{ width: isMobile ? '32px' : '38px', height: isMobile ? '32px' : '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
                 />
               </div>
-              <div style={{ fontSize: '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.4 }}>
+              <div style={{ fontSize: isMobile ? '0.8rem' : '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.4, minWidth: 0, flex: 1 }}>
                 <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Currently Building:</span> Screenless band, adaptive AI coach & upcoming Yuguyu Games
               </div>
             </motion.div>
@@ -810,36 +847,36 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
               transition={{ delay: 0.5, duration: 0.8 }}
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(3, 1fr)',
-                gap: '1rem',
+                gridTemplateColumns: isMobile ? 'repeat(auto-fit, minmax(110px, 1fr))' : 'repeat(3, 1fr)',
+                gap: isMobile ? '0.85rem' : '1rem',
                 borderTop: '1px solid var(--border-light)',
-                paddingTop: '1.5rem',
+                paddingTop: '1.25rem',
                 maxWidth: '520px'
               }}
             >
-              <div>
-                <div className="mono-val" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   The Coach
                 </div>
-                <div className="mono-tag" style={{ fontSize: '0.68rem', marginTop: '2px' }}>
+                <div className="mono-tag" style={{ fontSize: '0.64rem', marginTop: '2px' }}>
                   Adapts When Plans Break
                 </div>
               </div>
 
-              <div>
-                <div className="mono-val" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--accent-red)' }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.25rem', fontWeight: 700, color: 'var(--accent-red)' }}>
                   The Band
                 </div>
-                <div className="mono-tag" style={{ fontSize: '0.68rem', marginTop: '2px' }}>
+                <div className="mono-tag" style={{ fontSize: '0.64rem', marginTop: '2px' }}>
                   Screenless • Coming
                 </div>
               </div>
 
-              <div>
-                <div className="mono-val" style={{ fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+              <div style={{ minWidth: 0 }}>
+                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   Yuguyu Games
                 </div>
-                <div className="mono-tag" style={{ fontSize: '0.68rem', marginTop: '2px' }}>
+                <div className="mono-tag" style={{ fontSize: '0.64rem', marginTop: '2px' }}>
                   For The Community • Coming
                 </div>
               </div>
@@ -851,7 +888,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            style={{ position: 'relative' }}
+            style={{ position: 'relative', minWidth: 0 }}
           >
             <BiometricRadar isMobile={isMobile} />
           </motion.div>
@@ -927,7 +964,7 @@ const ProblemSection = ({ isMobile }) => {
   return (
     <section id="system" className="section" style={{ position: 'relative', overflow: 'hidden' }}>
       <div className="section-divider" />
-      <div className="container" style={{ paddingTop: isMobile ? '3rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
 
         <div style={{ maxWidth: '780px', margin: '0 auto', textAlign: 'center', marginBottom: isMobile ? '3rem' : '4.5rem' }}>
           <Reveal>
@@ -1047,12 +1084,12 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
       {/* Background subtle radial glow */}
       <div style={{
         position: 'absolute', top: '25%', left: '50%', transform: 'translate(-50%, -20%)',
-        width: isMobile ? '350px' : '750px', height: isMobile ? '350px' : '750px',
+        width: isMobile ? '280px' : '750px', height: isMobile ? '280px' : '750px',
         background: 'radial-gradient(circle, rgba(225, 29, 72, 0.09) 0%, transparent 65%)',
         filter: 'blur(90px)', pointerEvents: 'none'
       }} />
 
-      <div className="container" style={{ paddingTop: isMobile ? '3rem' : '5rem', position: 'relative', zIndex: 10 }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem', position: 'relative', zIndex: 10 }}>
 
         {/* Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto', marginBottom: isMobile ? '3rem' : '4.5rem' }}>
@@ -1690,7 +1727,7 @@ const TelemetryMatrixSection = ({ isMobile }) => {
     <section id="telemetry-matrix" className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-secondary)' }}>
       <div className="section-divider" />
 
-      <div className="container" style={{ paddingTop: isMobile ? '3rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
 
         {/* Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto', marginBottom: isMobile ? '2.5rem' : '3.5rem' }}>
@@ -1720,8 +1757,9 @@ const TelemetryMatrixSection = ({ isMobile }) => {
           display: 'flex',
           gap: '0.65rem',
           overflowX: 'auto',
+          maxWidth: '100%',
           paddingBottom: '1rem',
-          marginBottom: '2.5rem',
+          marginBottom: isMobile ? '1.75rem' : '2.5rem',
           scrollbarWidth: 'none',
           WebkitOverflowScrolling: 'touch'
         }}>
@@ -1926,7 +1964,7 @@ const CalculatedIndicesSection = ({ isMobile }) => {
     <section id="calculated-indices" className="section" style={{ position: 'relative', overflow: 'hidden' }}>
       <div className="section-divider" />
 
-      <div className="container" style={{ paddingTop: isMobile ? '3rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
 
         {/* Header */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto', marginBottom: isMobile ? '3rem' : '4.5rem' }}>
@@ -2036,7 +2074,7 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
     <section id="dual-ecosystem" className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-secondary)' }}>
       <div className="section-divider" />
 
-      <div className="container" style={{ paddingTop: isMobile ? '3rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
 
         {/* Header */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto', marginBottom: isMobile ? '3rem' : '4.5rem' }}>
@@ -2178,8 +2216,8 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
           </div>
 
           {/* Roadmap High Tech Table */}
-          <div style={{ overflowX: 'auto', marginBottom: '2.5rem' }}>
-            <table className="telemetry-table" style={{ minWidth: isMobile ? '640px' : '100%' }}>
+          <div style={{ overflowX: 'auto', maxWidth: '100%', WebkitOverflowScrolling: 'touch', marginBottom: '2.5rem' }}>
+            <table className="telemetry-table" style={{ minWidth: isMobile ? '540px' : '100%' }}>
               <thead>
                 <tr>
                   <th style={{ width: '15%' }}>FOCUS</th>
@@ -2305,7 +2343,7 @@ const CoachInAction = ({ isMobile }) => {
     <section id="intelligence" className="section" style={{ position: 'relative', overflow: 'hidden' }}>
       <div className="section-divider" />
 
-      <div className="container" style={{ paddingTop: isMobile ? '3rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
 
         {/* Title */}
         <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto', marginBottom: isMobile ? '2.5rem' : '4rem' }}>
@@ -2377,12 +2415,14 @@ const CoachInAction = ({ isMobile }) => {
           >
             {/* Terminal Header */}
             <div style={{
-              padding: '1rem 1.5rem',
+              padding: isMobile ? '0.85rem 1rem' : '1rem 1.5rem',
               background: 'var(--bg-tertiary)',
               borderBottom: '1px solid var(--border-light)',
               display: 'flex',
               justifyContent: 'space-between',
-              alignItems: 'center'
+              alignItems: 'center',
+              flexWrap: 'wrap',
+              gap: '0.5rem'
             }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--accent-red)' }} />
@@ -2396,7 +2436,7 @@ const CoachInAction = ({ isMobile }) => {
             </div>
 
             {/* Content Area */}
-            <div style={{ padding: isMobile ? '1.5rem' : '2.25rem', display: 'flex', flexDirection: 'column', gap: '1.75rem' }}>
+            <div style={{ padding: isMobile ? '1rem' : '2.25rem', display: 'flex', flexDirection: 'column', gap: isMobile ? '1.25rem' : '1.75rem' }}>
 
               {/* User Inquiry with Athlete Identity */}
               <AnimatePresence mode="wait">
@@ -2461,11 +2501,11 @@ const CoachInAction = ({ isMobile }) => {
                   transition={{ duration: 0.45 }}
                   style={{
                     alignSelf: 'flex-start',
-                    maxWidth: '92%',
+                    maxWidth: isMobile ? '100%' : '92%',
                     background: 'rgba(10, 10, 15, 0.9)',
                     border: '1px solid rgba(225, 29, 72, 0.25)',
                     borderRadius: '16px 16px 16px 4px',
-                    padding: isMobile ? '1.25rem' : '1.75rem'
+                    padding: isMobile ? '1rem' : '1.75rem'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1rem' }}>
@@ -2530,7 +2570,7 @@ const ClosingSection = ({ isMobile, onCtaClick }) => {
   return (
     <section className="section" style={{
       position: 'relative', overflow: 'hidden',
-      padding: isMobile ? '6rem 0' : '10rem 0',
+      padding: isMobile ? '4rem 0' : '10rem 0',
       background: 'var(--bg-primary)'
     }}>
       <div className="section-divider" />
@@ -2631,7 +2671,7 @@ const ContactModal = ({ onClose, isMobile }) => {
         background: 'rgba(5, 5, 5, 0.85)',
         backdropFilter: 'blur(16px)',
         display: 'flex', alignItems: 'center', justifyContent: 'center',
-        padding: '1.5rem',
+        padding: isMobile ? '0.85rem' : '1.5rem',
         overflowY: 'auto'
       }}
     >
@@ -2645,8 +2685,8 @@ const ContactModal = ({ onClose, isMobile }) => {
           overflowY: 'auto',
           background: 'var(--bg-secondary)',
           border: '1px solid var(--border-light)',
-          borderRadius: '24px',
-          padding: isMobile ? '2rem 1.5rem' : '2.5rem 2.25rem',
+          borderRadius: isMobile ? '18px' : '24px',
+          padding: isMobile ? '1.5rem 1.25rem' : '2.5rem 2.25rem',
           boxShadow: '0 25px 60px rgba(0,0,0,0.8)'
         }}
       >
@@ -2655,7 +2695,7 @@ const ContactModal = ({ onClose, isMobile }) => {
           onClick={onClose}
           aria-label="Close"
           style={{
-            position: 'absolute', top: '1.5rem', right: '1.5rem',
+            position: 'absolute', top: isMobile ? '1rem' : '1.5rem', right: isMobile ? '1rem' : '1.5rem',
             width: '36px', height: '36px', borderRadius: '50%',
             background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
@@ -2718,7 +2758,7 @@ const ContactModal = ({ onClose, isMobile }) => {
                 style={{
                   width: '100%', padding: '0.85rem 1rem', borderRadius: '10px',
                   background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
-                  color: 'var(--text-primary)', fontSize: '0.95rem'
+                  color: 'var(--text-primary)', fontSize: isMobile ? '16px' : '0.95rem'
                 }}
               />
             </div>
@@ -2738,7 +2778,7 @@ const ContactModal = ({ onClose, isMobile }) => {
                 style={{
                   width: '100%', padding: '0.85rem 1rem', borderRadius: '10px',
                   background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
-                  color: 'var(--text-primary)', fontSize: '0.95rem'
+                  color: 'var(--text-primary)', fontSize: isMobile ? '16px' : '0.95rem'
                 }}
               />
             </div>
@@ -2757,7 +2797,7 @@ const ContactModal = ({ onClose, isMobile }) => {
                 style={{
                   width: '100%', padding: '0.85rem 1rem', borderRadius: '10px',
                   background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
-                  color: 'var(--text-primary)', fontSize: '0.95rem'
+                  color: 'var(--text-primary)', fontSize: isMobile ? '16px' : '0.95rem'
                 }}
               />
             </div>
@@ -2776,7 +2816,7 @@ const ContactModal = ({ onClose, isMobile }) => {
                 style={{
                   width: '100%', padding: '0.85rem 1rem', borderRadius: '10px',
                   background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
-                  color: 'var(--text-primary)', fontSize: '0.95rem'
+                  color: 'var(--text-primary)', fontSize: isMobile ? '16px' : '0.95rem'
                 }}
               />
             </div>
@@ -2795,7 +2835,7 @@ const ContactModal = ({ onClose, isMobile }) => {
                 style={{
                   width: '100%', padding: '0.85rem 1rem', borderRadius: '10px',
                   background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
-                  color: 'var(--text-primary)', fontSize: '0.95rem', resize: 'vertical'
+                  color: 'var(--text-primary)', fontSize: isMobile ? '16px' : '0.95rem', resize: 'vertical'
                 }}
               />
             </div>
@@ -2849,7 +2889,7 @@ const Footer = ({ isMobile, onNavigate }) => (
         </div>
 
         {/* Links Navigation */}
-        <div style={{ display: 'flex', gap: '3.5rem', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end' }}>
+        <div style={{ display: 'flex', gap: isMobile ? '2rem' : '3.5rem', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
             <span className="mono-tag" style={{ color: 'var(--text-primary)', marginBottom: '0.25rem' }}>ECOSYSTEM</span>
             <a href="#/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Overview</a>
@@ -2898,15 +2938,15 @@ const Footer = ({ isMobile, onNavigate }) => (
 
 const PageHeader = ({ tag, title, highlight, description, isMobile }) => (
   <div style={{
-    paddingTop: isMobile ? '6.5rem' : '8.5rem',
-    paddingBottom: isMobile ? '2.5rem' : '3.5rem',
+    paddingTop: isMobile ? '5.5rem' : '8.5rem',
+    paddingBottom: isMobile ? '1.75rem' : '3.5rem',
     textAlign: 'center',
     position: 'relative',
     overflow: 'hidden'
   }}>
     <div style={{
       position: 'absolute', top: '10%', left: '50%', transform: 'translateX(-50%)',
-      width: isMobile ? '320px' : '650px', height: isMobile ? '220px' : '350px',
+      width: isMobile ? '280px' : '650px', height: isMobile ? '180px' : '350px',
       background: 'radial-gradient(circle, rgba(225, 29, 72, 0.12) 0%, transparent 70%)',
       filter: 'blur(70px)', pointerEvents: 'none'
     }} />
@@ -3034,8 +3074,8 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
 
         <div style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(340px, 1fr))',
-          gap: '1.5rem'
+          gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : 'repeat(auto-fit, minmax(340px, 1fr))',
+          gap: isMobile ? '1.15rem' : '1.5rem'
         }}>
           {modules.map((m, idx) => (
             <Reveal key={m.id} delay={0.05 * idx}>
@@ -3386,7 +3426,7 @@ function App() {
   };
 
   return (
-    <div style={{ position: 'relative', minHeight: '100vh', background: 'var(--bg-primary)' }}>
+    <div style={{ position: 'relative', minHeight: '100vh', background: 'var(--bg-primary)', overflowX: 'clip' }}>
       {/* Navigation */}
       <Navbar
         isMobile={isMobile}
