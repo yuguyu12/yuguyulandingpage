@@ -2883,9 +2883,75 @@ const Footer = ({ isMobile, onNavigate }) => (
           <div style={{ fontSize: '1.6rem', fontWeight: '800', fontFamily: 'var(--font-logo)', letterSpacing: '-0.04em', marginBottom: '0.75rem' }}>
             <span style={{ color: 'var(--text-primary)' }}>Yugu</span><span style={{ color: 'var(--accent-red)' }}>yu</span>
           </div>
-          <p style={{ fontSize: '0.88rem', color: 'var(--text-tertiary)', maxWidth: '340px', margin: isMobile ? '0 auto' : '0', lineHeight: 1.6 }}>
+          <p style={{ fontSize: '0.88rem', color: 'var(--text-tertiary)', maxWidth: '340px', margin: isMobile ? '0 auto 1.25rem' : '0 0 1.25rem 0', lineHeight: 1.6 }}>
             A fitness ecosystem with a screenless band, an AI coach that adapts when your routine breaks, and Yuguyu Games, being designed and built for the fitness community.
           </p>
+          {/* Social Links */}
+          <div style={{ display: 'flex', gap: '0.65rem', justifyContent: isMobile ? 'center' : 'flex-start', alignItems: 'center' }}>
+            <a
+              href="https://www.instagram.com/yuguyuhealth?lqvp=MXJ3aDlxYnJ4bXNjbw=="
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yuguyu on Instagram"
+              title="Instagram"
+              style={{
+                width: '38px', height: '38px', borderRadius: '50%',
+                background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                color: 'var(--text-secondary)', transition: 'all 0.2s ease'
+              }}
+              onMouseEnter={e => { e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.borderColor = 'var(--accent-red)'; }}
+              onMouseLeave={e => { e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.borderColor = 'var(--border-light)'; }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+            </a>
+
+            <a
+              href="https://x.com/yuguyuhealth?s=11"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yuguyu on X"
+              title="X"
+              style={{
+                width: '38px', height: '38px', borderRadius: '50%',
+                background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                color: 'var(--text-secondary)', transition: 'all 0.2s ease'
+              }}
+              onMouseEnter={e => { e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.borderColor = 'var(--accent-red)'; }}
+              onMouseLeave={e => { e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.borderColor = 'var(--border-light)'; }}
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+              </svg>
+            </a>
+
+            <a
+              href="https://www.linkedin.com/company/yuguyuhealth/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Yuguyu on LinkedIn"
+              title="LinkedIn"
+              style={{
+                width: '38px', height: '38px', borderRadius: '50%',
+                background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                color: 'var(--text-secondary)', transition: 'all 0.2s ease'
+              }}
+              onMouseEnter={e => { e.currentTarget.style.color = 'var(--text-primary)'; e.currentTarget.style.borderColor = 'var(--accent-red)'; }}
+              onMouseLeave={e => { e.currentTarget.style.color = 'var(--text-secondary)'; e.currentTarget.style.borderColor = 'var(--border-light)'; }}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              </svg>
+            </a>
+          </div>
         </div>
 
         {/* Links Navigation */}
@@ -2905,6 +2971,13 @@ const Footer = ({ isMobile, onNavigate }) => (
             <a href="#/coach" onClick={(e) => { e.preventDefault(); onNavigate('coach'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>How The Coach Adapts</a>
             <a href="#" onClick={(e) => { e.preventDefault(); alert("Privacy Policy: Yuguyu is committed to protecting user biometric and routine data."); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Data Privacy</a>
             <a href="#" onClick={(e) => { e.preventDefault(); alert("Terms: Yuguyu is building a fitness ecosystem for wellness and training guidance, not medical diagnosis."); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Terms of Service</a>
+          </div>
+
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
+            <span className="mono-tag" style={{ color: 'var(--text-primary)', marginBottom: '0.25rem' }}>CONNECT</span>
+            <a href="https://www.instagram.com/yuguyuhealth?lqvp=MXJ3aDlxYnJ4bXNjbw==" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Instagram</a>
+            <a href="https://x.com/yuguyuhealth?s=11" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>X</a>
+            <a href="https://www.linkedin.com/company/yuguyuhealth/" target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>LinkedIn</a>
           </div>
         </div>
       </div>
