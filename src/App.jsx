@@ -123,8 +123,8 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
     { id: 'home', label: 'Overview', href: '#/' },
     { id: 'coach', label: 'The Coach', href: '#/coach' },
     { id: 'band', label: 'The Band', href: '#/band' },
-    { id: 'telemetry', label: 'Telemetry Matrix', href: '#/telemetry' },
-    { id: 'indices', label: 'Calculated Indices', href: '#/indices' },
+    { id: 'telemetry', label: 'Tracked Signals', href: '#/telemetry' },
+    { id: 'indices', label: 'Core Insights', href: '#/indices' },
     { id: 'ecosystem', label: 'Yuguyu Games', href: '#/ecosystem' },
   ];
 
@@ -2014,7 +2014,7 @@ const CalculatedIndicesSection = ({ isMobile }) => {
                 <div>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
                     <span className="mono-tag" style={{ color: item.color, fontWeight: 700, fontSize: '0.85rem' }}>
-                      INDEX {item.num}
+                      INSIGHT {item.num}
                     </span>
                     <span className="mono-val" style={{ fontSize: '1.15rem', fontWeight: 800, color: item.color }}>
                       {item.score}
@@ -2961,8 +2961,8 @@ const Footer = ({ isMobile, onNavigate }) => (
             <a href="#/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Overview</a>
             <a href="#/coach" onClick={(e) => { e.preventDefault(); onNavigate('coach'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>The Coach</a>
             <a href="#/band" onClick={(e) => { e.preventDefault(); onNavigate('band'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>The Band</a>
-            <a href="#/telemetry" onClick={(e) => { e.preventDefault(); onNavigate('telemetry'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Telemetry Matrix</a>
-            <a href="#/indices" onClick={(e) => { e.preventDefault(); onNavigate('indices'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Calculated Indices</a>
+            <a href="#/telemetry" onClick={(e) => { e.preventDefault(); onNavigate('telemetry'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Tracked Signals</a>
+            <a href="#/indices" onClick={(e) => { e.preventDefault(); onNavigate('indices'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Core Insights</a>
             <a href="#/ecosystem" onClick={(e) => { e.preventDefault(); onNavigate('ecosystem'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Yuguyu Games</a>
           </div>
 
@@ -3103,7 +3103,7 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
     {
       id: 'telemetry',
       tag: 'SIGNALS // BUILDING',
-      title: 'Telemetry Matrix',
+      title: 'Tracked Signals',
       desc: 'Explore the training, sleep, recovery, and routine signals we are building so you can see what works for your body.',
       icon: <Layers size={24} color="var(--accent-red)" />,
       badge: 'BUILDING',
@@ -3112,11 +3112,11 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
     {
       id: 'indices',
       tag: 'ADAPTATION // BUILDING',
-      title: 'Calculated Indices',
+      title: 'Core Insights',
       desc: 'How Yuguyu connects training, sleep, and recovery signals to adapt your plan during inconsistent times.',
       icon: <Activity size={24} color="var(--accent-red)" />,
       badge: 'BUILDING',
-      cta: 'View Indices'
+      cta: 'View Insights'
     }
   ];
 
@@ -3371,9 +3371,9 @@ const CoachPage = ({ isMobile, onCtaClick }) => (
 const TelemetryPage = ({ isMobile, onCtaClick, onNavigate }) => (
   <div>
     <PageHeader
-      tag="BUILDING // SIGNAL MATRIX"
-      title="Training, Sleep &"
-      highlight="Recovery Matrix"
+      tag="BUILDING // TRACKED SIGNALS"
+      title="Tracked"
+      highlight="Signals"
       description="Explore the signals we are building into Yuguyu so you can experiment with your routines and adapt when life breaks your plan."
       isMobile={isMobile}
     />
@@ -3393,7 +3393,7 @@ const TelemetryPage = ({ isMobile, onCtaClick, onNavigate }) => (
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button onClick={() => onNavigate('indices')} className="btn btn-secondary">
-                Explore Calculated Indices <ArrowRight size={16} style={{ marginLeft: '6px' }} />
+                Explore Core Insights <ArrowRight size={16} style={{ marginLeft: '6px' }} />
               </button>
               <button onClick={onCtaClick} className="btn btn-accent">
                 Get Early Access
@@ -3410,9 +3410,9 @@ const TelemetryPage = ({ isMobile, onCtaClick, onNavigate }) => (
 const IndicesPage = ({ isMobile, onCtaClick }) => (
   <div>
     <PageHeader
-      tag="BUILDING // ADAPTIVE SIGNALS"
-      title="The 5 Calculated"
-      highlight="Indices"
+      tag="BUILDING // CORE INSIGHTS"
+      title="The 5 Core"
+      highlight="Insights"
       description="Connecting training, sleep, and recovery signals so your AI coach helps you experiment and adapt when life breaks your plan."
       isMobile={isMobile}
     />
@@ -3441,8 +3441,8 @@ const getPageFromHash = () => {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase().trim();
   if (['band', 'wearable-band', 'hardware'].includes(hash)) return 'band';
   if (['coach', 'intelligence', 'ai-coach'].includes(hash)) return 'coach';
-  if (['telemetry', 'telemetry-matrix', 'metrics'].includes(hash)) return 'telemetry';
-  if (['indices', 'calculated-indices'].includes(hash)) return 'indices';
+  if (['telemetry', 'telemetry-matrix', 'tracked-signals', 'metrics'].includes(hash)) return 'telemetry';
+  if (['indices', 'calculated-indices', 'core-insights'].includes(hash)) return 'indices';
   if (['ecosystem', 'games', 'yuguyu-games', 'roadmap', 'hardware-roadmap', 'dual-ecosystem'].includes(hash)) return 'ecosystem';
   return 'home';
 };
