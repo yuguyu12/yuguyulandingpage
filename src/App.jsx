@@ -3756,14 +3756,26 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const pagePath = currentPage === 'home' ? '/' : `/${currentPage}`;
     if (typeof window.clarity === 'function') {
       window.clarity('set', 'page', currentPage);
+    }
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', 'page_view', {
+        page_path: pagePath,
+        page_title: `Yuguyu: ${currentPage}`
+      });
     }
   }, [currentPage]);
 
   useEffect(() => {
-    if (showContactModal && typeof window.clarity === 'function') {
-      window.clarity('event', 'open_early_access');
+    if (showContactModal) {
+      if (typeof window.clarity === 'function') {
+        window.clarity('event', 'open_early_access');
+      }
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', 'open_early_access');
+      }
     }
   }, [showContactModal]);
 
