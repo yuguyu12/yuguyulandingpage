@@ -2534,6 +2534,22 @@ const CoachInAction = ({ isMobile }) => {
         "You can explore the numbers whenever you wish without having to monitor them every day."
       ],
       directive: "Your training volume and average sleep quality both climbed steadily this month. Let's review your milestones together and plan the next focus block for your goals."
+    },
+    {
+      label: "Daily Logging",
+      athleteImage: "/images/nutrition_fuel_prep.jpg",
+      athleteName: "Concept Scenario 05",
+      athleteRole: "Meals, Supplements & Habits",
+      athleteState: "Daily Check-In • Concept",
+      query: "Just finished dinner, took 5g creatine after my workout, had my evening magnesium and Vitamin D tablets, and skipped afternoon coffee today.",
+      mealImage: "/images/meal_log_chat.jpg",
+      mealCaption: "MEAL PHOTO + LOGGED: 5G CREATINE • MAGNESIUM & VITAMIN D • NO PM CAFFEINE",
+      analysis: [
+        "From one message and photo, your coach logs grilled salmon, quinoa, avocado, sweet potato, and broccoli alongside your supplements and habits.",
+        "Creatine, daily tablets, and afternoon caffeine habits are captured automatically without tapping through tedious checklists or forms.",
+        "Over time, Yuguyu connects your nutrition, supplements, and daily routines with your wearable sleep and recovery signals."
+      ],
+      directive: "All logged for today: post workout dinner, 5g creatine, magnesium and Vitamin D tablets, plus clean afternoon hydration. Your wearable will track overnight recovery automatically as you wind down."
     }
   ];
 
@@ -2601,7 +2617,8 @@ const CoachInAction = ({ isMobile }) => {
                   transition: 'all 0.2s ease',
                   boxShadow: isSel ? '0 0 20px var(--accent-glow-red)' : 'none',
                   textAlign: 'center',
-                  lineHeight: 1.25
+                  lineHeight: 1.25,
+                  gridColumn: isMobile && scenarios.length % 2 === 1 && i === scenarios.length - 1 ? '1 / -1' : undefined
                 }}
               >
                 {sc.label}
@@ -2689,6 +2706,41 @@ const CoachInAction = ({ isMobile }) => {
                       <p style={{ color: 'var(--text-secondary)', margin: 0, fontSize: isMobile ? '0.92rem' : '0.98rem', lineHeight: 1.6 }}>
                         "{active.query}"
                       </p>
+                      {active.mealImage && (
+                        <div style={{
+                          marginTop: '0.85rem',
+                          maxWidth: isMobile ? '100%' : '320px',
+                          borderRadius: '12px',
+                          overflow: 'hidden',
+                          border: '1px solid var(--border-light)',
+                          background: 'rgba(255, 255, 255, 0.03)'
+                        }}>
+                          <img
+                            src={active.mealImage}
+                            alt="Meal logged in coach chat"
+                            style={{
+                              width: '100%',
+                              aspectRatio: '16 / 10',
+                              objectFit: 'cover',
+                              display: 'block'
+                            }}
+                          />
+                          {active.mealCaption && (
+                            <div
+                              className="mono-tag"
+                              style={{
+                                padding: '0.5rem 0.75rem',
+                                fontSize: '0.62rem',
+                                color: 'var(--text-tertiary)',
+                                borderTop: '1px solid var(--border-light)',
+                                letterSpacing: '0.06em'
+                              }}
+                            >
+                              {active.mealCaption}
+                            </div>
+                          )}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </motion.div>
@@ -2746,7 +2798,7 @@ const CoachInAction = ({ isMobile }) => {
                     border: '1px solid rgba(225, 29, 72, 0.2)'
                   }}>
                     <div className="mono-tag" style={{ color: 'var(--accent-red)', marginBottom: '4px', fontWeight: 700 }}>
-                      → ADAPTED PLAN
+                      → COACH GUIDANCE
                     </div>
                     <p style={{ margin: 0, fontSize: isMobile ? '0.9rem' : '0.98rem', color: 'var(--text-primary)', lineHeight: 1.6, fontWeight: 500 }}>
                       {active.directive}
