@@ -120,7 +120,7 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
   }, []);
 
   const navLinks = [
-    { id: 'home', label: 'Overview', href: '#/' },
+    { id: 'home', label: 'Home', href: '#/' },
     { id: 'coach', label: 'The Coach', href: '#/coach' },
     { id: 'band', label: 'The Band', href: '#/band' },
     { id: 'telemetry', label: 'Tracked Signals', href: '#/telemetry' },
@@ -2958,7 +2958,7 @@ const Footer = ({ isMobile, onNavigate }) => (
         <div style={{ display: 'flex', gap: isMobile ? '2rem' : '3.5rem', flexWrap: 'wrap', justifyContent: isMobile ? 'center' : 'flex-end' }}>
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
             <span className="mono-tag" style={{ color: 'var(--text-primary)', marginBottom: '0.25rem' }}>ECOSYSTEM</span>
-            <a href="#/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Overview</a>
+            <a href="#/" onClick={(e) => { e.preventDefault(); onNavigate('home'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Home</a>
             <a href="#/coach" onClick={(e) => { e.preventDefault(); onNavigate('coach'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>The Coach</a>
             <a href="#/band" onClick={(e) => { e.preventDefault(); onNavigate('band'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>The Band</a>
             <a href="#/telemetry" onClick={(e) => { e.preventDefault(); onNavigate('telemetry'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Tracked Signals</a>
