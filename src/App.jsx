@@ -2883,7 +2883,7 @@ const ClosingSection = ({ isMobile, onCtaClick }) => {
 // =====================================================================
 // 10. CONTACT / EARLY ACCESS MODAL
 // =====================================================================
-const ContactModal = ({ onClose, isMobile }) => {
+const ContactModal = ({ onClose, isMobile, onNavigate }) => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', focus: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -3104,8 +3104,31 @@ const ContactModal = ({ onClose, isMobile }) => {
             >
               {isSubmitting ? 'Joining...' : 'Get Early Access'} <ArrowRight size={17} style={{ marginLeft: '8px' }} />
             </motion.button>
-            <p style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)', textAlign: 'center', margin: 0 }}>
-              No spam. We will share updates as we build Yuguyu.
+            <p style={{ fontSize: '0.72rem', color: 'var(--text-tertiary)', textAlign: 'center', margin: 0, lineHeight: 1.5 }}>
+              No spam. By joining, you agree to our{' '}
+              <a
+                href="#/privacy"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onClose();
+                  onNavigate?.('privacy');
+                }}
+                style={{ color: 'var(--text-secondary)', textDecoration: 'underline' }}
+              >
+                Privacy Policy
+              </a>{' '}
+              and{' '}
+              <a
+                href="#/terms"
+                onClick={(e) => {
+                  e.preventDefault();
+                  onClose();
+                  onNavigate?.('terms');
+                }}
+                style={{ color: 'var(--text-secondary)', textDecoration: 'underline' }}
+              >
+                Terms of Service
+              </a>.
             </p>
           </form>
         )}
@@ -3222,9 +3245,9 @@ const Footer = ({ isMobile, onNavigate }) => (
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
             <span className="mono-tag" style={{ color: 'var(--text-primary)', marginBottom: '0.25rem' }}>COMPANY</span>
-            <a href="#/coach" onClick={(e) => { e.preventDefault(); onNavigate('coach'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>How The Coach Adapts</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); alert("Privacy Policy: Yuguyu is committed to protecting user biometric and routine data."); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Data Privacy</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); alert("Terms: Yuguyu is building a fitness ecosystem for wellness and training guidance, not medical diagnosis."); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Terms of Service</a>
+            <a href="#/coach" onClick={(e) => { e.preventDefault(); onNavigate('coach'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Meet The Coach</a>
+            <a href="#/privacy" onClick={(e) => { e.preventDefault(); onNavigate('privacy'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Privacy Policy</a>
+            <a href="#/terms" onClick={(e) => { e.preventDefault(); onNavigate('terms'); }} style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Terms of Service</a>
           </div>
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem' }}>
@@ -3717,6 +3740,295 @@ const EcosystemPage = ({ isMobile, onCtaClick }) => (
   </div>
 );
 
+// Shared Legal Document Layout
+const LegalDocumentSection = ({
+  isMobile,
+  lastUpdated,
+  sections,
+  activeDoc,
+  onNavigate,
+  onCtaClick
+}) => (
+  <section className="section" style={{ background: 'var(--bg-secondary)', position: 'relative', overflow: 'hidden', paddingTop: isMobile ? '2.5rem' : '4rem' }}>
+    <CinematicBackdrop
+      image="/images/sensor_macro_detail.jpg"
+      bgBase="var(--bg-secondary)"
+      variant="subtle"
+    />
+    <div className="section-divider" />
+    <div className="container" style={{ maxWidth: '860px', position: 'relative', zIndex: 10 }}>
+      {/* Meta Header & Switcher */}
+      <div style={{
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: isMobile ? 'flex-start' : 'center',
+        flexDirection: isMobile ? 'column' : 'row',
+        gap: '1rem',
+        paddingBottom: '1.5rem',
+        marginBottom: '2rem',
+        borderBottom: '1px solid var(--border-light)'
+      }}>
+        <div>
+          <span className="mono-tag" style={{ color: 'var(--accent-red)', display: 'block', marginBottom: '0.35rem' }}>
+            LEGAL DOCUMENTATION // YUGUYU.COM
+          </span>
+          <span style={{ fontSize: '0.88rem', color: 'var(--text-tertiary)' }}>
+            Last Updated: {lastUpdated}
+          </span>
+        </div>
+        <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap' }}>
+          <button
+            onClick={() => onNavigate('privacy')}
+            className={activeDoc === 'privacy' ? 'btn btn-accent' : 'btn btn-secondary'}
+            style={{ padding: '0.55rem 1rem', fontSize: '0.84rem' }}
+          >
+            Privacy Policy
+          </button>
+          <button
+            onClick={() => onNavigate('terms')}
+            className={activeDoc === 'terms' ? 'btn btn-accent' : 'btn btn-secondary'}
+            style={{ padding: '0.55rem 1rem', fontSize: '0.84rem' }}
+          >
+            Terms of Service
+          </button>
+        </div>
+      </div>
+
+      {/* Numbered Legal Sections */}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        {sections.map((sec, idx) => (
+          <Reveal key={sec.title} delay={Math.min(idx * 0.04, 0.2)}>
+            <div className="glass-card" style={{ padding: isMobile ? '1.35rem' : '1.9rem' }}>
+              <span className="mono-tag" style={{ color: 'var(--accent-red)', fontSize: '0.68rem', display: 'block', marginBottom: '0.4rem' }}>
+                {String(idx + 1).padStart(2, '0')} // {sec.tag}
+              </span>
+              <h3 style={{ fontSize: isMobile ? '1.15rem' : '1.32rem', marginBottom: '0.75rem', color: 'var(--text-primary)' }}>
+                {sec.title}
+              </h3>
+              {sec.paragraphs.map((p, pIdx) => (
+                <p key={pIdx} style={{
+                  fontSize: '0.94rem',
+                  color: 'var(--text-secondary)',
+                  lineHeight: 1.72,
+                  margin: pIdx === sec.paragraphs.length - 1 && !sec.bullets ? 0 : '0 0 0.85rem 0'
+                }}>
+                  {p}
+                </p>
+              ))}
+              {sec.bullets && (
+                <ul style={{ margin: 0, paddingLeft: '1.2rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                  {sec.bullets.map((b, bIdx) => (
+                    <li key={bIdx} style={{ fontSize: '0.92rem', color: 'var(--text-secondary)', lineHeight: 1.65 }}>
+                      {b}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </Reveal>
+        ))}
+      </div>
+
+      {/* Bottom Action Bar */}
+      <div style={{
+        marginTop: '2.5rem',
+        display: 'flex',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        flexDirection: isMobile ? 'column' : 'row',
+        gap: '1rem'
+      }}>
+        <button onClick={() => onNavigate('home')} className="btn btn-secondary">
+          Back to Home
+        </button>
+        <button onClick={onCtaClick} className="btn btn-accent">
+          Get Early Access <ArrowRight size={16} style={{ marginLeft: '6px' }} />
+        </button>
+      </div>
+    </div>
+  </section>
+);
+
+// 7. PRIVACY POLICY PAGE
+const PrivacyPage = ({ isMobile, onCtaClick, onNavigate }) => {
+  const privacySections = [
+    {
+      tag: 'SCOPE',
+      title: 'Overview & Commitment to Transparency',
+      paragraphs: [
+        'This Privacy Policy explains how Yuguyu ("we", "our", or "us") collects, uses, and protects information when you visit yuguyu.com or join our Early Access waitlist while we build our personal AI health and fitness coach, screenless wearable, and Yuguyu Games.',
+        'We aim to keep data collection minimal, transparent, and strictly aligned with what is needed to communicate product progress and improve this website.'
+      ]
+    },
+    {
+      tag: 'WAITLIST',
+      title: 'Information You Voluntarily Provide',
+      paragraphs: [
+        'When you submit our Early Access form, you may choose to provide personal details so we can stay in touch as Yuguyu launches.'
+      ],
+      bullets: [
+        'Full name and email address (required to contact you with updates and early access invitations).',
+        'Optional phone number, health or fitness goals, and notes about what interests you in Yuguyu.',
+        'Waitlist submissions are securely transmitted and stored through Formspree (formspree.io) strictly for managing early access outreach and product updates.'
+      ]
+    },
+    {
+      tag: 'ANALYTICS & HEATMAPS',
+      title: 'Website Analytics, Cookies & Heatmaps',
+      paragraphs: [
+        'To understand how visitors explore yuguyu.com and improve layout, clarity, and mobile performance, we use privacy-standard web analytics tools:'
+      ],
+      bullets: [
+        'Google Analytics 4 (Measurement ID: G-JFY7EXR5B4): Measures aggregate traffic sources, page views across sections, device types, general geographic region, and interaction events such as opening the Early Access modal.',
+        'Microsoft Clarity: Generates anonymized click maps, scroll heatmaps, and session replays showing how visitors interact with page elements without collecting form passwords or waitlist inputs.',
+        'Opt-Out Controls: You may disable or limit cookies and analytics scripts at any time through your browser privacy settings, content blockers, or the Google Analytics Opt-out Browser Add-on.'
+      ]
+    },
+    {
+      tag: 'DEVELOPMENT STAGE',
+      title: 'Wearable & Coaching Health Data',
+      paragraphs: [
+        'Yuguyu’s screenless wearable and AI coaching mobile experience are currently in development and are not yet commercially released. This website does not collect live heart rate, sleep, recovery, meal photo, or wearable telemetry from visitors.',
+        'Before any future app or hardware launch, clear in-product privacy notices, consent controls, and health data protections will govern biometric, activity, meal, and coaching conversation data.'
+      ]
+    },
+    {
+      tag: 'SHARING & RETENTION',
+      title: 'How Information Is Shared and Retained',
+      paragraphs: [
+        'We never sell or rent your personal information to third parties. Information is shared only with essential service providers required to operate this website:'
+      ],
+      bullets: [
+        'Website hosting and delivery (GitHub Pages).',
+        'Early Access form intake and storage (Formspree).',
+        'Aggregate site analytics and usability heatmaps (Google and Microsoft).',
+        'Waitlist entries are retained only as long as necessary to share early access updates or until you request removal.'
+      ]
+    },
+    {
+      tag: 'AGE LIMIT',
+      title: 'Children’s Privacy',
+      paragraphs: [
+        'This website and our Early Access waitlist are intended for individuals aged 13 and older (or the minimum digital consent age required in your jurisdiction). We do not knowingly collect personal information from children.'
+      ]
+    },
+    {
+      tag: 'YOUR RIGHTS',
+      title: 'Your Privacy Rights & How to Contact Us',
+      paragraphs: [
+        'Depending on where you live, you may have the right to request access to, correction of, or deletion of personal information you submitted through our Early Access waitlist.',
+        'To request removal of your waitlist entry or ask any privacy question, please contact us through our Early Access form or message @yuguyuhealth via our official Instagram, X, or LinkedIn links in the footer. We may update this Privacy Policy from time to time and will reflect any changes by updating the date at the top of this page.'
+      ]
+    }
+  ];
+
+  return (
+    <div>
+      <PageHeader
+        tag="LEGAL // DATA PRIVACY"
+        title="Privacy"
+        highlight="Policy"
+        description="How Yuguyu handles Early Access waitlist details, website analytics, and privacy transparency while we build."
+        isMobile={isMobile}
+        bgImage="/images/sensor_macro_detail.jpg"
+      />
+      <LegalDocumentSection
+        isMobile={isMobile}
+        lastUpdated="December 18, 2026"
+        sections={privacySections}
+        activeDoc="privacy"
+        onNavigate={onNavigate}
+        onCtaClick={onCtaClick}
+      />
+    </div>
+  );
+};
+
+// 8. TERMS OF SERVICE PAGE
+const TermsPage = ({ isMobile, onCtaClick, onNavigate }) => {
+  const termsSections = [
+    {
+      tag: 'AGREEMENT',
+      title: 'Acceptance of These Terms',
+      paragraphs: [
+        'Welcome to yuguyu.com. By accessing, browsing, or submitting information through this website, you agree to comply with and be bound by these Terms of Service and our Privacy Policy.',
+        'If you do not agree with any part of these terms, please discontinue using the website.'
+      ]
+    },
+    {
+      tag: 'PRODUCT STAGE',
+      title: 'Building Stage & Illustrative Previews',
+      paragraphs: [
+        'Yuguyu is currently designing and building a personal AI health and fitness coach, a screenless wearable, and Yuguyu Games. Feature descriptions, interactive coach dialogue concepts, sample meal or supplement logs, and signal tables shown on this site are illustrative previews only.',
+        'Joining the Early Access waitlist expresses interest in future updates and invitations. It does not create a binding sale, reservation, guarantee of pricing, or commitment to deliver specific features on a fixed timeline.'
+      ]
+    },
+    {
+      tag: 'WELLNESS DISCLAIMER',
+      title: 'General Fitness Information Only, Not Medical Advice',
+      paragraphs: [
+        'All text, examples, and concept insights presented on yuguyu.com are for general health, fitness, and informational purposes only. Yuguyu is not a medical provider and does not offer medical advice, diagnosis, treatment, or clinical monitoring.',
+        'Always seek the advice of a qualified physician or healthcare provider before starting any new workout plan, dietary change, supplement routine, or wellness program, or if you have questions about a medical condition.'
+      ]
+    },
+    {
+      tag: 'ACCEPTABLE USE',
+      title: 'Permitted Use of This Website',
+      paragraphs: [
+        'You agree to use yuguyu.com only for lawful, personal, or informational purposes. You must not:'
+      ],
+      bullets: [
+        'Attempt to interfere with, disrupt, overload, or gain unauthorized access to the website or connected services.',
+        'Submit automated spam, misleading contact information, or unauthorized third-party data through the Early Access form.',
+        'Copy, scrape, mirror, or redistribute substantial portions of site content for competing or unlawful commercial use.'
+      ]
+    },
+    {
+      tag: 'INTELLECTUAL PROPERTY',
+      title: 'Trademarks & Website Content',
+      paragraphs: [
+        'The Yuguyu name, wordmark, visual layout, original photography edits, interactive designs, and copy displayed on yuguyu.com are owned by or licensed to Yuguyu. Nothing in these Terms grants you ownership or commercial license rights over our brand assets.'
+      ]
+    },
+    {
+      tag: 'THIRD PARTIES',
+      title: 'External Links & Third-Party Platforms',
+      paragraphs: [
+        'yuguyu.com links to external social media platforms (Instagram, X, LinkedIn) and relies on third-party infrastructure such as GitHub Pages, Formspree, Microsoft Clarity, and Google Analytics. Those third-party platforms operate under their own terms and privacy policies, and we are not responsible for external content or availability.'
+      ]
+    },
+    {
+      tag: 'LIABILITY & CHANGES',
+      title: 'Disclaimers, Limitation of Liability & Updates',
+      paragraphs: [
+        'This website is provided on an "as is" and "as available" basis without warranties of any kind, whether express or implied. To the fullest extent permitted by applicable law, Yuguyu will not be liable for any indirect, incidental, consequential, or special damages arising out of your access to or use of this informational website.',
+        'We may revise these Terms of Service at any time by updating this page and changing the Last Updated date. Continued use of the website after changes are posted constitutes acceptance of the updated Terms. Questions may be sent via our Early Access form or official @yuguyuhealth channels.'
+      ]
+    }
+  ];
+
+  return (
+    <div>
+      <PageHeader
+        tag="LEGAL // WEBSITE TERMS"
+        title="Terms of"
+        highlight="Service"
+        description="Terms governing your use of yuguyu.com, illustrative product previews, and the Early Access waitlist."
+        isMobile={isMobile}
+        bgImage="/images/athlete_gym_strength.jpg"
+      />
+      <LegalDocumentSection
+        isMobile={isMobile}
+        lastUpdated="December 18, 2026"
+        sections={termsSections}
+        activeDoc="terms"
+        onNavigate={onNavigate}
+        onCtaClick={onCtaClick}
+      />
+    </div>
+  );
+};
+
 // Hash Router Helper
 const getPageFromHash = () => {
   const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase().trim();
@@ -3725,6 +4037,8 @@ const getPageFromHash = () => {
   if (['telemetry', 'telemetry-matrix', 'tracked-signals', 'metrics'].includes(hash)) return 'telemetry';
   if (['indices', 'calculated-indices', 'core-insights'].includes(hash)) return 'indices';
   if (['ecosystem', 'games', 'yuguyu-games', 'roadmap', 'hardware-roadmap', 'dual-ecosystem'].includes(hash)) return 'ecosystem';
+  if (['privacy', 'privacy-policy', 'data-privacy'].includes(hash)) return 'privacy';
+  if (['terms', 'terms-of-service', 'tos'].includes(hash)) return 'terms';
   return 'home';
 };
 
@@ -3797,6 +4111,10 @@ function App() {
         return <IndicesPage isMobile={isMobile} onCtaClick={() => setShowContactModal(true)} />;
       case 'ecosystem':
         return <EcosystemPage isMobile={isMobile} onCtaClick={() => setShowContactModal(true)} />;
+      case 'privacy':
+        return <PrivacyPage isMobile={isMobile} onCtaClick={() => setShowContactModal(true)} onNavigate={navigate} />;
+      case 'terms':
+        return <TermsPage isMobile={isMobile} onCtaClick={() => setShowContactModal(true)} onNavigate={navigate} />;
       case 'home':
       default:
         return <HomePage isMobile={isMobile} onCtaClick={() => setShowContactModal(true)} onNavigate={navigate} />;
@@ -3841,6 +4159,7 @@ function App() {
           <ContactModal
             onClose={() => setShowContactModal(false)}
             isMobile={isMobile}
+            onNavigate={navigate}
           />
         )}
       </AnimatePresence>
