@@ -3755,6 +3755,18 @@ function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
+  useEffect(() => {
+    if (typeof window.clarity === 'function') {
+      window.clarity('set', 'page', currentPage);
+    }
+  }, [currentPage]);
+
+  useEffect(() => {
+    if (showContactModal && typeof window.clarity === 'function') {
+      window.clarity('event', 'open_early_access');
+    }
+  }, [showContactModal]);
+
   const navigate = (pageId) => {
     window.location.hash = pageId === 'home' ? '/' : `/${pageId}`;
     setCurrentPage(pageId);
