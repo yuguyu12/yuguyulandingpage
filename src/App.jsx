@@ -509,37 +509,37 @@ const BiometricRadar = ({ isMobile }) => {
 
   const presets = [
     {
-      name: "Routine On Track",
-      tag: "STEADY",
+      name: "Daily Conversation",
+      tag: "TALK",
       values: [0.92, 0.84, 0.78, 0.94, 0.88, 0.96],
-      recovery: "STEADY",
-      recoveryStatus: "ON PLAN",
+      recovery: "TALK",
+      recoveryStatus: "SHARE YOUR DAY",
       recoveryColor: "#22c55e",
-      hrv: "Building",
-      hrvDelta: "CONSISTENT HABIT",
-      status: "STEADY",
+      hrv: "Context",
+      hrvDelta: "FROM YOU",
+      status: "TALK",
     },
     {
-      name: "Life Disrupted",
-      tag: "ADAPT",
-      values: [0.70, 0.96, 0.90, 0.65, 0.82, 0.86],
-      recovery: "ADAPT",
-      recoveryStatus: "PLAN ADJUSTED",
+      name: "Shared Planning",
+      tag: "PLAN",
+      values: [0.78, 0.92, 0.90, 0.82, 0.88, 0.86],
+      recovery: "PLAN",
+      recoveryStatus: "BUILT TOGETHER",
       recoveryColor: "var(--accent-orange)",
-      hrv: "Flexing",
-      hrvDelta: "KEEPING PROGRESS",
-      status: "ADAPT",
+      hrv: "Routine",
+      hrvDelta: "TAILORED TO YOU",
+      status: "PLAN",
     },
     {
-      name: "Routine Experiment",
-      tag: "TEST",
-      values: [0.96, 0.45, 0.70, 0.98, 0.95, 0.94],
-      recovery: "TEST",
-      recoveryStatus: "FINDING FIT",
+      name: "Background Sync",
+      tag: "SYNC",
+      values: [0.94, 0.86, 0.82, 0.96, 0.90, 0.94],
+      recovery: "SYNC",
+      recoveryStatus: "QUIET SIGNALS",
       recoveryColor: "#22c55e",
       hrv: "Learning",
-      hrvDelta: "BODY RESPONSE",
-      status: "TEST",
+      hrvDelta: "YOUR BODY",
+      status: "SYNC",
     }
   ];
 
@@ -549,9 +549,9 @@ const BiometricRadar = ({ isMobile }) => {
     { label: "TRAINING", short: "TRAIN", angle: -Math.PI / 2 },
     { label: "SLEEP", short: "SLEEP", angle: -Math.PI / 6 },
     { label: "RECOVERY", short: "RECOV", angle: Math.PI / 6 },
-    { label: "ADAPTATION", short: "ADAPT", angle: Math.PI / 2 },
-    { label: "ROUTINES", short: "ROUTINE", angle: (5 * Math.PI) / 6 },
-    { label: "CONSISTENCY", short: "CONSIST", angle: (-5 * Math.PI) / 6 },
+    { label: "NUTRITION", short: "FUEL", angle: Math.PI / 2 },
+    { label: "GOALS", short: "GOALS", angle: (5 * Math.PI) / 6 },
+    { label: "ENERGY", short: "ENERGY", angle: (-5 * Math.PI) / 6 },
   ];
 
   const cx = 220;
@@ -589,7 +589,7 @@ const BiometricRadar = ({ isMobile }) => {
             </span>
           </div>
           <div className="mono-tag" style={{ fontSize: isMobile ? '0.58rem' : '0.64rem', color: 'var(--text-tertiary)' }}>
-            TRAINING • SLEEP • RECOVERY
+            QUIET TRACKING • PERSONAL COACH
           </div>
         </div>
 
@@ -940,7 +940,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                 border: '1px solid rgba(225, 29, 72, 0.25)'
               }}>
                 <span className="pulse-dot" style={{ marginRight: '6px' }} />
-                <span>BUILDING // SCREENLESS BAND + AI COACH + YUGUYU GAMES</span>
+                <span>BUILDING // PERSONAL AI COACH + SCREENLESS BAND + YUGUYU GAMES</span>
               </span>
             </motion.div>
 
@@ -950,9 +950,9 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
               transition={{ duration: 1.05, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               style={{ marginBottom: '1.5rem', lineHeight: 1.04, filter: 'drop-shadow(0 6px 28px rgba(0, 0, 0, 0.75))' }}
             >
-              Be your healthiest,{' '}
+              Talk more.{' '}
               <span className="text-gradient-accent">
-                even when you're not consistent.
+                Track less.
               </span>
             </motion.h1>
 
@@ -968,7 +968,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                 lineHeight: 1.7
               }}
             >
-              Yuguyu is building a <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>screenless band</strong> and an <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>AI coach</strong> that adapts when life breaks your plan.
+              Meet your personal <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>AI health and fitness coach</strong>. Plan your routine together, work towards your goals and leave the tracking to <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Yuguyu</strong>.
             </motion.p>
 
             {/* CTAs */}
@@ -1033,7 +1033,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                 />
               </div>
               <div style={{ fontSize: isMobile ? '0.8rem' : '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.4, minWidth: 0, flex: 1 }}>
-                <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Currently Building:</span> Screenless band, adaptive AI coach & upcoming Yuguyu Games
+                <span style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Currently Building:</span> Personal AI coach, screenless band & upcoming Yuguyu Games
               </div>
             </motion.div>
 
@@ -1056,7 +1056,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                   The Coach
                 </div>
                 <div className="mono-tag" style={{ fontSize: '0.64rem', marginTop: '2px' }}>
-                  Adapts When Plans Break
+                  Talk & Plan Together
                 </div>
               </div>
 
@@ -1102,12 +1102,12 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
 // =====================================================================
 const TelemetryRibbon = () => {
   const streamItems = [
-    { label: 'THE COACH', val: 'ADAPTS WHEN LIFE BREAKS YOUR PLAN', status: 'BUILDING' },
-    { label: 'THE BAND', val: 'SCREENLESS TRAINING, SLEEP & RECOVERY', status: 'COMING' },
+    { label: 'THE COACH', val: 'TALK TO YOUR COACH AND PLAN TOGETHER', status: 'BUILDING' },
+    { label: 'THE BAND', val: 'QUIETLY WORKING IN THE BACKGROUND', status: 'COMING' },
+    { label: 'INTELLIGENCE', val: 'LEAVE THE NUMBERS TO YUGUYU', status: 'BUILDING' },
+    { label: 'PERSONALISATION', val: 'LEARNS YOU AND YOUR BODY', status: 'BUILDING' },
+    { label: 'YOUR JOURNEY', val: 'WORKOUTS, HABITS AND MILESTONES', status: 'BUILDING' },
     { label: 'YUGUYU GAMES', val: 'DESIGNED FOR THE FITNESS COMMUNITY', status: 'COMING' },
-    { label: 'ROUTINES', val: 'EXPERIMENT TO FIND WHAT WORKS', status: 'BUILDING' },
-    { label: 'CONSISTENCY', val: 'KEEP PROGRESS IN INCONSISTENT TIMES', status: 'BUILDING' },
-    { label: 'FOCUS', val: 'ZERO SCREENS OR DISTRACTIONS', status: 'COMING' },
   ];
 
   return (
@@ -1152,10 +1152,10 @@ const TelemetryRibbon = () => {
 // =====================================================================
 const ProblemSection = ({ isMobile }) => {
   const siloItems = [
-    { icon: <Activity size={22} />, title: "Rigid Plans", subtitle: "Built for ideal schedules", stat: "Breaks easily", tag: "INFLEXIBLE" },
-    { icon: <Utensils size={22} />, title: "Generic Routines", subtitle: "No room to experiment", stat: "Ignores your body", tag: "ONE SIZE" },
-    { icon: <Watch size={22} />, title: "Noisy Screens", subtitle: "Alerts, pings, and clutter", stat: "Constant distraction", tag: "NOISY" },
-    { icon: <MoonIcon size={22} />, title: "Inconsistent Weeks", subtitle: "Travel, work, and life shifts", stat: "Lost momentum", tag: "RESTARTS" },
+    { icon: <Activity size={22} />, title: "Data Overload", subtitle: "Charts, scores, and percentages", stat: "Too much noise", tag: "COMPLEXITY" },
+    { icon: <Utensils size={22} />, title: "Manual Logging", subtitle: "Every meal, rep, and metric", stat: "Constant input", tag: "EFFORT" },
+    { icon: <Watch size={22} />, title: "Noisy Screens", subtitle: "Alerts, pings, and bright displays", stat: "Always checking", tag: "DISTRACTING" },
+    { icon: <MoonIcon size={22} />, title: "Disconnected Tools", subtitle: "Separate apps for every number", stat: "No clear picture", tag: "FRAGMENTED" },
   ];
 
   return (
@@ -1175,19 +1175,19 @@ const ProblemSection = ({ isMobile }) => {
               background: 'var(--bg-tertiary)', color: 'var(--text-secondary)',
               border: '1px solid var(--border-light)', marginBottom: '1.25rem', display: 'inline-flex'
             }}>
-              01 // WHY FITNESS PLANS BREAK
+              01 // THE PROBLEM
             </span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 style={{ marginTop: '0.75rem', marginBottom: '1.25rem' }}>
-              Life isn't consistent.<br />
-              <span className="text-gradient">Your fitness plan should adapt.</span>
+              When did staying healthy<br />
+              <span className="text-gradient">become so complicated?</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1.02rem' : '1.18rem', maxWidth: '620px', margin: '0 auto' }}>
-              Most fitness apps expect perfect weeks. When work, travel, or life interrupts your routine, rigid plans break and people lose progress.
-              <strong style={{ color: 'var(--text-primary)' }}> Yuguyu is building a system designed for inconsistent times.</strong>
+              Sleep scores. Recovery percentages. Heart rate variability. Calories. Steps. There's more health data available than ever.
+              <strong style={{ color: 'var(--text-primary)' }}> Making sense of it shouldn't be another daily task.</strong>
             </p>
           </Reveal>
         </div>
@@ -1256,13 +1256,13 @@ const ProblemSection = ({ isMobile }) => {
             }}
           >
             <span className="mono-tag" style={{ color: 'var(--accent-red)', marginBottom: '0.5rem', display: 'inline-block' }}>
-              WHAT WE ARE BUILDING
+              CORE PHILOSOPHY
             </span>
             <h3 style={{ fontSize: isMobile ? '1.35rem' : '1.75rem', marginBottom: '1rem' }}>
-              A Fitness Ecosystem Built for Real Life.
+              Talk to your coach. Plan together.
             </h3>
             <p style={{ fontSize: isMobile ? '0.95rem' : '1.08rem', color: 'var(--text-secondary)', maxWidth: '660px', margin: '0 auto', lineHeight: 1.7 }}>
-              Yuguyu is building a screenless band and an AI coach that helps you experiment with your routines to find what works for your body, adapts when life breaks your plan, and Yuguyu Games, currently being designed and built for the fitness community.
+              Yuguyu brings together a personal AI coach and a screenless wearable. Talk about your goals and lifestyle, plan your routine together, and leave the numbers to Yuguyu.
             </p>
           </div>
         </Reveal>
@@ -1301,13 +1301,13 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 style={{ marginTop: '0.75rem', marginBottom: '1.25rem' }}>
-              The Screenless Band.<br />
-              <span className="text-gradient-accent">Built Without Distractions.</span>
+              Quietly working<br />
+              <span className="text-gradient-accent">in the background.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1.02rem' : '1.18rem', maxWidth: '640px', margin: '0 auto' }}>
-              A screenless band that tracks your training, sleep and recovery without distractions.
+              A screenless wearable that keeps your coach connected to your body. No distracting screens. No constant checking. Just the information your coach needs to guide you.
             </p>
           </Reveal>
         </div>
@@ -1332,7 +1332,7 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
                   <span className="mono-tag" style={{ color: 'var(--accent-red)', fontWeight: 700 }}>
-                    01 // ECOSYSTEM SYNC
+                    01 // CONVERSATIONAL CONTEXT
                   </span>
                   <span className="mono-tag" style={{ background: 'var(--bg-tertiary)', padding: '3px 9px', borderRadius: '4px' }}>
                     BUILDING
@@ -1340,10 +1340,10 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                 </div>
 
                 <h3 style={{ fontSize: isMobile ? '1.35rem' : '1.65rem', marginBottom: '0.85rem' }}>
-                  Connect With Your Routines
+                  Guided by Your Conversations
                 </h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: '1.75rem' }}>
-                  Yuguyu is being built to fit seamlessly into your daily habits and existing trackers while our screenless band is in development, bringing training, sleep, and recovery signals together for your AI coach.
+                  Tell your coach what you want to achieve, how you live, and how you feel. The wearable adds continuous body data behind the scenes so your coach guides every step around real life.
                 </p>
 
                 {/* Telemetry Metric Widgets */}
@@ -1372,10 +1372,10 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                     </div>
                     <div>
                       <div style={{ fontSize: '0.62rem', fontFamily: 'var(--font-mono)', color: 'var(--text-tertiary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                        ECOSYSTEM SYNC
+                        CONVERSATIONS
                       </div>
                       <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#10B981', letterSpacing: '-0.01em' }}>
-                        Building <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-secondary)' }}>WEARABLE BRIDGE</span>
+                        Personal <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--text-secondary)' }}>YOUR CONTEXT</span>
                       </div>
                     </div>
                   </div>
@@ -1399,10 +1399,10 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                     </div>
                     <div>
                       <div style={{ fontSize: '0.62rem', fontFamily: 'var(--font-mono)', color: 'var(--text-tertiary)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                        CORE FOCUS
+                        PLANNING
                       </div>
                       <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
-                        Adaptive <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--accent-red)' }}>COACHING</span>
+                        Together <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--accent-red)' }}>YOUR COACH</span>
                       </div>
                     </div>
                   </div>
@@ -1412,16 +1412,16 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
               {/* Tag Pills */}
               <div style={{ display: 'flex', gap: '0.65rem', flexWrap: 'wrap', paddingTop: '1rem', borderTop: '1px solid var(--border-light)' }}>
                 <span className="mono-tag" style={{ background: 'var(--bg-tertiary)', padding: '4px 10px', borderRadius: '6px' }}>
-                  APPLE HEALTH
+                  GOALS & PREFERENCES
                 </span>
                 <span className="mono-tag" style={{ background: 'var(--bg-tertiary)', padding: '4px 10px', borderRadius: '6px' }}>
-                  WHOOP
+                  DAILY CONTEXT
                 </span>
                 <span className="mono-tag" style={{ background: 'var(--bg-tertiary)', padding: '4px 10px', borderRadius: '6px' }}>
-                  OURA RING
+                  ROUTINE PLANNING
                 </span>
                 <span className="mono-tag" style={{ background: 'var(--bg-tertiary)', padding: '4px 10px', borderRadius: '6px' }}>
-                  GARMIN CONNECT
+                  PERSONAL GUIDANCE
                 </span>
               </div>
             </div>
@@ -1447,10 +1447,10 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                 </div>
 
                 <h3 style={{ fontSize: isMobile ? '1.35rem' : '1.65rem', marginBottom: '0.85rem' }}>
-                  The Upcoming Screenless Band
+                  The Band Behind the Coach
                 </h3>
                 <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', lineHeight: 1.7, marginBottom: '1.75rem' }}>
-                  Yuguyu is building a screenless band that tracks your training, sleep and recovery without distractions, with no glowing screen, no buzzing alerts, and built for everyday wear.
+                  Yuguyu is building a screenless wearable that continuously collects health and activity data in the background, giving your coach what it needs without asking you to check a display.
                 </p>
 
                 {/* Telemetry Metric Widgets */}
@@ -1548,12 +1548,12 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
             </Reveal>
             <Reveal delay={0.08}>
               <h3 style={{ fontSize: isMobile ? '1.5rem' : '1.95rem', marginBottom: '0.75rem' }}>
-                Designed for Training, Sleep, and Recovery.
+                Continuous Signals Without the Noise.
               </h3>
             </Reveal>
             <Reveal delay={0.12}>
               <p style={{ color: 'var(--text-secondary)', fontSize: '0.96rem', lineHeight: 1.6 }}>
-                A screenless band that tracks your training, sleep and recovery without distractions, coming soon as part of the Yuguyu ecosystem.
+                Designed to keep your coach connected to your training, sleep, and recovery while you focus on your day.
               </p>
             </Reveal>
           </div>
@@ -1587,14 +1587,14 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                 <div className="cinematic-text-body" style={{ padding: isMobile ? '0 0.75rem 1.25rem' : '0 1.75rem 2rem', marginTop: isMobile ? '-2rem' : '-3rem' }}>
                   <div>
                     <h4 style={{ fontSize: '1.18rem', marginBottom: '0.45rem', color: 'var(--text-primary)', textShadow: '0 2px 12px rgba(0,0,0,0.8)' }}>
-                      Training Without Screens
+                      Training Without Checking a Screen
                     </h4>
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
-                      A low profile strap designed for workouts and everyday movement with zero fragile displays or buzzing notifications pulling your attention away.
+                      A low profile strap designed to capture workouts and daily movement effortlessly so your coach has the numbers while you train.
                     </p>
                   </div>
                   <div className="mono-tag" style={{ color: 'var(--text-tertiary)', fontSize: '0.68rem', marginTop: '1.25rem', borderTop: '1px solid var(--border-light)', paddingTop: '0.75rem' }}>
-                    WORKOUT TRACKING • ZERO DISTRACTIONS
+                    WORKOUT CAPTURE • NO SCREEN CHECKING
                   </div>
                 </div>
               </div>
@@ -1624,14 +1624,14 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                 <div className="cinematic-text-body" style={{ padding: isMobile ? '0 0.75rem 1.25rem' : '0 1.75rem 2rem', marginTop: isMobile ? '-2rem' : '-3rem' }}>
                   <div>
                     <h4 style={{ fontSize: '1.18rem', marginBottom: '0.45rem', color: 'var(--text-primary)', textShadow: '0 2px 12px rgba(0,0,0,0.8)' }}>
-                      Rest Without Digital Noise
+                      Sleep Without Bedroom Glow
                     </h4>
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
-                      Screenless design keeps bright screens and notifications out of your bedroom while quietly tracking sleep patterns overnight.
+                      Screenless design keeps displays and notifications off your wrist overnight while collecting sleep signals for your coach.
                     </p>
                   </div>
                   <div className="mono-tag" style={{ color: 'var(--text-tertiary)', fontSize: '0.68rem', marginTop: '1.25rem', borderTop: '1px solid var(--border-light)', paddingTop: '0.75rem' }}>
-                    SLEEP TRACKING • NO GLOWING SCREENS
+                    OVERNIGHT SIGNALS • QUIET DESIGN
                   </div>
                 </div>
               </div>
@@ -1661,14 +1661,14 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                 <div className="cinematic-text-body" style={{ padding: isMobile ? '0 0.75rem 1.25rem' : '0 1.75rem 2rem', marginTop: isMobile ? '-2rem' : '-3rem' }}>
                   <div>
                     <h4 style={{ fontSize: '1.18rem', marginBottom: '0.45rem', color: 'var(--text-primary)', textShadow: '0 2px 12px rgba(0,0,0,0.8)' }}>
-                      Recovery Across Busy Days
+                      Recovery Tracked For You
                     </h4>
                     <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', lineHeight: 1.65, margin: 0 }}>
-                      Tracks recovery signals continuously so the AI coach knows when to push and when to adapt your routine during inconsistent weeks.
+                      Gathers continuous recovery signals in the background and brings only the meaningful patterns into your coaching conversations.
                     </p>
                   </div>
                   <div className="mono-tag" style={{ color: 'var(--text-tertiary)', fontSize: '0.68rem', marginTop: '1.25rem', borderTop: '1px solid var(--border-light)', paddingTop: '0.75rem' }}>
-                    RECOVERY SIGNALS • ADAPTIVE INPUT
+                    BACKGROUND RECOVERY • COACH READY
                   </div>
                 </div>
               </div>
@@ -1685,18 +1685,18 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
         }}>
           {[
             {
-              title: "Zero Screens. Zero Distractions.",
-              desc: "Traditional smartwatches pull your focus with emails, texts, and alarms. Yuguyu is building a screenless band that stays quietly in the background while you live and train.",
+              title: "Quietly Working in the Background",
+              desc: "No bright screens, no constant checking, and no dashboard homework. The wearable stays out of your way while keeping your coach informed.",
               icon: <Watch size={20} color="var(--accent-red)" />
             },
             {
-              title: "Built for Everyday Consistency",
-              desc: "Designed to be comfortable enough for workouts, busy workdays, and sleep so your training, sleep, and recovery data stays continuous even during inconsistent weeks.",
+              title: "Data Collected For Your Coach",
+              desc: "Designed to be worn comfortably through workouts, workdays, and sleep so your coach always has a clear picture of your body.",
               icon: <Shield size={20} color="var(--accent-red)" />
             },
             {
-              title: "Connected to Your AI Coach",
-              desc: "Signals tracked by the band feed directly into your AI coach, helping you experiment with routines and adapt when life breaks your plan.",
+              title: "The Longer You Wear It",
+              desc: "Paired with your conversations, continuous wearable data helps your coach learn your body and deliver increasingly personalised guidance.",
               icon: <Brain size={20} color="var(--accent-red)" />
             }
           ].map((item, idx) => (
@@ -1741,10 +1741,10 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                 COMING SOON
               </span>
               <h4 style={{ fontSize: isMobile ? '1.2rem' : '1.35rem', marginBottom: '0.25rem' }}>
-                Follow the Build & Get Early Access
+                Ready to meet your coach?
               </h4>
               <p style={{ fontSize: '0.88rem', color: 'var(--text-secondary)', margin: 0 }}>
-                Yuguyu is building a screenless band, an adaptive AI coach, and Yuguyu Games.
+                A more personal way to manage your health and fitness is coming.
               </p>
             </div>
             <button
@@ -1776,17 +1776,17 @@ const TelemetryMatrixSection = ({ isMobile }) => {
       icon: <HeartPulse size={18} />,
       source: 'THE BAND (COMING)',
       sourceType: 'wearable',
-      headline: 'Heart and Recovery Dynamics',
-      purpose: 'Understand cardiovascular trends, training response, stress, and recovery against your own baseline so the AI coach can adapt when life interrupts your routine.',
+      headline: 'Heart and Recovery Signals',
+      purpose: 'Your coach follows cardiovascular trends, training load, and recovery against your own baseline, bringing important patterns to your attention.',
       metrics: [
-        { name: 'Heart Rate (HR)', desc: 'Continuous beats per minute tracking across daily life and workouts', sample: 'COMING' },
-        { name: 'Resting Heart Rate (RHR)', desc: 'Overnight resting pulse to spot strain and recovery shifts', sample: 'COMING' },
-        { name: 'Heart Rate Variability (HRV)', desc: 'Recovery trend signal compared to your personal baseline', sample: 'COMING' },
-        { name: 'Exercise Heart Rate', desc: 'Cardiovascular effort across strength, running, and conditioning', sample: 'COMING' },
+        { name: 'Heart Rate (HR)', desc: 'Continuous beats per minute collected quietly across daily life and workouts', sample: 'COMING' },
+        { name: 'Resting Heart Rate (RHR)', desc: 'Overnight resting pulse monitored to spot recovery shifts', sample: 'COMING' },
+        { name: 'Heart Rate Variability (HRV)', desc: 'Recovery signal reviewed by your coach against your baseline', sample: 'COMING' },
+        { name: 'Exercise Heart Rate', desc: 'Effort intensity across strength, running, and conditioning', sample: 'COMING' },
         { name: 'Post Workout Recovery', desc: 'How quickly your heart rate settles after training sessions', sample: 'COMING' },
-        { name: 'Aerobic Fitness Trend', desc: 'Long term cardiovascular capacity tracking over time', sample: 'BUILDING' },
+        { name: 'Aerobic Fitness Trend', desc: 'Long term cardiovascular fitness tracked automatically over time', sample: 'BUILDING' },
       ],
-      aiInterpretation: 'We are building the AI coach to track how your cardiovascular recovery responds to each routine experiment, and scale intensity automatically when sleep or stress breaks your week.'
+      aiInterpretation: 'Your coach tracks cardiovascular recovery patterns behind the scenes and brings anything noteworthy into your conversations when planning what comes next.'
     },
     {
       id: 'sleep',
@@ -1794,20 +1794,20 @@ const TelemetryMatrixSection = ({ isMobile }) => {
       icon: <MoonIcon size={18} />,
       source: 'BAND + APP (BUILDING)',
       sourceType: 'hybrid',
-      headline: 'Rest Consistency & Recovery',
-      purpose: 'Combines overnight sleep signals with training load and how you feel so your coach knows whether to push, experiment, or adjust when sleep gets short.',
+      headline: 'Overnight Rest & Readiness',
+      purpose: 'Pairs overnight sleep signals with training load and how you feel, letting your coach guide intensity without making you interpret sleep scores.',
       metrics: [
-        { name: 'Total Sleep Duration', desc: 'Time asleep minus wake interruptions, tracked without a screen', sample: 'COMING' },
-        { name: 'Sleep & Wake Timing', desc: 'How consistent your sleep window stays across busy weeks', sample: 'COMING' },
-        { name: 'Sleep Consistency', desc: 'Patterns across weekdays, travel, and disrupted schedules', sample: 'BUILDING' },
+        { name: 'Total Sleep Duration', desc: 'Time asleep minus wake interruptions, gathered without a screen', sample: 'COMING' },
+        { name: 'Sleep & Wake Timing', desc: 'Overnight sleep and wake timing captured quietly in the background', sample: 'COMING' },
+        { name: 'Sleep Rhythm', desc: 'Sleep patterns across your daily routine and training weeks', sample: 'BUILDING' },
         { name: 'Sleep Efficiency', desc: 'Time spent asleep relative to time in bed', sample: 'COMING' },
         { name: 'Sleep Latency', desc: 'How long it takes to wind down and fall asleep', sample: 'COMING' },
         { name: 'Sleep Interruptions', desc: 'Overnight restlessness and wake events', sample: 'COMING' },
         { name: 'Sleep Stages', desc: 'Estimated light, deep, and REM sleep breakdown', sample: 'COMING' },
-        { name: 'Daily Recovery Readiness', desc: 'Overall readiness estimate guiding today’s plan', sample: 'BUILDING' },
-        { name: 'Reported Muscle Soreness', desc: 'Quick check in logged in the Yuguyu app', sample: 'BUILDING' },
+        { name: 'Daily Readiness', desc: 'Readiness signal helping your coach plan today’s intensity', sample: 'BUILDING' },
+        { name: 'Reported Muscle Soreness', desc: 'Shared quickly in conversation or check in with your coach', sample: 'BUILDING' },
       ],
-      aiInterpretation: 'When travel, late nights, or busy schedules cut sleep short, the coach we are building adapts your workout so you stay healthy without losing progress.'
+      aiInterpretation: 'Instead of asking you to decode sleep scores every morning, your coach reviews overnight signals and turns them into clear daily training guidance.'
     },
     {
       id: 'activity',
@@ -1816,18 +1816,18 @@ const TelemetryMatrixSection = ({ isMobile }) => {
       source: 'THE BAND (COMING)',
       sourceType: 'wearable',
       headline: 'Daily Movement & Training Load',
-      purpose: 'Track how much you move outside the gym as well as during workouts, helping you see how daily movement affects your energy and recovery.',
+      purpose: 'Captures movement outside the gym alongside structured workouts so your coach understands your full daily activity.',
       metrics: [
-        { name: 'Daily Step Count', desc: 'Total daily walking and movement volume', sample: 'COMING' },
-        { name: 'Distance Travelled', desc: 'Total distance covered across training and daily life', sample: 'COMING' },
+        { name: 'Daily Step Count', desc: 'Daily walking and movement volume captured in the background', sample: 'COMING' },
+        { name: 'Distance Covered', desc: 'Total distance across workouts and everyday movement', sample: 'COMING' },
         { name: 'Active Minutes', desc: 'Time spent in moderate to vigorous movement', sample: 'COMING' },
-        { name: 'Sedentary Time', desc: 'Periods of sitting during workdays and travel', sample: 'BUILDING' },
-        { name: 'Active Energy', desc: 'Movement energy expenditure across workouts and daily activity', sample: 'COMING' },
+        { name: 'Sedentary Time', desc: 'Periods of rest and sitting across your workday', sample: 'BUILDING' },
+        { name: 'Active Energy', desc: 'Movement output across training and daily activity', sample: 'COMING' },
         { name: 'Baseline Energy', desc: 'Estimated daily baseline energy needs', sample: 'BUILDING' },
         { name: 'Workout Detection', desc: 'Automatic recognition of walking, running, and training sessions', sample: 'COMING' },
         { name: 'Route & Pace (Connected)', desc: 'Outdoor pace and distance via connected phone', sample: 'BUILDING' },
       ],
-      aiInterpretation: 'High activity workdays or long travel days add real load. Yuguyu is building models that factor daily movement into your workout plan automatically.'
+      aiInterpretation: 'Your coach automatically combines daily walking, movement, and workouts together so you never have to manually log every step or session.'
     },
     {
       id: 'workout',
@@ -1835,18 +1835,18 @@ const TelemetryMatrixSection = ({ isMobile }) => {
       icon: <Target size={18} />,
       source: 'YUGUYU APP (BUILDING)',
       sourceType: 'app',
-      headline: 'Training Routines & Adaptation',
-      purpose: 'Experiment with your routines to find what works for your body. When life breaks your plan, the coach adapts sets, volume, and schedule so you don’t lose progress.',
+      headline: 'Your Journey, Documented',
+      purpose: 'Keep a clear record of your workouts, habits, milestones, and conversations so you can see your progress and plan what comes next with your coach.',
       metrics: [
-        { name: 'Exercises, Sets, Reps & Weights', desc: 'Flexible logging for strength, conditioning, and bodyweight sessions', sample: 'BUILDING' },
-        { name: 'Training Volume', desc: 'Total workload across sessions and weeks', sample: 'BUILDING' },
-        { name: 'Personal Milestones', desc: 'Tracking strength and conditioning progress over time', sample: 'COMING' },
-        { name: 'Workout Duration', desc: 'Session length adapted to the time you actually have', sample: 'BUILDING' },
-        { name: 'Routine Experiments', desc: 'Compare splits, exercises, and schedules to see what fits your body', sample: 'BUILDING' },
-        { name: 'Effort & RPE', desc: 'How hard a session felt alongside recovery data', sample: 'BUILDING' },
-        { name: 'Training Consistency', desc: 'Tracks consistency across calm and disrupted weeks', sample: 'BUILDING' },
+        { name: 'Exercises, Sets, Reps & Weights', desc: 'Clean record of strength, conditioning, and bodyweight sessions', sample: 'BUILDING' },
+        { name: 'Training Volume', desc: 'Workload documented across sessions, weeks, and blocks', sample: 'BUILDING' },
+        { name: 'Personal Milestones', desc: 'Strength, endurance, and habit milestones saved automatically', sample: 'COMING' },
+        { name: 'Workout Duration', desc: 'Session lengths planned together around your schedule', sample: 'BUILDING' },
+        { name: 'Planned Routines', desc: 'Workouts and splits built collaboratively with your coach', sample: 'BUILDING' },
+        { name: 'Effort & RPE', desc: 'How sessions felt captured right alongside wearable data', sample: 'BUILDING' },
+        { name: 'Session History', desc: 'Organized log of workouts and conversations over time', sample: 'BUILDING' },
       ],
-      aiInterpretation: 'Miss two days because of work? The AI coach adjusts your split and session volume instead of forcing a rigid schedule, keeping your long term progress intact.'
+      aiInterpretation: 'Talk with your coach to review recent workouts, reflect on milestones, and plan what comes next without maintaining spreadsheets.'
     },
     {
       id: 'respiratory',
@@ -1854,15 +1854,15 @@ const TelemetryMatrixSection = ({ isMobile }) => {
       icon: <Wind size={18} />,
       source: 'THE BAND (COMING)',
       sourceType: 'wearable',
-      headline: 'Recovery Markers & Baseline Shifts',
-      purpose: 'Adds quiet overnight context to your recovery so the AI coach can spot when your body needs lighter training before burnout hits. Estimates, not medical testing.',
+      headline: 'Quiet Overnight Context',
+      purpose: 'Adds gentle overnight biometric context so your coach spots meaningful patterns in your body early. Estimates, not medical testing.',
       metrics: [
-        { name: 'Respiratory Rate', desc: 'Breathing rate trends during overnight sleep', sample: 'COMING' },
+        { name: 'Respiratory Rate', desc: 'Breathing rate trends observed quietly during sleep', sample: 'COMING' },
         { name: 'Blood Oxygen (SpO₂)', desc: 'Estimated oxygen saturation trends via optical sensing', sample: 'COMING' },
-        { name: 'Overnight Skin Temperature', desc: 'Shifts relative to your own baseline during rest', sample: 'COMING' },
+        { name: 'Overnight Skin Temperature', desc: 'Subtle shifts relative to your own baseline during rest', sample: 'COMING' },
         { name: 'Future Sensor Expansion', desc: 'Additional biometric capabilities explored on our roadmap', sample: 'COMING' },
       ],
-      aiInterpretation: 'When overnight baseline shifts suggest extra strain, the coach we are building dials back intensity early so one rough week does not derail your consistency.'
+      aiInterpretation: 'Your coach watches overnight baseline patterns in the background and brings anything worth noting into your conversation.'
     },
     {
       id: 'nutrition',
@@ -1870,37 +1870,37 @@ const TelemetryMatrixSection = ({ isMobile }) => {
       icon: <Utensils size={18} />,
       source: 'YUGUYU APP (BUILDING)',
       sourceType: 'app',
-      headline: 'Fueling, Habits & Body Trends',
-      purpose: 'Connects simple nutrition and habit logging with your training and recovery so you can see how fueling affects your energy and performance.',
+      headline: 'Simple Nutrition & Habits',
+      purpose: 'Discuss meals, hydration, and nutrition preferences with your coach so fueling aligns with your goals without tedious calorie counting.',
       metrics: [
-        { name: 'Daily Intake', desc: 'Simple meal logging built for busy schedules', sample: 'BUILDING' },
-        { name: 'Protein, Carbs & Fat', desc: 'Macronutrient patterns paired with training load', sample: 'BUILDING' },
-        { name: 'Hydration & Fiber', desc: 'Everyday recovery and digestion habits', sample: 'BUILDING' },
-        { name: 'Meal Timing', desc: 'Experimenting with eating windows around workouts and sleep', sample: 'BUILDING' },
-        { name: 'Energy Balance', desc: 'Intake context paired with daily activity', sample: 'BUILDING' },
-        { name: 'Weight Trend', desc: 'Rolling trend view without day to day noise', sample: 'BUILDING' },
+        { name: 'Daily Intake', desc: 'Share meals conversationally with your coach', sample: 'BUILDING' },
+        { name: 'Protein, Carbs & Fat', desc: 'Macronutrient balance paired with your training plan', sample: 'BUILDING' },
+        { name: 'Hydration & Fiber', desc: 'Simple daily recovery and nutrition habits', sample: 'BUILDING' },
+        { name: 'Meal Timing', desc: 'Plan eating windows around workouts and sleep preferences', sample: 'BUILDING' },
+        { name: 'Energy Balance', desc: 'Intake context paired with daily movement', sample: 'BUILDING' },
+        { name: 'Weight Trend', desc: 'Calm rolling trend view without daily noise', sample: 'BUILDING' },
         { name: 'Body Composition', desc: 'Optional trends via compatible smart scales', sample: 'COMING' },
       ],
-      aiInterpretation: 'Experiment with pre workout fueling or evening meal timing and let the coach highlight what actually improves your sleep and training recovery.'
+      aiInterpretation: 'Share your food preferences and routine with your coach to plan simple nutrition habits that support your workouts and energy.'
     },
     {
       id: 'stress',
-      name: 'Stress & Check Ins',
+      name: 'Lifestyle & Check Ins',
       icon: <Smile size={18} />,
       source: 'APP + BAND (BUILDING)',
       sourceType: 'hybrid',
-      headline: 'Life Context & Recovery Check Ins',
-      purpose: 'Combines quick check ins about schedule disruptions, mood, and soreness with band signals so the AI coach understands real life, not just gym numbers.',
+      headline: 'Conversations & Daily Context',
+      purpose: 'Combines conversations about your day, goals, and lifestyle with wearable signals so your coach understands you and your body together.',
       metrics: [
         { name: 'Physiological Stress', desc: 'Autonomic strain patterns inferred from heart and recovery signals', sample: 'COMING' },
-        { name: 'Mood & Energy Check In', desc: 'Fast daily check in inside the Yuguyu app', sample: 'BUILDING' },
-        { name: 'Schedule Disruptions', desc: 'Log travel, late nights, or busy days so plans adapt', sample: 'BUILDING' },
-        { name: 'Muscle Soreness', desc: 'Quick feedback on how your body feels before training', sample: 'BUILDING' },
-        { name: 'Routine Adherence', desc: 'Experiment tracking across inconsistent weeks', sample: 'BUILDING' },
-        { name: 'Caffeine & Alcohol Timing', desc: 'See how late caffeine or alcohol affects your sleep and recovery', sample: 'BUILDING' },
-        { name: 'Wellness Notes', desc: 'Context when you feel run down so the coach scales back', sample: 'BUILDING' },
+        { name: 'Mood & Energy Check In', desc: 'Share how you feel naturally with your coach', sample: 'BUILDING' },
+        { name: 'Daily Schedule', desc: 'Tell your coach about your routine and upcoming plans', sample: 'BUILDING' },
+        { name: 'Muscle Soreness', desc: 'Quick context on how your body feels before training', sample: 'BUILDING' },
+        { name: 'Daily Habits', desc: 'Habits tracked collaboratively around your goals', sample: 'BUILDING' },
+        { name: 'Caffeine & Evening Habits', desc: 'Notice how timing connects with your sleep and energy', sample: 'BUILDING' },
+        { name: 'Conversation Notes', desc: 'Important notes and preferences remembered by your coach', sample: 'BUILDING' },
       ],
-      aiInterpretation: 'Life happens. Logging a hectic week tells the coach to shift into maintenance mode so you keep moving forward without guilt or burnout.'
+      aiInterpretation: 'The more you talk, the better your coach understands your day, your preferences, and how to build a routine that fits you.'
     }
   ];
 
@@ -1925,18 +1925,18 @@ const TelemetryMatrixSection = ({ isMobile }) => {
               background: 'rgba(225, 29, 72, 0.08)', color: 'var(--accent-red)',
               border: '1px solid rgba(225, 29, 72, 0.2)', marginBottom: '1.25rem', display: 'inline-flex'
             }}>
-              02 // SIGNALS WE ARE BUILDING
+              02 // HEALTH INTELLIGENCE
             </span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 style={{ marginTop: '0.75rem', marginBottom: '1.25rem' }}>
-              Signals that power<br />
-              <span className="text-gradient">adaptation and experimentation.</span>
+              Leave the numbers<br />
+              <span className="text-gradient">to your coach.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1rem' : '1.15rem' }}>
-              Explore the training, sleep, recovery, and lifestyle signals we are building into Yuguyu so your AI coach can adapt when life breaks your plan.
+              Your coach follows your health metrics, identifies patterns and brings the important things to your attention. Explore the numbers whenever you want, without having to monitor them every day.
             </p>
           </Reveal>
         </div>
@@ -2082,7 +2082,7 @@ const TelemetryMatrixSection = ({ isMobile }) => {
               </div>
               <div>
                 <span className="mono-tag" style={{ color: 'var(--accent-red)', fontWeight: 700, display: 'block', marginBottom: '4px' }}>
-                  YUGUYU AI COACH // HOW IT ADAPTS (COMING)
+                  YUGUYU AI COACH // HOW IT GUIDES YOU (COMING)
                 </span>
                 <p style={{ margin: 0, fontSize: '0.92rem', color: 'var(--text-primary)', lineHeight: 1.6 }}>
                   {current.aiInterpretation}
@@ -2106,48 +2106,48 @@ const CalculatedIndicesSection = ({ isMobile }) => {
   const indices = [
     {
       num: '01',
-      title: 'Daily Recovery Readiness',
+      title: 'Daily Readiness',
       score: 'BUILDING',
       status: 'Recovery Synthesis',
       color: '#22c55e',
-      desc: 'Combines overnight sleep, heart rate recovery signals, recent training strain, and how you feel in the morning.',
-      impact: 'Helps the AI coach decide whether to push your session, run an experiment, or scale back so you keep momentum.'
+      desc: 'Combines overnight sleep, heart recovery signals, recent training load, and how you feel.',
+      impact: 'Helps your coach recommend the right focus and intensity for your day.'
     },
     {
       num: '02',
-      title: 'Sleep & Routine Consistency',
+      title: 'Sleep & Rhythm',
       score: 'COMING',
-      status: 'Circadian Patterns',
+      status: 'Overnight Patterns',
       color: 'var(--accent-purple)',
-      desc: 'Tracks sleep duration, timing shifts, and how irregular schedules affect your next day energy and focus.',
-      impact: 'Guides realistic sleep and training adjustments when work, travel, or life interrupts your normal rhythm.'
+      desc: 'Follows sleep duration, timing, and overnight rest quality quietly in the background.',
+      impact: 'Gives your coach clear context on how rested your body is without dashboard homework.'
     },
     {
       num: '03',
-      title: 'Adaptive Training Load',
+      title: 'Personalised Training Plan',
       score: 'BUILDING',
-      status: 'Dynamic Replanning',
+      status: 'Collaborative Planning',
       color: 'var(--accent-red)',
-      desc: 'Weighs recent workout volume, soreness, and recovery capacity against what your upcoming week actually looks like.',
-      impact: 'Automatically adjusts sets, intensity, and timing when life breaks your plan so you do not lose progress.'
+      desc: 'Aligns workout volume, exercise choices, and pacing with your goals and daily routine.',
+      impact: 'Lets you and your coach build a routine around your life and adjust effortlessly.'
     },
     {
       num: '04',
-      title: 'Routine Experiment Fit',
+      title: 'Personalised Guidance',
       score: 'BUILDING',
-      status: 'Body Response',
+      status: 'Context + Body Data',
       color: 'var(--accent-orange)',
-      desc: 'Compares how different workout splits, times of day, and fueling habits affect your recovery and consistency.',
-      impact: 'Helps you experiment with your routines to discover what genuinely works for your body.'
+      desc: 'Brings together what you share in conversation with patterns captured by the wearable.',
+      impact: 'The more you talk and wear it, the more personal your coach becomes.'
     },
     {
       num: '05',
-      title: 'Long Term Momentum',
+      title: 'Your Documented Journey',
       score: 'COMING',
-      status: 'Consistent Progress',
+      status: 'Milestones & History',
       color: '#06b6d4',
-      desc: 'Follows your multi week training consistency across calm and chaotic weeks as your routines evolve.',
-      impact: 'Keeps you progressing through inconsistent times without losing momentum.'
+      desc: 'Keeps an organized record of your workouts, habits, milestones, and coaching conversations.',
+      impact: 'Lets you look back at how far you have come and plan what comes next with your coach.'
     }
   ];
 
@@ -2169,18 +2169,18 @@ const CalculatedIndicesSection = ({ isMobile }) => {
               background: 'rgba(225, 29, 72, 0.08)', color: 'var(--accent-red)',
               border: '1px solid rgba(225, 29, 72, 0.2)', marginBottom: '1.25rem', display: 'inline-flex'
             }}>
-              03 // ADAPTIVE INTELLIGENCE
+              03 // PERSONALISATION
             </span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 style={{ marginTop: '0.75rem', marginBottom: '1.25rem' }}>
-              The 5 signals Yuguyu connects<br />
-              <span className="text-gradient">to adapt your plan.</span>
+              The more you talk, the better it knows you.<br />
+              <span className="text-gradient">The longer you wear it, the better it knows your body.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1rem' : '1.15rem' }}>
-              Instead of drowning you in raw charts, we are building five core signals that help you experiment with routines and adapt when life breaks your plan.
+              Your conversations provide context. Your wearable provides data. Together, they help your coach deliver increasingly personalised guidance.
             </p>
           </Reveal>
         </div>
@@ -2253,11 +2253,11 @@ const CalculatedIndicesSection = ({ isMobile }) => {
 // =====================================================================
 const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
   const hardwareRoadmap = [
-    { priority: 'Core', tier: 'Building', metric: 'Optical Heart Rate', use: 'Heart rate trends during training and daily recovery', badgeClass: 'badge-essential' },
-    { priority: 'Core', tier: 'Building', metric: 'HRV (Overnight Recovery)', use: 'Recovery baseline to guide when the AI coach adapts your plan', badgeClass: 'badge-essential' },
-    { priority: 'Core', tier: 'Building', metric: 'Motion & Activity Tracking', use: 'Training, movement, and sleep pattern detection without a screen', badgeClass: 'badge-essential' },
-    { priority: 'Core', tier: 'Building', metric: 'Resting Heart Rate', use: 'Overnight resting pulse to monitor recovery across busy weeks', badgeClass: 'badge-essential' },
-    { priority: 'Planned', tier: 'Coming', metric: 'Skin Temperature Trends', use: 'Overnight baseline shifts signaling extra fatigue or strain', badgeClass: 'badge-high' },
+    { priority: 'Core', tier: 'Building', metric: 'Optical Heart Rate', use: 'Heart rate trends shared directly with your coach', badgeClass: 'badge-essential' },
+    { priority: 'Core', tier: 'Building', metric: 'HRV (Overnight Recovery)', use: 'Recovery baseline helping your coach guide your daily plan', badgeClass: 'badge-essential' },
+    { priority: 'Core', tier: 'Building', metric: 'Motion & Activity Tracking', use: 'Quiet training, movement, and sleep tracking without a screen', badgeClass: 'badge-essential' },
+    { priority: 'Core', tier: 'Building', metric: 'Resting Heart Rate', use: 'Overnight resting pulse to inform your coach’s guidance', badgeClass: 'badge-essential' },
+    { priority: 'Planned', tier: 'Coming', metric: 'Skin Temperature Trends', use: 'Overnight baseline shifts surfaced only when relevant', badgeClass: 'badge-high' },
     { priority: 'Planned', tier: 'Coming', metric: 'Respiratory Rate', use: 'Breathing rate trends tracked quietly during sleep', badgeClass: 'badge-high' },
     { priority: 'Planned', tier: 'Coming', metric: 'SpO₂ Blood Oxygen', use: 'Estimated oxygen saturation trends via optical sensing', badgeClass: 'badge-high' },
     { priority: 'Future', tier: 'Roadmap', metric: 'Yuguyu Games', use: 'Being designed and built for the fitness community. More details coming soon.', badgeClass: 'badge-optional' },
@@ -2288,13 +2288,13 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
           </Reveal>
           <Reveal delay={0.1}>
             <h2 style={{ marginTop: '0.75rem', marginBottom: '1.25rem' }}>
-              Band, Coach, and Yuguyu Games.<br />
-              <span className="text-gradient">One connected fitness ecosystem.</span>
+              Personal AI Coach, Screenless Band,<br />
+              <span className="text-gradient">and Yuguyu Games.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1rem' : '1.15rem' }}>
-              Yuguyu brings together a screenless band, an AI coach that adapts when life breaks your plan, and Yuguyu Games, currently being designed and built for the fitness community.
+              Talk to your coach, let the screenless wearable connect your coach to your body, and discover Yuguyu Games, currently being designed and built for the fitness community.
             </p>
           </Reveal>
         </div>
@@ -2323,18 +2323,18 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
               <div className="flow-content">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className="source-badge-app">PILLAR 01</span>
-                  <span className="mono-tag">EXPERIMENT & ADAPT</span>
+                  <span className="mono-tag">TALK & PLAN TOGETHER</span>
                 </div>
                 <h3 style={{ fontSize: '1.4rem', margin: 0 }}>The AI Coach & App</h3>
                 <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                  Experiment with your routines to find what works for your body. When life breaks your plan, the coach adapts it so you don't lose progress.
+                  Tell your coach what you want to achieve, how you live, and how you feel. Plan your workouts, nutrition, sleep, and recovery together while leaving tracking to Yuguyu.
                 </p>
                 <ul style={{ margin: '0.25rem 0 0 0', paddingLeft: '1.2rem', color: 'var(--text-tertiary)', fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  <li>Routine experiments tailored to your schedule</li>
-                  <li>Instant plan adaptations during busy weeks</li>
-                  <li>Workouts, sets, reps & simple habit check ins</li>
-                  <li>Fueling and soreness context</li>
-                  <li>Progress continuity without starting over</li>
+                  <li>Conversational planning around your goals and lifestyle</li>
+                  <li>Clear guidance across workouts, nutrition, sleep, and recovery</li>
+                  <li>Important patterns brought to your attention automatically</li>
+                  <li>Workouts, habits, and milestones documented in one place</li>
+                  <li>Explore the numbers whenever you want</li>
                 </ul>
               </div>
             </div>
@@ -2380,18 +2380,18 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
               <div className="flow-content">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className="source-badge-wearable">PILLAR 02</span>
-                  <span className="mono-tag">ZERO DISTRACTIONS</span>
+                  <span className="mono-tag">BACKGROUND DATA</span>
                 </div>
                 <h3 style={{ fontSize: '1.4rem', margin: 0 }}>The Screenless Band</h3>
                 <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                  A screenless band that tracks your training, sleep and recovery without distractions.
+                  A screenless wearable that keeps your coach connected to your body. No distracting screens. No constant checking.
                 </p>
                 <ul style={{ margin: '0.25rem 0 0 0', paddingLeft: '1.2rem', color: 'var(--text-tertiary)', fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
-                  <li>No screen, no texts, no buzzing notifications</li>
-                  <li>Training effort and daily movement tracking</li>
-                  <li>Overnight sleep duration and consistency</li>
-                  <li>Recovery trends fed directly to your coach</li>
-                  <li>Built for comfortable everyday wear</li>
+                  <li>No screen, no alerts, no constant checking</li>
+                  <li>Continuous training and daily movement capture</li>
+                  <li>Quiet overnight sleep duration and timing signals</li>
+                  <li>Recovery patterns sent straight to your coach</li>
+                  <li>Comfortable design built for everyday wear</li>
                 </ul>
               </div>
             </div>
@@ -2405,10 +2405,10 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
               BUILDING NOW // BAND & ECOSYSTEM ROADMAP
             </span>
             <h3 style={{ fontSize: isMobile ? '1.5rem' : '2.1rem', marginBottom: '0.75rem' }}>
-              What We Are Building Into the Band
+              What the Wearable Captures for Your Coach
             </h3>
             <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
-              Yuguyu is at an early building stage, focusing on reliable training, sleep, and recovery tracking without screen distractions.
+              Yuguyu is building reliable background health and activity tracking so your coach has the right context without making you manage the numbers.
             </p>
           </div>
 
@@ -2461,7 +2461,7 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
           }}>
             <AlertCircle size={20} color="var(--accent-red)" style={{ flexShrink: 0 }} />
             <p style={{ fontSize: '0.84rem', color: 'var(--text-tertiary)', margin: 0, lineHeight: 1.6 }}>
-              <strong>Transparency:</strong> Yuguyu is currently building its screenless band, adaptive AI coach, and upcoming Yuguyu Games. Wellness and recovery insights are designed for general fitness guidance and are not medical diagnoses.
+              <strong>Transparency:</strong> Yuguyu is currently building its personal AI coach, screenless wearable, and upcoming Yuguyu Games. Wellness and recovery insights are designed for general fitness guidance and are not medical diagnoses.
             </p>
           </div>
         </div>
@@ -2480,60 +2480,60 @@ const CoachInAction = ({ isMobile }) => {
 
   const scenarios = [
     {
-      label: "Life Breaks Your Plan",
+      label: "Make a Plan Together",
       athleteImage: "/images/athlete_gym_strength.jpg",
       athleteName: "Concept Scenario 01",
-      athleteRole: "Travel & Busy Work Week",
-      athleteState: "Schedule Disrupted • Concept",
-      query: "Work travel took over this week and I missed planned sessions. How do I keep from losing progress?",
+      athleteRole: "Training & Nutrition Planning",
+      athleteState: "Collaborative Plan • Concept",
+      query: "I want to build strength four days a week and eat better around my workday. Can we map out a routine?",
       analysis: [
-        "Your planned training split broke due to travel and limited gym access.",
-        "Rather than restarting from scratch, the coach adjusts expectations to fit your actual week.",
-        "Shorter, focused sessions protect your habit and conditioning during inconsistent days."
+        "Your coach learns your schedule, preferences, and fitness goals through natural conversation.",
+        "It pairs those goals with your daily energy and recovery patterns from the screenless band.",
+        "Together, you shape a clear workout and nutrition plan tailored to your everyday life."
       ],
-      directive: "Adapting your week to two shorter bodyweight or hotel sessions and prioritizing sleep recovery. When your schedule settles, your regular routine picks up seamlessly without lost progress."
+      directive: "Setting up four balanced strength sessions and simple meal guidelines around your workday, while your band tracks activity, sleep, and recovery quietly in the background."
     },
     {
-      label: "Low Sleep & Recovery",
+      label: "Leave the Numbers to Us",
       athleteImage: "/images/sleep_recovery_rest.jpg",
       athleteName: "Concept Scenario 02",
-      athleteRole: "Rough Night & High Stress",
-      athleteState: "Recovery Low • Concept",
-      query: "I barely slept and feel drained today, even though I had a heavy workout scheduled. What should I do?",
+      athleteRole: "Sleep & Recovery Check-In",
+      athleteState: "Background Tracking • Concept",
+      query: "I keep seeing recovery and heart rate numbers everywhere, how should I train today without guessing?",
       analysis: [
-        "Overnight sleep and recovery signals from the band show your body needs a lighter day.",
-        "Forcing a rigid heavy workout today raises fatigue and makes tomorrow harder to stick to.",
-        "Scaling intensity preserves consistency across the rest of your week."
+        "Your screenless wearable collects sleep duration, heart rate variability, and recovery signals overnight.",
+        "Instead of leaving you to interpret raw percentages, your coach translates what actually matters.",
+        "You get straightforward guidance so staying healthy never feels like another daily chore."
       ],
-      directive: "Swapping today's hard workout for light movement and mobility. Your harder session shifts to later in the week once recovery rebounds."
+      directive: "Your overnight recovery signals look solid, with slightly lighter deep sleep. Keep today's session focused on clean technique and steady pacing, and leave the metrics to us."
     },
     {
-      label: "Routine Experiment",
+      label: "Talk About Your Day",
       athleteImage: "/images/nutrition_fuel_prep.jpg",
       athleteName: "Concept Scenario 03",
-      athleteRole: "Testing What Works",
-      athleteState: "Experiment Active • Concept",
-      query: "I want to figure out whether morning workouts or evening workouts work better for my energy and sleep.",
+      athleteRole: "Lifestyle & Energy Context",
+      athleteState: "Personalised Coaching • Concept",
+      query: "Feeling sluggish after back to back meetings today, though I still want to move before dinner.",
       analysis: [
-        "You are running a structured routine experiment comparing morning vs. evening sessions.",
-        "The screenless band tracks your training effort, sleep quality, and recovery across both.",
-        "Patterns across your own body show which schedule helps you feel and perform better."
+        "Your conversation adds context that sensors alone cannot see, like mental fatigue or how you feel.",
+        "Your wearable data adds how your body has been recovering over recent days.",
+        "Together, conversations and biometric context help your coach give truly personalised guidance."
       ],
-      directive: "Stay with evening workouts for this block while the band monitors sleep and recovery. Next week, we compare how your body responded so you can choose what works best."
+      directive: "Let's swap the heavy conditioning for a brisk 30 minute run and mobility work before dinner, helping you recharge without overtaxing your evening energy."
     },
     {
-      label: "Returning After a Break",
+      label: "Your Journey, Documented",
       athleteImage: "/images/athlete_training_run.jpg",
       athleteName: "Concept Scenario 04",
-      athleteRole: "Restarting After Time Off",
-      athleteState: "Easing Back In • Concept",
-      query: "I was away from training for two weeks. How do I get back into my routine without burning out?",
+      athleteRole: "Milestones & Progress Review",
+      athleteState: "Progress Record • Concept",
+      query: "How have my workouts, sleep habits, and energy progressed over this past month?",
       analysis: [
-        "Your recent training load dropped during time away from your normal schedule.",
-        "Jumping straight back into peak volume often causes soreness and another break in consistency.",
-        "The coach builds a lighter ramp back up based on how your body responds."
+        "Every conversation, completed workout, habit, and milestone is organized in one continuous record.",
+        "Your coach spots long term patterns across training load, sleep quality, and personal notes.",
+        "You can explore the numbers whenever you wish without having to monitor them every day."
       ],
-      directive: "Starting with two moderate full body sessions this week while tracking sleep and recovery, then gradually rebuilding volume as your routine settles."
+      directive: "Your training volume and average sleep quality both climbed steadily this month. Let's review your milestones together and plan the next focus block for your goals."
     }
   ];
 
@@ -2557,18 +2557,18 @@ const CoachInAction = ({ isMobile }) => {
               background: 'rgba(225, 29, 72, 0.08)', color: 'var(--accent-red)',
               border: '1px solid rgba(225, 29, 72, 0.18)', marginBottom: '1.25rem', display: 'inline-flex'
             }}>
-              05 // BUILDING THE COACH
+              05 // YOUR PERSONAL COACH
             </span>
           </Reveal>
           <Reveal delay={0.1}>
             <h2 style={{ marginTop: '0.75rem', marginBottom: '1.25rem' }}>
-              Experiment with your routines.<br />
-              <span className="text-gradient">Adapt when life happens.</span>
+              It starts with a conversation.<br />
+              <span className="text-gradient">Leave the numbers to Yuguyu.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1rem' : '1.15rem' }}>
-              Talk to the coach about your day, your goals, and what's happening in your life. Experiment with your routines to find what works for your body, and when life breaks your plan, the coach adapts it so you don't lose progress.
+              Tell your coach what you want to achieve, how you live and how you feel. The more you talk, the better it knows you. Combined with quiet tracking from your wearable, you plan workouts, nutrition, sleep, and recovery together.
             </p>
           </Reveal>
         </div>
@@ -2631,7 +2631,7 @@ const CoachInAction = ({ isMobile }) => {
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                 <div style={{ width: '10px', height: '10px', borderRadius: '50%', background: 'var(--accent-red)' }} />
                 <span className="mono-tag" style={{ color: 'var(--text-primary)', fontWeight: 700 }}>
-                  YUGUYU ADAPTIVE COACH // CONCEPT PREVIEW
+                  YUGUYU PERSONAL COACH // CONCEPT PREVIEW
                 </span>
               </div>
               <span className="mono-tag" style={{ color: 'var(--text-tertiary)' }}>
@@ -2797,9 +2797,8 @@ const ClosingSection = ({ isMobile, onCtaClick }) => {
             fontSize: isMobile ? 'clamp(2.2rem, 8vw, 3.2rem)' : 'clamp(3rem, 5vw, 4.5rem)',
             marginBottom: '1.5rem', lineHeight: 1.08
           }}>
-            Be your healthiest,<br />
-            even when you're<br />
-            <span className="text-gradient-accent">not consistent.</span>
+            Ready to meet<br />
+            <span className="text-gradient-accent">your coach?</span>
           </h2>
         </Reveal>
         <Reveal delay={0.15}>
@@ -2809,7 +2808,7 @@ const ClosingSection = ({ isMobile, onCtaClick }) => {
             maxWidth: '640px', margin: '0 auto 2.5rem auto',
             lineHeight: 1.7
           }}>
-            Yuguyu is building a screenless band, an AI coach that adapts when life breaks your plan, and Yuguyu Games, currently being designed and built for the fitness community.
+            A more personal way to manage your health and fitness is coming. Talk to your coach, plan together, and leave the numbers to Yuguyu, alongside Yuguyu Games for the fitness community.
           </p>
         </Reveal>
         <Reveal delay={0.25}>
@@ -2916,7 +2915,7 @@ const ContactModal = ({ onClose, isMobile }) => {
             Join <span className="text-gradient-accent">Early Access</span> as we build.
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '2rem', lineHeight: 1.6 }}>
-            Yuguyu is building a screenless band, an AI coach that adapts when life breaks your plan, and Yuguyu Games. Join to follow updates and get early access as it comes together.
+            Yuguyu is building a personal AI health and fitness coach powered by a screenless wearable, alongside Yuguyu Games. Join to follow updates and get early access as it comes together.
           </p>
         </div>
 
@@ -2939,7 +2938,7 @@ const ContactModal = ({ onClose, isMobile }) => {
             </div>
             <h3 style={{ marginBottom: '0.5rem', fontSize: '1.4rem' }}>You're on the List.</h3>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '1.75rem', fontSize: '0.92rem', lineHeight: 1.6 }}>
-              Thank you for joining. We will share updates as we build the AI coach, the screenless band, and upcoming Yuguyu Games.
+              Thank you for joining. We will share updates as we build your personal AI coach, the screenless wearable, and upcoming Yuguyu Games.
             </p>
             <button onClick={onClose} className="btn btn-primary" style={{ padding: '0.75rem 2rem' }}>
               Return to Website
@@ -3007,7 +3006,7 @@ const ContactModal = ({ onClose, isMobile }) => {
 
             <div>
               <label htmlFor="modal-focus" className="mono-tag" style={{ display: 'block', marginBottom: '0.5rem', color: 'var(--text-secondary)' }}>
-                WHAT WOULD YOU EXPERIMENT WITH?
+                WHAT ARE YOUR HEALTH OR FITNESS GOALS?
               </label>
               <input
                 id="modal-focus"
@@ -3015,7 +3014,7 @@ const ContactModal = ({ onClose, isMobile }) => {
                 type="text"
                 value={formData.focus}
                 onChange={e => setFormData({ ...formData, focus: e.target.value })}
-                placeholder="e.g. Staying consistent during busy weeks, sleep & recovery"
+                placeholder="e.g. Strength training, nutrition, better sleep and recovery"
                 style={{
                   width: '100%', padding: '0.85rem 1rem', borderRadius: '10px',
                   background: 'var(--bg-tertiary)', border: '1px solid var(--border-light)',
@@ -3033,7 +3032,7 @@ const ContactModal = ({ onClose, isMobile }) => {
                 name="message"
                 value={formData.message}
                 onChange={e => setFormData({ ...formData, message: e.target.value })}
-                placeholder="e.g. Interested in the screenless band, adaptive AI coach, or Yuguyu Games..."
+                placeholder="e.g. Interested in the personal AI coach, screenless band, or Yuguyu Games..."
                 rows={2}
                 style={{
                   width: '100%', padding: '0.85rem 1rem', borderRadius: '10px',
@@ -3087,7 +3086,7 @@ const Footer = ({ isMobile, onNavigate }) => (
             <span style={{ color: 'var(--text-primary)' }}>Yugu</span><span style={{ color: 'var(--accent-red)' }}>yu</span>
           </div>
           <p style={{ fontSize: '0.88rem', color: 'var(--text-tertiary)', maxWidth: '340px', margin: isMobile ? '0 auto 1.25rem' : '0 0 1.25rem 0', lineHeight: 1.6 }}>
-            A fitness ecosystem with a screenless band, an AI coach that adapts when your routine breaks, and Yuguyu Games, being designed and built for the fitness community.
+            A personal AI health and fitness coach powered by a screenless wearable, alongside Yuguyu Games, being designed and built for the fitness community.
           </p>
           {/* Social Links */}
           <div style={{ display: 'flex', gap: '0.65rem', justifyContent: isMobile ? 'center' : 'flex-start', alignItems: 'center' }}>
@@ -3198,7 +3197,7 @@ const Footer = ({ isMobile, onNavigate }) => (
         color: 'var(--text-tertiary)'
       }}>
         <span className="mono-tag" style={{ fontSize: '0.68rem' }}>
-          EXPERIMENT WITH ROUTINES // ADAPT WHEN LIFE HAPPENS // YUGUYU GAMES
+          TALK TO YOUR COACH // PLAN TOGETHER // LEAVE THE NUMBERS TO YUGUYU
         </span>
       </div>
     </div>
@@ -3281,7 +3280,7 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
       id: 'coach',
       tag: 'SECTION 01 // BUILDING',
       title: 'The Coach',
-      desc: "Experiment with your routines to find what works for your body. When life breaks your plan, the coach adapts it so you don't lose progress.",
+      desc: 'It starts with a conversation. Talk to your coach about your goals and lifestyle, make a plan together, and leave the tracking to Yuguyu.',
       icon: <Brain size={24} color="var(--accent-red)" />,
       badge: 'BUILDING',
       cta: 'Explore The Coach'
@@ -3290,7 +3289,7 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
       id: 'band',
       tag: 'SECTION 02 // COMING',
       title: 'The Band',
-      desc: 'A screenless band that tracks your training, sleep and recovery without distractions.',
+      desc: 'Quietly working in the background. A screenless wearable that keeps your coach connected to your body without constant checking.',
       icon: <Watch size={24} color="var(--accent-red)" />,
       badge: 'COMING',
       cta: 'Explore The Band'
@@ -3308,16 +3307,16 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
       id: 'telemetry',
       tag: 'SIGNALS // BUILDING',
       title: 'Tracked Signals',
-      desc: 'Explore the training, sleep, recovery, and routine signals we are building so you can see what works for your body.',
+      desc: 'Your wearable collects training, sleep, nutrition, and recovery signals quietly so your coach can understand your body and guide you.',
       icon: <Layers size={24} color="var(--accent-red)" />,
       badge: 'BUILDING',
       cta: 'Explore Signals'
     },
     {
       id: 'indices',
-      tag: 'ADAPTATION // BUILDING',
+      tag: 'INTELLIGENCE // BUILDING',
       title: 'Core Insights',
-      desc: 'How Yuguyu connects training, sleep, and recovery signals to adapt your plan during inconsistent times.',
+      desc: 'Leave the numbers to your coach. See how Yuguyu turns raw health data into clear guidance you can explore whenever you want.',
       icon: <Activity size={24} color="var(--accent-red)" />,
       badge: 'BUILDING',
       cta: 'View Insights'
@@ -3417,12 +3416,12 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
 // Technical Specs Grid (Band Page)
 const BandSpecsSection = ({ isMobile, onCtaClick }) => {
   const specs = [
-    { category: 'No Screen (Coming)', spec: 'Built with zero screen and zero notifications so nothing pulls your focus away from training or rest' },
-    { category: 'Training Tracking (Building)', spec: 'Designed to track workouts, effort, and daily movement across strength and conditioning routines' },
-    { category: 'Sleep Tracking (Coming)', spec: 'Tracks sleep duration and consistency silently overnight without glowing light or alarms' },
-    { category: 'Recovery Signals (Building)', spec: 'Captures daily recovery trends so your AI coach knows when to adapt your plan' },
-    { category: 'All Day Comfort (Coming)', spec: 'Lightweight, minimal band built to stay comfortable through workouts, workdays, and sleep' },
-    { category: 'Coach Sync (Building)', spec: 'Streams training, sleep, and recovery context directly into the Yuguyu AI coach' }
+    { category: 'No Screen (Coming)', spec: 'Zero distracting screens and zero notifications so you stay present instead of checking metrics all day' },
+    { category: 'Training Tracking (Building)', spec: 'Quietly tracks workouts, effort, and daily activity so your coach understands how you move' },
+    { category: 'Sleep Tracking (Coming)', spec: 'Captures sleep stages and overnight rest quietly without glowing light or bedside screens' },
+    { category: 'Recovery Signals (Building)', spec: 'Gathers recovery and heart rate variability data so your coach knows how your body responds' },
+    { category: 'All Day Comfort (Coming)', spec: 'Lightweight, minimal strap built for effortless everyday wear across workouts, work, and sleep' },
+    { category: 'Coach Sync (Building)', spec: 'Streams continuous health and activity context straight to your personal AI coach' }
   ];
 
   return (
@@ -3440,7 +3439,7 @@ const BandSpecsSection = ({ isMobile, onCtaClick }) => {
               WHAT WE ARE BUILDING
             </span>
             <h2 style={{ fontSize: isMobile ? '1.8rem' : '2.4rem', marginTop: '0.5rem' }}>
-              Built for <span className="text-gradient">Zero Distractions.</span>
+              Built for <span className="text-gradient">Quiet Context.</span>
             </h2>
           </Reveal>
         </div>
@@ -3488,12 +3487,12 @@ const CoachArchitectureSection = ({ isMobile, onCtaClick }) => {
               HOW THE COACH WORKS
             </span>
             <h2 style={{ fontSize: isMobile ? '1.8rem' : '2.4rem', marginTop: '0.5rem' }}>
-              Built for <span className="text-gradient">Inconsistent Times.</span>
+              A Partner Built <span className="text-gradient">Around You.</span>
             </h2>
           </Reveal>
           <Reveal delay={0.1}>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: '1rem', lineHeight: 1.7 }}>
-              Talk to the coach about your day, your goals, your energy, and whatever life throws your way. Instead of forcing you into a rigid program that breaks when things get busy, we are building an AI coach that adapts with you and keeps you on track.
+              Tell your coach what you want to achieve, how you live, and how you feel. The more you talk, the better it knows you. The longer you wear the band, the better it knows your body, turning health data into a simple collaborative conversation.
             </p>
           </Reveal>
         </div>
@@ -3508,9 +3507,9 @@ const CoachArchitectureSection = ({ isMobile, onCtaClick }) => {
           <Reveal delay={0.05}>
             <div className="glass-card" style={{ padding: '2rem', height: '100%' }}>
               <Zap size={24} color="var(--accent-red)" style={{ marginBottom: '1rem' }} />
-              <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Experiment With Routines</h4>
+              <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Talk About Your Goals</h4>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                Test different training splits, workout times, and recovery habits to discover what genuinely works for your own body.
+                Share what you want to achieve, how you like to train, and how your day feels so your coach truly understands your lifestyle.
               </p>
             </div>
           </Reveal>
@@ -3518,9 +3517,9 @@ const CoachArchitectureSection = ({ isMobile, onCtaClick }) => {
           <Reveal delay={0.1}>
             <div className="glass-card" style={{ padding: '2rem', height: '100%' }}>
               <Sliders size={24} color="var(--accent-red)" style={{ marginBottom: '1rem' }} />
-              <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Adapt When Plans Break</h4>
+              <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Make a Plan Together</h4>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                Share what's happening in your day, from travel and late nights to shifting goals, and the coach adapts your routine immediately so you do not lose progress.
+                From workouts and nutrition to sleep and recovery, collaborate with your coach to build a routine that fits your everyday life.
               </p>
             </div>
           </Reveal>
@@ -3528,9 +3527,9 @@ const CoachArchitectureSection = ({ isMobile, onCtaClick }) => {
           <Reveal delay={0.15}>
             <div className="glass-card" style={{ padding: '2rem', height: '100%' }}>
               <Shield size={24} color="var(--accent-red)" style={{ marginBottom: '1rem' }} />
-              <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Stay Your Healthiest</h4>
+              <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Leave the Numbers to Yuguyu</h4>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                Built around consistency over perfection, keeping your fitness moving forward even when your schedule is not consistent.
+                Your wearable tracks health signals in the background while your coach surfaces what matters and documents your fitness journey.
               </p>
             </div>
           </Reveal>
@@ -3562,7 +3561,7 @@ const BandPage = ({ isMobile, onCtaClick }) => (
       tag="COMING // SECTION 02"
       title="The"
       highlight="Band"
-      description="A screenless band that tracks your training, sleep and recovery without distractions."
+      description="Quietly working in the background. A screenless wearable that keeps your coach connected to your body without constant checking."
       isMobile={isMobile}
       bgImage="/images/yuguyu_wearable_hero.jpg"
     />
@@ -3579,7 +3578,7 @@ const CoachPage = ({ isMobile, onCtaClick }) => (
       tag="BUILDING // SECTION 01"
       title="The"
       highlight="Coach"
-      description="Experiment with your routines to find what works for your body. When life breaks your plan, the coach adapts it so you don't lose progress."
+      description="It starts with a conversation. Talk to your coach about your goals and lifestyle, plan your routine together, and leave the numbers to Yuguyu."
       isMobile={isMobile}
       bgImage="/images/athlete_training_run.jpg"
     />
@@ -3596,7 +3595,7 @@ const TelemetryPage = ({ isMobile, onCtaClick, onNavigate }) => (
       tag="BUILDING // TRACKED SIGNALS"
       title="Tracked"
       highlight="Signals"
-      description="Explore the signals we are building into Yuguyu so you can experiment with your routines and adapt when life breaks your plan."
+      description="Quiet wearable signals paired with conversation context, giving your personal AI coach the information it needs without overwhelming you."
       isMobile={isMobile}
       bgImage="/images/sensor_macro_detail.jpg"
     />
@@ -3617,7 +3616,7 @@ const TelemetryPage = ({ isMobile, onCtaClick, onNavigate }) => (
               How Yuguyu Connects Your Signals
             </h3>
             <p style={{ color: 'var(--text-secondary)', marginBottom: '1.75rem', lineHeight: 1.6 }}>
-              These training, sleep, recovery, and lifestyle signals feed into our adaptive models so your AI coach can adjust when life gets inconsistent.
+              These training, sleep, recovery, and lifestyle signals flow quietly to your personal AI coach so it can interpret your health data for you.
             </p>
             <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', flexWrap: 'wrap' }}>
               <button onClick={() => onNavigate('indices')} className="btn btn-secondary">
@@ -3641,7 +3640,7 @@ const IndicesPage = ({ isMobile, onCtaClick }) => (
       tag="BUILDING // CORE INSIGHTS"
       title="The 5 Core"
       highlight="Insights"
-      description="Connecting training, sleep, and recovery signals so your AI coach helps you experiment and adapt when life breaks your plan."
+      description="Leave the numbers to your coach. Yuguyu follows your health metrics, spots meaningful patterns, and documents your fitness journey."
       isMobile={isMobile}
       bgImage="/images/sleep_recovery_rest.jpg"
     />
@@ -3657,7 +3656,7 @@ const EcosystemPage = ({ isMobile, onCtaClick }) => (
       tag="COMING // FOR THE FITNESS COMMUNITY"
       title="Yuguyu"
       highlight="Games"
-      description="Being designed and built for the fitness community. Details are staying quiet for now, alongside the screenless band and adaptive AI coach we are building."
+      description="Being designed and built for the fitness community. Details are staying quiet for now, alongside our personal AI coach and screenless wearable."
       isMobile={isMobile}
       bgImage="/images/athlete_gym_strength.jpg"
     />
