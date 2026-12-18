@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
 import {
   ArrowRight,
   Moon,
@@ -92,19 +92,215 @@ const useMediaQuery = (query) => {
   return matches;
 };
 
-// ---- Reveal Animation Wrapper ----
+// ---- Reveal Animation Wrapper (Cinema Focus-Pull Dissolve) ----
 const Reveal = ({ children, delay = 0, className = '', style = {} }) => (
   <motion.div
-    initial={{ opacity: 0, y: 30 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: "-40px" }}
-    transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
+    initial={{ opacity: 0, y: 18, filter: 'blur(4px)' }}
+    whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+    viewport={{ once: true, amount: 'some' }}
+    transition={{ duration: 0.6, delay: Math.min(delay, 0.25), ease: [0.22, 1, 0.36, 1] }}
     className={className}
     style={style}
   >
     {children}
   </motion.div>
 );
+
+// ---- Director's Scroll Film Progress Line ----
+const ScrollCinemaProgress = () => {
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 140, damping: 24, restDelta: 0.001 });
+  return (
+    <motion.div
+      aria-hidden="true"
+      style={{
+        scaleX,
+        transformOrigin: '0% 50%',
+        position: 'fixed',
+        top: 0,
+        left: 0,
+        right: 0,
+        height: '2px',
+        background: 'linear-gradient(90deg, rgba(225, 29, 72, 0.9) 0%, rgba(255, 255, 255, 0.95) 100%)',
+        boxShadow: '0 0 12px rgba(225, 29, 72, 0.65)',
+        zIndex: 120,
+        pointerEvents: 'none'
+      }}
+    />
+  );
+};
+
+// ---- Immersive Cinematic Video-Style Motion Backdrop ----
+const CinematicBackdrop = ({
+  image = '/images/yuguyu_wearable_hero.jpg',
+  bgBase = 'var(--bg-primary)',
+  variant = 'default',
+  altMotion = false,
+  showHalo = false
+}) => {
+  const rootRef = useRef(null);
+  const canvasRef = useRef(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    const canvas = canvasRef.current;
+    if (!root || !canvas || typeof window === 'undefined') return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isNarrow = window.innerWidth <= 768;
+    let rafId = null;
+    let isVisible = true;
+    let width = 0;
+    let height = 0;
+
+    const moteCount = isNarrow ? 10 : variant === 'subtle' ? 14 : 24;
+    const motes = Array.from({ length: moteCount }, (_, idx) => ({
+      x: (idx * 0.6180339) % 1,
+      y: (idx * 0.381966) % 1,
+      r: 0.9 + (idx % 4) * 0.75,
+      speedY: 0.008 + (idx % 5) * 0.004,
+      speedX: ((idx % 3) - 1) * 0.004,
+      phase: idx * 1.1,
+      isAccent: idx % 7 === 0
+    }));
+
+    const resize = () => {
+      const rect = root.getBoundingClientRect();
+      width = Math.max(300, Math.floor(rect.width));
+      height = Math.max(240, Math.floor(rect.height));
+      const dpr = isNarrow ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    resize();
+
+    let resizeObserver = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(resize);
+      resizeObserver.observe(root);
+    } else {
+      window.addEventListener('resize', resize);
+    }
+
+    let intersectionObserver = null;
+    if (typeof IntersectionObserver !== 'undefined') {
+      intersectionObserver = new IntersectionObserver(
+        (entries) => {
+          isVisible = entries[0]?.isIntersecting ?? true;
+        },
+        { threshold: 0.02 }
+      );
+      intersectionObserver.observe(root);
+    }
+
+    const startTime = performance.now();
+
+    const drawFrame = (now) => {
+      const t = (now - startTime) * 0.001;
+      ctx.clearRect(0, 0, width, height);
+
+      // Slow volumetric overhead chiaroscuro sweep inspired by dark cinema reels
+      const sweepX = width * (0.5 + 0.14 * Math.sin(t * 0.22));
+      const sweepY = height * (variant === 'closing' ? 0.28 : 0.22 + 0.06 * Math.cos(t * 0.18));
+      const beamRadius = Math.max(width, height) * (variant === 'hero' ? 0.65 : 0.55);
+
+      const beamGrad = ctx.createRadialGradient(sweepX, sweepY, 10, sweepX, sweepY, beamRadius);
+      beamGrad.addColorStop(0, 'rgba(255, 255, 255, 0.11)');
+      beamGrad.addColorStop(0.35, 'rgba(225, 29, 72, 0.055)');
+      beamGrad.addColorStop(1, 'rgba(5, 5, 5, 0)');
+      ctx.fillStyle = beamGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      // Subtle floating atmospheric dust motes
+      for (let i = 0; i < motes.length; i += 1) {
+        const m = motes[i];
+        const py = ((m.y - t * m.speedY) % 1 + 1) % 1;
+        const px = ((m.x + Math.sin(t * 0.35 + m.phase) * 0.015 + t * m.speedX) % 1 + 1) % 1;
+        const pulse = 0.22 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.1 + m.phase));
+
+        ctx.beginPath();
+        ctx.arc(px * width, py * height, m.r, 0, Math.PI * 2);
+        ctx.fillStyle = m.isAccent
+          ? `rgba(225, 29, 72, ${(pulse * 0.75).toFixed(3)})`
+          : `rgba(255, 255, 255, ${(pulse * 0.55).toFixed(3)})`;
+        ctx.fill();
+      }
+    };
+
+    const tick = (now) => {
+      if (isVisible) drawFrame(now);
+      if (!reducedMotion) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    if (reducedMotion) {
+      drawFrame(startTime);
+    } else {
+      rafId = window.requestAnimationFrame(tick);
+    }
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      if (resizeObserver) resizeObserver.disconnect();
+      else window.removeEventListener('resize', resize);
+      if (intersectionObserver) intersectionObserver.disconnect();
+    };
+  }, [variant]);
+
+  const photoClass = [
+    'cinematic-photo-layer',
+    altMotion ? 'alt' : '',
+    variant === 'hero' ? 'hero' : '',
+    variant === 'subtle' ? 'subtle' : ''
+  ].filter(Boolean).join(' ');
+
+  const shouldRenderHalo = showHalo || variant === 'hero' || variant === 'halo' || variant === 'closing';
+
+  return (
+    <div ref={rootRef} className="cinematic-bg-root" aria-hidden="true">
+      {/* Slow-Motion Cinema Pan & Zoom Photography Layer */}
+      <img src={image} alt="" className={photoClass} />
+
+      {/* Real-Time Atmospheric Light Sweep & Dust Motes */}
+      <canvas
+        ref={canvasRef}
+        style={{
+          position: 'absolute',
+          inset: 0,
+          width: '100%',
+          height: '100%',
+          pointerEvents: 'none'
+        }}
+      />
+
+      {/* Overhead Halo Light Ring Motif */}
+      {shouldRenderHalo && <div className="cinematic-halo-ring" />}
+
+      {/* Anamorphic Optical Flare Sweep */}
+      <div className="cinematic-anamorphic-flare" />
+
+      {/* Seamless Dark Edge & Readability Vignette */}
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: variant === 'hero'
+            ? `linear-gradient(90deg, rgba(5, 5, 5, 0.78) 0%, rgba(5, 5, 5, 0.48) 48%, rgba(5, 5, 5, 0.28) 100%), linear-gradient(180deg, ${bgBase} 0%, transparent 18%, transparent 72%, ${bgBase} 100%)`
+            : `radial-gradient(ellipse at center, transparent 20%, ${bgBase} 92%), linear-gradient(180deg, ${bgBase} 0%, rgba(5, 5, 5, 0.28) 26%, rgba(5, 5, 5, 0.28) 74%, ${bgBase} 100%)`
+        }}
+      />
+
+      {/* 35mm Subtle Film Grain */}
+      <div className="cinematic-film-grain" />
+    </div>
+  );
+};
 
 // =====================================================================
 // 1. NAVIGATION
@@ -173,7 +369,7 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
             <span style={{ color: 'var(--text-primary)' }}>Yugu</span>
             <span style={{ color: 'var(--accent-red)' }}>yu</span>
           </span>
-          <span className="mono-tag" style={{ fontSize: isMobile ? '0.52rem' : '0.6rem', padding: '2px 6px', background: 'var(--bg-tertiary)', borderRadius: '4px', border: '1px solid var(--border-light)', whiteSpace: 'nowrap' }}>
+          <span className="mono-tag" style={{ fontSize: isMobile ? '0.48rem' : '0.6rem', padding: isMobile ? '2px 5px' : '2px 6px', background: 'var(--bg-tertiary)', borderRadius: '4px', border: '1px solid var(--border-light)', whiteSpace: 'nowrap' }}>
             BAND + AI COACH
           </span>
         </a>
@@ -213,12 +409,12 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
         )}
 
         {/* Right CTA & Controls */}
-        <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+        <div style={{ display: 'flex', gap: isMobile ? '0.5rem' : '0.75rem', alignItems: 'center', flexShrink: 0 }}>
           <button
             onClick={() => setIsLightMode(!isLightMode)}
             aria-label="Toggle theme"
             style={{
-              width: '38px', height: '38px', borderRadius: '50%',
+              width: isMobile ? '40px' : '38px', height: isMobile ? '40px' : '38px', borderRadius: '50%',
               background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center',
               border: '1px solid var(--border-light)', transition: 'all 0.2s ease'
             }}
@@ -230,7 +426,7 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               aria-label="Open menu"
-              style={{ width: '38px', height: '38px', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-light)' }}
+              style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--glass-bg)', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid var(--border-light)' }}
             >
               {mobileMenuOpen ? <X size={16} color="var(--text-primary)" /> : <Menu size={16} color="var(--text-primary)" />}
             </button>
@@ -565,7 +761,8 @@ const BiometricRadar = ({ isMobile }) => {
                   key={p.name}
                   onClick={() => setActivePreset(idx)}
                   style={{
-                    padding: '4px 10px',
+                    padding: isMobile ? '7px 12px' : '4px 10px',
+                    minHeight: isMobile ? '34px' : 'auto',
                     borderRadius: '6px',
                     background: isSel ? 'var(--accent-red)' : 'var(--bg-tertiary)',
                     color: isSel ? '#ffffff' : 'var(--text-secondary)',
@@ -702,7 +899,6 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
   return (
     <section
       id="hero"
-      className="tech-grid-bg"
       style={{
         minHeight: isMobile ? 'auto' : '100vh',
         paddingTop: isMobile ? '5.75rem' : '10.5rem',
@@ -710,16 +906,17 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
-        alignItems: 'center'
+        alignItems: 'center',
+        background: 'var(--bg-primary)'
       }}
     >
-      {/* Cinematic ambient rim light */}
-      <div style={{
-        position: 'absolute', top: '15%', left: '50%', transform: 'translate(-50%, -20%)',
-        width: isMobile ? '280px' : '900px', height: isMobile ? '280px' : '900px',
-        background: 'radial-gradient(circle, rgba(225, 29, 72, 0.12) 0%, rgba(147, 51, 234, 0.03) 40%, transparent 70%)',
-        filter: 'blur(100px)', zIndex: 0, pointerEvents: 'none'
-      }} />
+      {/* Immersive Hero Cinema Motion Backdrop */}
+      <CinematicBackdrop
+        image="/images/yuguyu_wearable_hero.jpg"
+        bgBase="var(--bg-primary)"
+        variant="hero"
+        showHalo
+      />
 
       <div className="container" style={{ position: 'relative', zIndex: 10 }}>
         <div style={{
@@ -729,7 +926,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
           alignItems: 'center'
         }}>
 
-          {/* Left Narrative */}
+          {/* Left Narrative - Directly immersed in the cinematic background */}
           <div style={{ minWidth: 0 }}>
             <motion.div
               initial={{ opacity: 0, y: 15 }}
@@ -748,10 +945,10 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
             </motion.div>
 
             <motion.h1
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-              style={{ marginBottom: '1.5rem', lineHeight: 1.04 }}
+              initial={{ opacity: 0, y: 24, scale: 0.985, filter: 'blur(12px)' }}
+              animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+              transition={{ duration: 1.05, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+              style={{ marginBottom: '1.5rem', lineHeight: 1.04, filter: 'drop-shadow(0 6px 28px rgba(0, 0, 0, 0.75))' }}
             >
               Be your healthiest,{' '}
               <span className="text-gradient-accent">
@@ -962,9 +1159,15 @@ const ProblemSection = ({ isMobile }) => {
   ];
 
   return (
-    <section id="system" className="section" style={{ position: 'relative', overflow: 'hidden' }}>
+    <section id="system" className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-primary)' }}>
+      <CinematicBackdrop
+        image="/images/athlete_training_run.jpg"
+        bgBase="var(--bg-primary)"
+        variant="subtle"
+        altMotion
+      />
       <div className="section-divider" />
-      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem', position: 'relative', zIndex: 10 }}>
 
         <div style={{ maxWidth: '780px', margin: '0 auto', textAlign: 'center', marginBottom: isMobile ? '3rem' : '4.5rem' }}>
           <Reveal>
@@ -1005,8 +1208,7 @@ const ProblemSection = ({ isMobile }) => {
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  borderStyle: 'dashed'
+                  justifyContent: 'space-between'
                 }}
               >
                 <div>
@@ -1049,10 +1251,8 @@ const ProblemSection = ({ isMobile }) => {
             style={{
               maxWidth: '860px',
               margin: '0 auto',
-              padding: isMobile ? '1.75rem 1.25rem' : '2.5rem 3rem',
-              textAlign: 'center',
-              background: 'linear-gradient(135deg, rgba(225, 29, 72, 0.08) 0%, rgba(10, 10, 15, 0.95) 100%)',
-              border: '1px solid rgba(225, 29, 72, 0.25)'
+              padding: isMobile ? '2rem 1.25rem' : '2.75rem 2rem',
+              textAlign: 'center'
             }}
           >
             <span className="mono-tag" style={{ color: 'var(--accent-red)', marginBottom: '0.5rem', display: 'inline-block' }}>
@@ -1079,15 +1279,12 @@ const ProblemSection = ({ isMobile }) => {
 const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
   return (
     <section id="wearable-band" className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-secondary)' }}>
+      <CinematicBackdrop
+        image="/images/sensor_macro_detail.jpg"
+        bgBase="var(--bg-secondary)"
+        variant="halo"
+      />
       <div className="section-divider" />
-
-      {/* Background subtle radial glow */}
-      <div style={{
-        position: 'absolute', top: '25%', left: '50%', transform: 'translate(-50%, -20%)',
-        width: isMobile ? '280px' : '750px', height: isMobile ? '280px' : '750px',
-        background: 'radial-gradient(circle, rgba(225, 29, 72, 0.09) 0%, transparent 65%)',
-        filter: 'blur(90px)', pointerEvents: 'none'
-      }} />
 
       <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem', position: 'relative', zIndex: 10 }}>
 
@@ -1127,13 +1324,10 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
           <Reveal delay={0.1}>
             <div className="glass-card" style={{
               height: '100%',
-              padding: isMobile ? '1.75rem 1.4rem' : '2.25rem 2rem',
+              padding: isMobile ? '1.75rem 1rem' : '2.25rem 1.5rem',
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
-              background: 'linear-gradient(180deg, rgba(14, 14, 20, 0.95) 0%, rgba(5, 5, 5, 0.98) 100%)',
-              border: '1px solid var(--border-light)',
-              borderRadius: '24px'
+              justifyContent: 'space-between'
             }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -1161,10 +1355,9 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                 }}>
                   {/* Sync Stream Status */}
                   <div style={{
-                    background: 'rgba(12, 12, 18, 0.88)',
-                    border: '1px solid rgba(16, 185, 129, 0.3)',
-                    borderRadius: '14px',
-                    padding: '0.75rem 0.95rem',
+                    background: 'transparent',
+                    borderTop: '1px solid rgba(16, 185, 129, 0.35)',
+                    padding: '0.75rem 0.25rem',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.75rem'
@@ -1189,10 +1382,9 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
 
                   {/* Normalized AI Baseline */}
                   <div style={{
-                    background: 'rgba(12, 12, 18, 0.88)',
-                    border: '1px solid rgba(147, 51, 234, 0.3)',
-                    borderRadius: '14px',
-                    padding: '0.75rem 0.95rem',
+                    background: 'transparent',
+                    borderTop: '1px solid rgba(147, 51, 234, 0.35)',
+                    padding: '0.75rem 0.25rem',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.75rem'
@@ -1239,13 +1431,10 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
           <Reveal delay={0.2}>
             <div className="glass-card" style={{
               height: '100%',
-              padding: isMobile ? '1.75rem 1.4rem' : '2.25rem 2rem',
+              padding: isMobile ? '1.75rem 1rem' : '2.25rem 1.5rem',
               display: 'flex',
               flexDirection: 'column',
-              justifyContent: 'space-between',
-              background: 'linear-gradient(180deg, rgba(14, 14, 20, 0.95) 0%, rgba(5, 5, 5, 0.98) 100%)',
-              border: '1px solid var(--border-light)',
-              borderRadius: '24px'
+              justifyContent: 'space-between'
             }}>
               <div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
@@ -1273,10 +1462,9 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                 }}>
                   {/* R&D Stage */}
                   <div style={{
-                    background: 'rgba(12, 12, 18, 0.88)',
-                    border: '1px solid rgba(225, 29, 72, 0.3)',
-                    borderRadius: '14px',
-                    padding: '0.75rem 0.95rem',
+                    background: 'transparent',
+                    borderTop: '1px solid rgba(225, 29, 72, 0.35)',
+                    padding: '0.75rem 0.25rem',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.75rem'
@@ -1301,10 +1489,9 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
 
                   {/* Early Access Cohort */}
                   <div style={{
-                    background: 'rgba(12, 12, 18, 0.88)',
-                    border: '1px solid rgba(56, 189, 248, 0.3)',
-                    borderRadius: '14px',
-                    padding: '0.75rem 0.95rem',
+                    background: 'transparent',
+                    borderTop: '1px solid rgba(56, 189, 248, 0.35)',
+                    padding: '0.75rem 0.25rem',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '0.75rem'
@@ -1378,8 +1565,8 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
           }}>
             {/* Card 1: Training */}
             <Reveal delay={0.1}>
-              <div className="cinematic-card" style={{ height: '100%', borderRadius: '24px' }}>
-                <div className="cinematic-img-wrap" style={{ height: isMobile ? '280px' : '320px' }}>
+              <div className="cinematic-card" style={{ height: '100%' }}>
+                <div className="cinematic-img-wrap" style={{ height: isMobile ? '215px' : '320px' }}>
                   <img
                     src="/images/athlete_gym_strength.jpg"
                     alt="Person training in gym with screenless band"
@@ -1397,7 +1584,7 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                     TRAINING // BUILDING
                   </div>
                 </div>
-                <div className="cinematic-text-body" style={{ padding: isMobile ? '0 1.4rem 1.6rem' : '0 1.75rem 2rem', marginTop: '-3rem' }}>
+                <div className="cinematic-text-body" style={{ padding: isMobile ? '0 0.75rem 1.25rem' : '0 1.75rem 2rem', marginTop: isMobile ? '-2rem' : '-3rem' }}>
                   <div>
                     <h4 style={{ fontSize: '1.18rem', marginBottom: '0.45rem', color: 'var(--text-primary)', textShadow: '0 2px 12px rgba(0,0,0,0.8)' }}>
                       Training Without Screens
@@ -1415,8 +1602,8 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
 
             {/* Card 2: Sleep */}
             <Reveal delay={0.18}>
-              <div className="cinematic-card" style={{ height: '100%', borderRadius: '24px' }}>
-                <div className="cinematic-img-wrap" style={{ height: isMobile ? '280px' : '320px' }}>
+              <div className="cinematic-card" style={{ height: '100%' }}>
+                <div className="cinematic-img-wrap" style={{ height: isMobile ? '215px' : '320px' }}>
                   <img
                     src="/images/sleep_recovery_rest.jpg"
                     alt="Person sleeping comfortably wearing screenless band"
@@ -1434,7 +1621,7 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                     SLEEP // COMING
                   </div>
                 </div>
-                <div className="cinematic-text-body" style={{ padding: isMobile ? '0 1.4rem 1.6rem' : '0 1.75rem 2rem', marginTop: '-3rem' }}>
+                <div className="cinematic-text-body" style={{ padding: isMobile ? '0 0.75rem 1.25rem' : '0 1.75rem 2rem', marginTop: isMobile ? '-2rem' : '-3rem' }}>
                   <div>
                     <h4 style={{ fontSize: '1.18rem', marginBottom: '0.45rem', color: 'var(--text-primary)', textShadow: '0 2px 12px rgba(0,0,0,0.8)' }}>
                       Rest Without Digital Noise
@@ -1452,8 +1639,8 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
 
             {/* Card 3: Recovery */}
             <Reveal delay={0.26}>
-              <div className="cinematic-card" style={{ height: '100%', borderRadius: '24px' }}>
-                <div className="cinematic-img-wrap" style={{ height: isMobile ? '280px' : '320px' }}>
+              <div className="cinematic-card" style={{ height: '100%' }}>
+                <div className="cinematic-img-wrap" style={{ height: isMobile ? '215px' : '320px' }}>
                   <img
                     src="/images/athlete_training_run.jpg"
                     alt="Runner outdoors wearing screenless band"
@@ -1471,7 +1658,7 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                     RECOVERY // COMING
                   </div>
                 </div>
-                <div className="cinematic-text-body" style={{ padding: isMobile ? '0 1.4rem 1.6rem' : '0 1.75rem 2rem', marginTop: '-3rem' }}>
+                <div className="cinematic-text-body" style={{ padding: isMobile ? '0 0.75rem 1.25rem' : '0 1.75rem 2rem', marginTop: isMobile ? '-2rem' : '-3rem' }}>
                   <div>
                     <h4 style={{ fontSize: '1.18rem', marginBottom: '0.45rem', color: 'var(--text-primary)', textShadow: '0 2px 12px rgba(0,0,0,0.8)' }}>
                       Recovery Across Busy Days
@@ -1517,10 +1704,8 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
               <div
                 className="glass-card"
                 style={{
-                  padding: '1.75rem',
-                  height: '100%',
-                  background: 'var(--bg-primary)',
-                  border: '1px solid var(--border-light)'
+                  padding: '1.75rem 1rem',
+                  height: '100%'
                 }}
               >
                 <div style={{
@@ -1543,10 +1728,8 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
         {/* CTA Bar */}
         <Reveal delay={0.3}>
           <div style={{
-            background: 'linear-gradient(135deg, rgba(225, 29, 72, 0.08) 0%, rgba(10, 10, 15, 0.95) 100%)',
-            border: '1px solid rgba(225, 29, 72, 0.3)',
-            borderRadius: '18px',
-            padding: isMobile ? '1.5rem' : '2rem 2.5rem',
+            borderTop: '1px solid rgba(225, 29, 72, 0.35)',
+            padding: isMobile ? '1.75rem 0.5rem' : '2.25rem 0.5rem',
             display: 'flex',
             flexDirection: isMobile ? 'column' : 'row',
             justifyContent: 'space-between',
@@ -1725,9 +1908,15 @@ const TelemetryMatrixSection = ({ isMobile }) => {
 
   return (
     <section id="telemetry-matrix" className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-secondary)' }}>
+      <CinematicBackdrop
+        image="/images/yuguyu_wearable_hero.jpg"
+        bgBase="var(--bg-secondary)"
+        variant="subtle"
+        altMotion
+      />
       <div className="section-divider" />
 
-      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem', position: 'relative', zIndex: 10 }}>
 
         {/* Section Header */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto', marginBottom: isMobile ? '2.5rem' : '3.5rem' }}>
@@ -1753,14 +1942,20 @@ const TelemetryMatrixSection = ({ isMobile }) => {
         </div>
 
         {/* Category Horizontal Filter Tabs */}
+        {isMobile && (
+          <div className="mono-tag" style={{ fontSize: '0.62rem', color: 'var(--text-tertiary)', marginBottom: '0.5rem', letterSpacing: '0.08em' }}>
+            SWIPE CATEGORIES →
+          </div>
+        )}
         <div style={{
           display: 'flex',
           gap: '0.65rem',
           overflowX: 'auto',
           maxWidth: '100%',
           paddingBottom: '1rem',
-          marginBottom: isMobile ? '1.75rem' : '2.5rem',
+          marginBottom: isMobile ? '1.25rem' : '2.5rem',
           scrollbarWidth: 'none',
+          scrollSnapType: 'x proximity',
           WebkitOverflowScrolling: 'touch'
         }}>
           {categories.map((cat, idx) => {
@@ -1801,9 +1996,7 @@ const TelemetryMatrixSection = ({ isMobile }) => {
             transition={{ duration: 0.4 }}
             className="shimmer-card"
             style={{
-              padding: isMobile ? '1.5rem' : '2.5rem',
-              background: 'var(--bg-primary)',
-              borderRadius: '24px'
+              padding: isMobile ? '1.5rem 0.5rem' : '2.25rem 0.5rem'
             }}
           >
             {/* Header info */}
@@ -1840,10 +2033,9 @@ const TelemetryMatrixSection = ({ isMobile }) => {
                 <div
                   key={m.name}
                   style={{
-                    background: 'var(--bg-secondary)',
-                    padding: '1.1rem 1.25rem',
-                    borderRadius: '14px',
-                    border: '1px solid var(--border-light)',
+                    background: 'transparent',
+                    padding: '1.1rem 0.5rem',
+                    borderTop: '1px solid var(--border-light)',
                     display: 'flex',
                     flexDirection: 'column',
                     justifyContent: 'space-between',
@@ -1875,10 +2067,9 @@ const TelemetryMatrixSection = ({ isMobile }) => {
 
             {/* AI Coach Interpretation Box */}
             <div style={{
-              background: 'linear-gradient(135deg, rgba(225, 29, 72, 0.06) 0%, rgba(10, 10, 15, 0.8) 100%)',
-              border: '1px solid rgba(225, 29, 72, 0.25)',
-              borderRadius: '16px',
-              padding: '1.25rem 1.5rem',
+              background: 'transparent',
+              borderLeft: '2px solid var(--accent-red)',
+              padding: '1rem 1.25rem',
               display: 'flex',
               gap: '14px',
               alignItems: 'flex-start'
@@ -1961,10 +2152,15 @@ const CalculatedIndicesSection = ({ isMobile }) => {
   ];
 
   return (
-    <section id="calculated-indices" className="section" style={{ position: 'relative', overflow: 'hidden' }}>
+    <section id="calculated-indices" className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-primary)' }}>
+      <CinematicBackdrop
+        image="/images/sleep_recovery_rest.jpg"
+        bgBase="var(--bg-primary)"
+        variant="halo"
+      />
       <div className="section-divider" />
 
-      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem', position: 'relative', zIndex: 10 }}>
 
         {/* Header */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto', marginBottom: isMobile ? '3rem' : '4.5rem' }}>
@@ -2002,13 +2198,11 @@ const CalculatedIndicesSection = ({ isMobile }) => {
               <div
                 className="shimmer-card"
                 style={{
-                  padding: '2rem',
+                  padding: '1.75rem 1.25rem',
                   height: '100%',
                   display: 'flex',
                   flexDirection: 'column',
-                  justifyContent: 'space-between',
-                  background: 'var(--bg-secondary)',
-                  border: '1px solid var(--border-light)'
+                  justifyContent: 'space-between'
                 }}
               >
                 <div>
@@ -2072,9 +2266,15 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
 
   return (
     <section id="dual-ecosystem" className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-secondary)' }}>
+      <CinematicBackdrop
+        image="/images/athlete_gym_strength.jpg"
+        bgBase="var(--bg-secondary)"
+        variant="subtle"
+        altMotion
+      />
       <div className="section-divider" />
 
-      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem', position: 'relative', zIndex: 10 }}>
 
         {/* Header */}
         <div style={{ textAlign: 'center', maxWidth: '820px', margin: '0 auto', marginBottom: isMobile ? '3rem' : '4.5rem' }}>
@@ -2143,12 +2343,9 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
           {/* Center Convergence: Yuguyu Games */}
           <Reveal delay={0.2}>
             <div style={{
-              background: 'linear-gradient(135deg, rgba(225, 29, 72, 0.15) 0%, rgba(147, 51, 234, 0.15) 100%)',
-              border: '1px solid rgba(225, 29, 72, 0.4)',
-              borderRadius: '24px',
-              padding: '2rem 1.5rem',
+              padding: '2rem 1.25rem',
               textAlign: 'center',
-              boxShadow: '0 0 40px rgba(225, 29, 72, 0.15)'
+              textShadow: '0 2px 18px rgba(0,0,0,0.9)'
             }}>
               <div style={{
                 width: '54px', height: '54px', borderRadius: '50%',
@@ -2216,6 +2413,11 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
           </div>
 
           {/* Roadmap High Tech Table */}
+          {isMobile && (
+            <div className="mono-tag" style={{ fontSize: '0.62rem', color: 'var(--text-tertiary)', marginBottom: '0.5rem', letterSpacing: '0.08em' }}>
+              SWIPE ROADMAP →
+            </div>
+          )}
           <div style={{ overflowX: 'auto', maxWidth: '100%', WebkitOverflowScrolling: 'touch', marginBottom: '2.5rem' }}>
             <table className="telemetry-table" style={{ minWidth: isMobile ? '540px' : '100%' }}>
               <thead>
@@ -2249,10 +2451,8 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
 
           {/* Responsible Health Disclaimer */}
           <div style={{
-            background: 'var(--bg-tertiary)',
-            border: '1px solid var(--border-light)',
-            borderRadius: '16px',
-            padding: '1.25rem 1.75rem',
+            borderTop: '1px solid var(--border-light)',
+            padding: '1.5rem 0.5rem 0.5rem',
             display: 'flex',
             gap: '12px',
             alignItems: 'center',
@@ -2340,10 +2540,15 @@ const CoachInAction = ({ isMobile }) => {
   const active = scenarios[selectedScenario];
 
   return (
-    <section id="intelligence" className="section" style={{ position: 'relative', overflow: 'hidden' }}>
+    <section id="intelligence" className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-primary)' }}>
+      <CinematicBackdrop
+        image="/images/nutrition_fuel_prep.jpg"
+        bgBase="var(--bg-primary)"
+        variant="halo"
+      />
       <div className="section-divider" />
 
-      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem' }}>
+      <div className="container" style={{ paddingTop: isMobile ? '1.5rem' : '5rem', position: 'relative', zIndex: 10 }}>
 
         {/* Title */}
         <div style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto', marginBottom: isMobile ? '2.5rem' : '4rem' }}>
@@ -2363,18 +2568,19 @@ const CoachInAction = ({ isMobile }) => {
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1rem' : '1.15rem' }}>
-              Experiment with your routines to find what works for your body. When life breaks your plan, the coach adapts it so you don't lose progress.
+              Talk to the coach about your day, your goals, and what's happening in your life. Experiment with your routines to find what works for your body, and when life breaks your plan, the coach adapts it so you don't lose progress.
             </p>
           </Reveal>
         </div>
 
         {/* Scenario Pill Selectors */}
         <div style={{
-          display: 'flex',
-          gap: '0.75rem',
+          display: isMobile ? 'grid' : 'flex',
+          gridTemplateColumns: isMobile ? '1fr 1fr' : undefined,
+          gap: isMobile ? '0.55rem' : '0.75rem',
           justifyContent: 'center',
           flexWrap: 'wrap',
-          marginBottom: '2.5rem'
+          marginBottom: isMobile ? '1.75rem' : '2.5rem'
         }}>
           {scenarios.map((sc, i) => {
             const isSel = selectedScenario === i;
@@ -2383,17 +2589,19 @@ const CoachInAction = ({ isMobile }) => {
                 key={sc.label}
                 onClick={() => setSelectedScenario(i)}
                 style={{
-                  padding: '0.65rem 1.25rem',
+                  padding: isMobile ? '0.65rem 0.7rem' : '0.65rem 1.25rem',
                   borderRadius: '12px',
                   background: isSel ? 'var(--accent-red)' : 'var(--bg-secondary)',
                   color: isSel ? '#fff' : 'var(--text-secondary)',
                   border: `1px solid ${isSel ? 'var(--accent-crimson)' : 'var(--border-light)'}`,
-                  fontSize: '0.85rem',
+                  fontSize: isMobile ? '0.78rem' : '0.85rem',
                   fontWeight: 600,
                   fontFamily: 'var(--font-heading)',
                   cursor: 'pointer',
                   transition: 'all 0.2s ease',
-                  boxShadow: isSel ? '0 0 20px var(--accent-glow-red)' : 'none'
+                  boxShadow: isSel ? '0 0 20px var(--accent-glow-red)' : 'none',
+                  textAlign: 'center',
+                  lineHeight: 1.25
                 }}
               >
                 {sc.label}
@@ -2407,16 +2615,12 @@ const CoachInAction = ({ isMobile }) => {
           <div
             className="shimmer-card"
             style={{
-              background: 'var(--bg-secondary)',
-              border: '1px solid var(--border-light)',
-              borderRadius: isMobile ? '18px' : '24px',
-              overflow: 'hidden'
+              overflow: 'visible'
             }}
           >
             {/* Terminal Header */}
             <div style={{
-              padding: isMobile ? '0.85rem 1rem' : '1rem 1.5rem',
-              background: 'var(--bg-tertiary)',
+              padding: isMobile ? '0.85rem 0.5rem' : '1rem 0.5rem',
               borderBottom: '1px solid var(--border-light)',
               display: 'flex',
               justifyContent: 'space-between',
@@ -2449,10 +2653,9 @@ const CoachInAction = ({ isMobile }) => {
                   style={{
                     alignSelf: 'flex-end',
                     maxWidth: isMobile ? '100%' : '88%',
-                    background: 'var(--bg-tertiary)',
-                    border: '1px solid var(--border-light)',
-                    borderRadius: '16px 16px 4px 16px',
-                    padding: '1.2rem 1.4rem'
+                    background: 'transparent',
+                    borderRight: '2px solid rgba(255, 255, 255, 0.25)',
+                    padding: '0.9rem 1.25rem'
                   }}
                 >
                   <div style={{ display: 'flex', gap: '0.9rem', alignItems: 'flex-start' }}>
@@ -2502,10 +2705,9 @@ const CoachInAction = ({ isMobile }) => {
                   style={{
                     alignSelf: 'flex-start',
                     maxWidth: isMobile ? '100%' : '92%',
-                    background: 'rgba(10, 10, 15, 0.9)',
-                    border: '1px solid rgba(225, 29, 72, 0.25)',
-                    borderRadius: '16px 16px 16px 4px',
-                    padding: isMobile ? '1rem' : '1.75rem'
+                    background: 'transparent',
+                    borderLeft: '2px solid var(--accent-red)',
+                    padding: isMobile ? '0.85rem 1rem' : '1.25rem 1.5rem'
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '1rem' }}>
@@ -2570,18 +2772,16 @@ const ClosingSection = ({ isMobile, onCtaClick }) => {
   return (
     <section className="section" style={{
       position: 'relative', overflow: 'hidden',
-      padding: isMobile ? '4rem 0' : '10rem 0',
+      padding: isMobile ? '4rem 0' : '9rem 0',
       background: 'var(--bg-primary)'
     }}>
+      <CinematicBackdrop
+        image="/images/athlete_training_run.jpg"
+        bgBase="var(--bg-primary)"
+        variant="closing"
+        showHalo
+      />
       <div className="section-divider" />
-
-      {/* Background ambient light */}
-      <div style={{
-        position: 'absolute', bottom: '0', left: '50%', transform: 'translateX(-50%)',
-        width: '100%', height: '70%',
-        background: 'radial-gradient(ellipse at bottom, rgba(225, 29, 72, 0.1) 0%, transparent 60%)',
-        pointerEvents: 'none'
-      }} />
 
       <div className="container" style={{ textAlign: 'center', position: 'relative', zIndex: 10 }}>
         <Reveal>
@@ -2683,11 +2883,14 @@ const ContactModal = ({ onClose, isMobile }) => {
           maxWidth: '560px',
           maxHeight: '90vh',
           overflowY: 'auto',
+          overscrollBehavior: 'contain',
           background: 'var(--bg-secondary)',
+          backdropFilter: 'blur(20px)',
           border: '1px solid var(--border-light)',
           borderRadius: isMobile ? '18px' : '24px',
-          padding: isMobile ? '1.5rem 1.25rem' : '2.5rem 2.25rem',
-          boxShadow: '0 25px 60px rgba(0,0,0,0.8)'
+          padding: isMobile ? '1.5rem 1.15rem 2rem' : '2.5rem 2.25rem',
+          boxShadow: '0 25px 60px rgba(0,0,0,0.8)',
+          textShadow: 'none'
         }}
       >
         {/* Close Button */}
@@ -3009,20 +3212,21 @@ const Footer = ({ isMobile, onNavigate }) => (
 // DEDICATED PAGE COMPONENTS & ROUTER
 // =====================================================================
 
-const PageHeader = ({ tag, title, highlight, description, isMobile }) => (
+const PageHeader = ({ tag, title, highlight, description, isMobile, bgImage = '/images/yuguyu_wearable_hero.jpg' }) => (
   <div style={{
     paddingTop: isMobile ? '5.5rem' : '8.5rem',
     paddingBottom: isMobile ? '1.75rem' : '3.5rem',
     textAlign: 'center',
     position: 'relative',
-    overflow: 'hidden'
+    overflow: 'hidden',
+    background: 'var(--bg-primary)'
   }}>
-    <div style={{
-      position: 'absolute', top: '10%', left: '50%', transform: 'translateX(-50%)',
-      width: isMobile ? '280px' : '650px', height: isMobile ? '180px' : '350px',
-      background: 'radial-gradient(circle, rgba(225, 29, 72, 0.12) 0%, transparent 70%)',
-      filter: 'blur(70px)', pointerEvents: 'none'
-    }} />
+    <CinematicBackdrop
+      image={bgImage}
+      bgBase="var(--bg-primary)"
+      variant="halo"
+      showHalo
+    />
 
     <div className="container" style={{ position: 'relative', zIndex: 10 }}>
       <motion.div
@@ -3039,9 +3243,9 @@ const PageHeader = ({ tag, title, highlight, description, isMobile }) => (
       </motion.div>
 
       <motion.h1
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.08 }}
+        initial={{ opacity: 0, y: 18, scale: 0.985, filter: 'blur(12px)' }}
+        animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+        transition={{ duration: 0.95, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
         style={{
           fontSize: isMobile ? 'clamp(2rem, 7vw, 2.6rem)' : 'clamp(2.8rem, 4.5vw, 3.8rem)',
           fontWeight: 800,
@@ -3122,8 +3326,14 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
 
   return (
     <section className="section" style={{ position: 'relative', overflow: 'hidden', background: 'var(--bg-secondary)' }}>
+      <CinematicBackdrop
+        image="/images/sensor_macro_detail.jpg"
+        bgBase="var(--bg-secondary)"
+        variant="subtle"
+        altMotion
+      />
       <div className="section-divider" />
-      <div className="container">
+      <div className="container" style={{ position: 'relative', zIndex: 10 }}>
         <div style={{ textAlign: 'center', maxWidth: '780px', margin: '0 auto 3.5rem auto' }}>
           <Reveal>
             <span className="label-tag" style={{
@@ -3156,13 +3366,12 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
                 className="glass-card"
                 onClick={() => onNavigate(m.id)}
                 style={{
-                  padding: '2rem',
+                  padding: '1.75rem 1.25rem',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
                   height: '100%',
                   cursor: 'pointer',
-                  border: '1px solid var(--border-light)',
                   transition: 'all 0.25s ease'
                 }}
               >
@@ -3217,9 +3426,14 @@ const BandSpecsSection = ({ isMobile, onCtaClick }) => {
   ];
 
   return (
-    <section className="section" style={{ background: 'var(--bg-primary)', position: 'relative' }}>
+    <section className="section" style={{ background: 'var(--bg-primary)', position: 'relative', overflow: 'hidden' }}>
+      <CinematicBackdrop
+        image="/images/yuguyu_wearable_hero.jpg"
+        bgBase="var(--bg-primary)"
+        variant="subtle"
+      />
       <div className="section-divider" />
-      <div className="container">
+      <div className="container" style={{ position: 'relative', zIndex: 10 }}>
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 3rem auto' }}>
           <Reveal>
             <span className="mono-tag" style={{ color: 'var(--accent-red)', marginBottom: '8px', display: 'inline-block' }}>
@@ -3240,7 +3454,7 @@ const BandSpecsSection = ({ isMobile, onCtaClick }) => {
         }}>
           {specs.map((item, idx) => (
             <Reveal key={item.category} delay={idx * 0.05}>
-              <div className="glass-card" style={{ padding: '1.5rem', border: '1px solid var(--border-light)' }}>
+              <div className="glass-card" style={{ padding: '1.5rem 1rem' }}>
                 <span className="mono-tag" style={{ color: 'var(--accent-red)', display: 'block', marginBottom: '6px' }}>
                   {item.category}
                 </span>
@@ -3259,9 +3473,15 @@ const BandSpecsSection = ({ isMobile, onCtaClick }) => {
 // Coach Architecture & Digital Twin (Coach Page)
 const CoachArchitectureSection = ({ isMobile, onCtaClick }) => {
   return (
-    <section className="section" style={{ background: 'var(--bg-secondary)', position: 'relative' }}>
+    <section className="section" style={{ background: 'var(--bg-secondary)', position: 'relative', overflow: 'hidden' }}>
+      <CinematicBackdrop
+        image="/images/athlete_gym_strength.jpg"
+        bgBase="var(--bg-secondary)"
+        variant="subtle"
+        altMotion
+      />
       <div className="section-divider" />
-      <div className="container">
+      <div className="container" style={{ position: 'relative', zIndex: 10 }}>
         <div style={{ textAlign: 'center', maxWidth: '720px', margin: '0 auto 3.5rem auto' }}>
           <Reveal>
             <span className="mono-tag" style={{ color: 'var(--accent-red)', marginBottom: '8px', display: 'inline-block' }}>
@@ -3273,7 +3493,7 @@ const CoachArchitectureSection = ({ isMobile, onCtaClick }) => {
           </Reveal>
           <Reveal delay={0.1}>
             <p style={{ color: 'var(--text-secondary)', fontSize: '1rem', marginTop: '1rem', lineHeight: 1.7 }}>
-              Instead of forcing you into a rigid program that breaks when life gets busy, we are building an AI coach that helps you experiment and stay on track.
+              Talk to the coach about your day, your goals, your energy, and whatever life throws your way. Instead of forcing you into a rigid program that breaks when things get busy, we are building an AI coach that adapts with you and keeps you on track.
             </p>
           </Reveal>
         </div>
@@ -3300,7 +3520,7 @@ const CoachArchitectureSection = ({ isMobile, onCtaClick }) => {
               <Sliders size={24} color="var(--accent-red)" style={{ marginBottom: '1rem' }} />
               <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Adapt When Plans Break</h4>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
-                When travel, late nights, or hectic weeks break your plan, the coach adapts your routine immediately so you do not lose progress.
+                Share what's happening in your day, from travel and late nights to shifting goals, and the coach adapts your routine immediately so you do not lose progress.
               </p>
             </div>
           </Reveal>
@@ -3344,6 +3564,7 @@ const BandPage = ({ isMobile, onCtaClick }) => (
       highlight="Band"
       description="A screenless band that tracks your training, sleep and recovery without distractions."
       isMobile={isMobile}
+      bgImage="/images/yuguyu_wearable_hero.jpg"
     />
     <ScreenlessWearableSection isMobile={isMobile} onCtaClick={onCtaClick} />
     <BandSpecsSection isMobile={isMobile} onCtaClick={onCtaClick} />
@@ -3360,6 +3581,7 @@ const CoachPage = ({ isMobile, onCtaClick }) => (
       highlight="Coach"
       description="Experiment with your routines to find what works for your body. When life breaks your plan, the coach adapts it so you don't lose progress."
       isMobile={isMobile}
+      bgImage="/images/athlete_training_run.jpg"
     />
     <CoachInAction isMobile={isMobile} />
     <CoachArchitectureSection isMobile={isMobile} onCtaClick={onCtaClick} />
@@ -3376,12 +3598,18 @@ const TelemetryPage = ({ isMobile, onCtaClick, onNavigate }) => (
       highlight="Signals"
       description="Explore the signals we are building into Yuguyu so you can experiment with your routines and adapt when life breaks your plan."
       isMobile={isMobile}
+      bgImage="/images/sensor_macro_detail.jpg"
     />
     <TelemetryMatrixSection isMobile={isMobile} />
-    <section className="section" style={{ background: 'var(--bg-primary)', textAlign: 'center', padding: '4.5rem 0' }}>
-      <div className="container">
+    <section className="section" style={{ background: 'var(--bg-primary)', textAlign: 'center', padding: '4.5rem 0', position: 'relative', overflow: 'hidden' }}>
+      <CinematicBackdrop
+        image="/images/sensor_macro_detail.jpg"
+        bgBase="var(--bg-primary)"
+        variant="subtle"
+      />
+      <div className="container" style={{ position: 'relative', zIndex: 10 }}>
         <Reveal>
-          <div className="glass-card" style={{ maxWidth: '720px', margin: '0 auto', padding: '2.5rem 2rem', border: '1px solid var(--border-light)' }}>
+          <div className="glass-card" style={{ maxWidth: '720px', margin: '0 auto', padding: '2rem 1.5rem' }}>
             <span className="mono-tag" style={{ color: 'var(--accent-red)', marginBottom: '8px', display: 'inline-block' }}>
               BUILDING NOW
             </span>
@@ -3415,6 +3643,7 @@ const IndicesPage = ({ isMobile, onCtaClick }) => (
       highlight="Insights"
       description="Connecting training, sleep, and recovery signals so your AI coach helps you experiment and adapt when life breaks your plan."
       isMobile={isMobile}
+      bgImage="/images/sleep_recovery_rest.jpg"
     />
     <CalculatedIndicesSection isMobile={isMobile} />
     <ClosingSection isMobile={isMobile} onCtaClick={onCtaClick} />
@@ -3430,6 +3659,7 @@ const EcosystemPage = ({ isMobile, onCtaClick }) => (
       highlight="Games"
       description="Being designed and built for the fitness community. Details are staying quiet for now, alongside the screenless band and adaptive AI coach we are building."
       isMobile={isMobile}
+      bgImage="/images/athlete_gym_strength.jpg"
     />
     <DualEcosystemSection isMobile={isMobile} onCtaClick={onCtaClick} />
     <ClosingSection isMobile={isMobile} onCtaClick={onCtaClick} />
@@ -3500,6 +3730,8 @@ function App() {
 
   return (
     <div style={{ position: 'relative', minHeight: '100vh', background: 'var(--bg-primary)', overflowX: 'clip' }}>
+      <ScrollCinemaProgress />
+
       {/* Navigation */}
       <Navbar
         isMobile={isMobile}
@@ -3515,10 +3747,10 @@ function App() {
         <AnimatePresence mode="wait">
           <motion.div
             key={currentPage}
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -14 }}
-            transition={{ duration: 0.26, ease: 'easeOut' }}
+            initial={{ opacity: 0, scale: 0.992, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, filter: 'blur(6px)' }}
+            transition={{ duration: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
             {renderCurrentPage()}
           </motion.div>
