@@ -502,56 +502,93 @@ const Navbar = ({ isMobile, isLightMode, setIsLightMode, onContactClick, current
 };
 
 // =====================================================================
-// BIOMETRIC RADAR CONSOLE (Interactive Multi-Axis Telemetry)
+// BIOMETRIC RADAR CONSOLE (Interactive Multi-Axis Telemetry + Page Nav)
 // =====================================================================
-const BiometricRadar = ({ isMobile }) => {
+const BiometricRadar = ({ isMobile, onNavigate }) => {
   const [activePreset, setActivePreset] = useState(0);
 
   const presets = [
     {
-      name: "Daily Conversation",
-      tag: "TALK",
+      pageId: 'coach',
+      name: 'The Coach',
+      tag: 'COACH',
       values: [0.92, 0.84, 0.78, 0.94, 0.88, 0.96],
-      recovery: "TALK",
-      recoveryStatus: "SHARE YOUR DAY",
-      recoveryColor: "#22c55e",
-      hrv: "Context",
-      hrvDelta: "FROM YOU",
-      status: "TALK",
+      recovery: 'COACH',
+      recoveryStatus: 'CONVERSATIONS',
+      recoveryColor: '#22c55e',
+      secondaryLabel: 'COACH FOCUS ↗',
+      secondaryPageId: 'coach',
+      hrv: 'Planning',
+      hrvDelta: 'AROUND YOU',
+      status: 'TALK'
     },
     {
-      name: "Shared Planning",
-      tag: "PLAN",
-      values: [0.78, 0.92, 0.90, 0.82, 0.88, 0.86],
-      recovery: "PLAN",
-      recoveryStatus: "AROUND YOU",
-      recoveryColor: "var(--accent-orange)",
-      hrv: "Routine",
-      hrvDelta: "TAILORED TO YOU",
-      status: "PLAN",
+      pageId: 'band',
+      name: 'The Band',
+      tag: 'BAND',
+      values: [0.88, 0.94, 0.90, 0.76, 0.84, 0.90],
+      recovery: 'BAND',
+      recoveryStatus: 'SCREENLESS',
+      recoveryColor: '#22c55e',
+      secondaryLabel: 'THE BAND ↗',
+      secondaryPageId: 'band',
+      hrv: 'Quiet',
+      hrvDelta: 'ZERO SCREENS',
+      status: 'COMING'
     },
     {
-      name: "Background Sync",
-      tag: "SYNC",
-      values: [0.94, 0.86, 0.82, 0.96, 0.90, 0.94],
-      recovery: "SYNC",
-      recoveryStatus: "QUIET SIGNALS",
-      recoveryColor: "#22c55e",
-      hrv: "Learning",
-      hrvDelta: "YOUR BODY",
-      status: "SYNC",
+      pageId: 'telemetry',
+      name: 'Tracked Signals',
+      tag: 'SIGNALS',
+      values: [0.90, 0.92, 0.88, 0.86, 0.82, 0.88],
+      recovery: 'SIGNALS',
+      recoveryStatus: 'BODY DATA',
+      recoveryColor: 'var(--accent-orange)',
+      secondaryLabel: 'BODY SIGNALS ↗',
+      secondaryPageId: 'telemetry',
+      hrv: 'Metrics',
+      hrvDelta: 'TRACKED FOR YOU',
+      status: '7 AREAS'
+    },
+    {
+      pageId: 'indices',
+      name: 'Core Insights',
+      tag: 'INSIGHTS',
+      values: [0.84, 0.88, 0.94, 0.86, 0.92, 0.90],
+      recovery: 'INSIGHTS',
+      recoveryStatus: 'PATTERNS FOUND',
+      recoveryColor: 'var(--accent-orange)',
+      secondaryLabel: 'INTELLIGENCE ↗',
+      secondaryPageId: 'indices',
+      hrv: 'Numbers',
+      hrvDelta: 'LEFT TO YUGUYU',
+      status: '5 CORES'
+    },
+    {
+      pageId: 'ecosystem',
+      name: 'Yuguyu Games',
+      tag: 'GAMES',
+      values: [0.94, 0.80, 0.86, 0.88, 0.96, 0.92],
+      recovery: 'GAMES',
+      recoveryStatus: 'FOR COMMUNITY',
+      recoveryColor: 'var(--accent-red)',
+      secondaryLabel: 'YUGUYU GAMES ↗',
+      secondaryPageId: 'ecosystem',
+      hrv: 'Community',
+      hrvDelta: 'COMING SOON',
+      status: 'COMING'
     }
   ];
 
   const current = presets[activePreset];
 
   const axes = [
-    { label: "TRAINING", short: "TRAIN", angle: -Math.PI / 2 },
-    { label: "SLEEP", short: "SLEEP", angle: -Math.PI / 6 },
-    { label: "RECOVERY", short: "RECOV", angle: Math.PI / 6 },
-    { label: "NUTRITION", short: "FUEL", angle: Math.PI / 2 },
-    { label: "GOALS", short: "GOALS", angle: (5 * Math.PI) / 6 },
-    { label: "ENERGY", short: "ENERGY", angle: (-5 * Math.PI) / 6 },
+    { label: 'TRAINING', short: 'TRAIN', angle: -Math.PI / 2 },
+    { label: 'SLEEP', short: 'SLEEP', angle: -Math.PI / 6 },
+    { label: 'RECOVERY', short: 'RECOV', angle: Math.PI / 6 },
+    { label: 'NUTRITION', short: 'FUEL', angle: Math.PI / 2 },
+    { label: 'GOALS', short: 'GOALS', angle: (5 * Math.PI) / 6 },
+    { label: 'ENERGY', short: 'ENERGY', angle: (-5 * Math.PI) / 6 }
   ];
 
   const cx = 220;
@@ -559,7 +596,6 @@ const BiometricRadar = ({ isMobile }) => {
   const maxR = 120;
   const rings = [0.25, 0.5, 0.75, 1.0];
 
-  // Calculate polygon points
   const polygonPoints = current.values
     .map((val, i) => {
       const angle = axes[i].angle;
@@ -572,7 +608,7 @@ const BiometricRadar = ({ isMobile }) => {
   return (
     <div style={{ position: 'relative' }}>
       {/* The Central Radar Console */}
-      <div className="radar-console" style={{ padding: isMobile ? '1rem' : '1.5rem', position: 'relative' }}>
+      <div className="radar-console" style={{ padding: isMobile ? '0.95rem' : '1.25rem', position: 'relative' }}>
 
         {/* 4 Corner HUD Brackets */}
         <div className="radar-corner-hud" style={{ top: '10px', left: '10px', borderTop: '2px solid var(--accent-red)', borderLeft: '2px solid var(--accent-red)' }} />
@@ -581,25 +617,21 @@ const BiometricRadar = ({ isMobile }) => {
         <div className="radar-corner-hud" style={{ bottom: '10px', right: '10px', borderBottom: '2px solid var(--accent-red)', borderRight: '2px solid var(--accent-red)' }} />
 
         {/* Top Console Bar */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', position: 'relative', zIndex: 10, flexWrap: 'wrap', gap: '4px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem', position: 'relative', zIndex: 10, flexWrap: 'wrap', gap: '4px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
             <span className="pulse-dot" style={{ width: '7px', height: '7px' }} />
-            <span className="mono-tag" style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: isMobile ? '0.62rem' : '0.68rem' }}>
-              SCREENLESS BAND // CONCEPT PREVIEW
+            <span className="mono-tag" style={{ color: 'var(--text-primary)', fontWeight: 700, fontSize: isMobile ? '0.6rem' : '0.66rem' }}>
+              EXPLORE YUGUYU // INTERACTIVE RADAR
             </span>
           </div>
-          <div className="mono-tag" style={{ fontSize: isMobile ? '0.58rem' : '0.64rem', color: 'var(--text-tertiary)' }}>
-            QUIET TRACKING • PERSONAL COACH
+          <div className="mono-tag" style={{ fontSize: isMobile ? '0.56rem' : '0.62rem', color: 'var(--text-tertiary)' }}>
+            CLICK TO OPEN PAGE
           </div>
         </div>
 
         {/* SVG Canvas Stage */}
-        <div style={{ position: 'relative', width: '100%', height: isMobile ? '265px' : '360px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-
-          {/* Animated 360 Radar Conic Sweep Beam */}
+        <div style={{ position: 'relative', width: '100%', height: isMobile ? '220px' : '265px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
           <div className="radar-sweep-beam" />
-
-          {/* Animated Concentric Ping Ring */}
           <div className="radar-ping-ring" />
 
           <svg
@@ -621,7 +653,6 @@ const BiometricRadar = ({ isMobile }) => {
               </filter>
             </defs>
 
-            {/* Concentric Reference Rings */}
             {rings.map((rFrac) => (
               <circle
                 key={rFrac}
@@ -635,7 +666,6 @@ const BiometricRadar = ({ isMobile }) => {
               />
             ))}
 
-            {/* Coordinate Ring Percent Text */}
             {rings.map((rFrac) => (
               <text
                 key={`label-${rFrac}`}
@@ -649,7 +679,6 @@ const BiometricRadar = ({ isMobile }) => {
               </text>
             ))}
 
-            {/* Spoke Axes & Labels */}
             {axes.map((axis) => {
               const endX = cx + maxR * Math.cos(axis.angle);
               const endY = cy + maxR * Math.sin(axis.angle);
@@ -687,7 +716,6 @@ const BiometricRadar = ({ isMobile }) => {
               );
             })}
 
-            {/* Animated Athlete Biometric Polygon */}
             <polygon
               points={polygonPoints}
               fill="url(#radarPolyGrad)"
@@ -699,7 +727,6 @@ const BiometricRadar = ({ isMobile }) => {
               style={{ transition: 'all 0.6s cubic-bezier(0.16, 1, 0.3, 1)' }}
             />
 
-            {/* Polygon Node Vertices with Value Dots */}
             {current.values.map((val, i) => {
               const angle = axes[i].angle;
               const x = cx + maxR * val * Math.cos(angle);
@@ -726,48 +753,60 @@ const BiometricRadar = ({ isMobile }) => {
               );
             })}
 
-            {/* Center Hub Core Display */}
-            <circle cx={cx} cy={cy} r="28" fill="var(--bg-primary)" stroke="rgba(225, 29, 72, 0.4)" strokeWidth="1.5" />
-            <text x={cx} y={cy - 2} textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="800" fontFamily="var(--font-heading)">
-              {current.recovery}
-            </text>
-            <text x={cx} y={cy + 10} textAnchor="middle" fill="var(--accent-red)" fontSize="7" fontWeight="700" fontFamily="var(--font-mono)">
-              {current.status}
-            </text>
+            {/* Clickable Center Hub */}
+            <g
+              onClick={() => onNavigate?.(current.pageId)}
+              style={{ cursor: 'pointer' }}
+            >
+              <circle cx={cx} cy={cy} r="31" fill="var(--bg-primary)" stroke="rgba(225, 29, 72, 0.45)" strokeWidth="1.5" />
+              <text x={cx} y={cy - 2} textAnchor="middle" fill="#ffffff" fontSize="11.5" fontWeight="800" fontFamily="var(--font-heading)">
+                {current.recovery}
+              </text>
+              <text x={cx} y={cy + 10} textAnchor="middle" fill="var(--accent-red)" fontSize="6.5" fontWeight="700" fontFamily="var(--font-mono)">
+                OPEN ↗
+              </text>
+            </g>
           </svg>
         </div>
 
-        {/* Bottom Console Controls */}
+        {/* Bottom Page Navigation Buttons */}
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
           borderTop: '1px solid var(--border-light)',
-          paddingTop: '0.75rem',
-          marginTop: '0.25rem',
+          paddingTop: '0.7rem',
+          marginTop: '0.2rem',
           position: 'relative',
           zIndex: 10,
-          flexWrap: isMobile ? 'wrap' : 'nowrap',
-          gap: '0.5rem'
+          flexWrap: 'wrap',
+          gap: '0.45rem'
         }}>
-          <span className="mono-tag" style={{ color: 'var(--text-tertiary)', fontSize: '0.65rem' }}>
-            PREVIEW STATE:
+          <span className="mono-tag" style={{ color: 'var(--text-tertiary)', fontSize: '0.62rem' }}>
+            PAGES:
           </span>
-          <div style={{ display: 'flex', gap: '6px' }}>
+          <div style={{ display: 'flex', gap: '5px', flexWrap: 'wrap', justifyContent: isMobile ? 'flex-start' : 'flex-end' }}>
             {presets.map((p, idx) => {
               const isSel = activePreset === idx;
               return (
                 <button
-                  key={p.name}
-                  onClick={() => setActivePreset(idx)}
+                  key={p.pageId}
+                  type="button"
+                  title={`Go to ${p.name}`}
+                  onMouseEnter={() => setActivePreset(idx)}
+                  onFocus={() => setActivePreset(idx)}
+                  onClick={() => {
+                    setActivePreset(idx);
+                    onNavigate?.(p.pageId);
+                  }}
                   style={{
-                    padding: isMobile ? '7px 12px' : '4px 10px',
-                    minHeight: isMobile ? '34px' : 'auto',
+                    padding: isMobile ? '6px 10px' : '4px 8px',
+                    minHeight: isMobile ? '32px' : 'auto',
                     borderRadius: '6px',
                     background: isSel ? 'var(--accent-red)' : 'var(--bg-tertiary)',
                     color: isSel ? '#ffffff' : 'var(--text-secondary)',
                     border: `1px solid ${isSel ? 'var(--accent-crimson)' : 'var(--border-light)'}`,
-                    fontSize: '0.72rem',
+                    fontSize: isMobile ? '0.68rem' : '0.68rem',
                     fontWeight: 600,
                     fontFamily: 'var(--font-mono)',
                     cursor: 'pointer',
@@ -782,111 +821,88 @@ const BiometricRadar = ({ isMobile }) => {
         </div>
       </div>
 
-      {/* Floating Live Telemetry Badges (Responsive: stacked grid below console on mobile, floating on desktop) */}
-      <div style={isMobile ? {
+      {/* Interactive Summary Cards placed cleanly below console so they never overlap buttons */}
+      <div style={{
         display: 'grid',
         gridTemplateColumns: '1fr 1fr',
         gap: '0.65rem',
         marginTop: '0.75rem'
-      } : { display: 'contents' }}>
-        {/* Badge 1: Coach Mode */}
-        <motion.div
-          initial={{ opacity: 0, x: isMobile ? 0 : 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.6, duration: 0.7 }}
+      }}>
+        {/* Card 1: Active Page Link */}
+        <motion.button
+          type="button"
+          onClick={() => onNavigate?.(current.pageId)}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.45, duration: 0.6 }}
           className="glass-card"
-          style={isMobile ? {
-            padding: '0.75rem 0.85rem',
+          style={{
+            padding: isMobile ? '0.7rem 0.8rem' : '0.8rem 1rem',
             borderRadius: '14px',
             background: 'rgba(10, 10, 15, 0.88)',
             border: `1px solid ${current.recoveryColor}`,
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
-            minWidth: 0
-          } : {
-            position: 'absolute',
-            top: '-20px',
-            right: '-24px',
-            padding: '0.85rem 1.25rem',
-            borderRadius: '16px',
-            background: 'rgba(10, 10, 15, 0.88)',
-            backdropFilter: 'blur(16px)',
-            border: `1px solid ${current.recoveryColor}`,
-            boxShadow: '0 12px 30px rgba(0,0,0,0.6)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
-            zIndex: 20,
-            transition: 'border-color 0.4s ease'
+            gap: isMobile ? '8px' : '10px',
+            minWidth: 0,
+            textAlign: 'left',
+            cursor: 'pointer',
+            transition: 'border-color 0.35s ease'
           }}
         >
           <div style={{
-            width: isMobile ? '30px' : '38px', height: isMobile ? '30px' : '38px', borderRadius: '50%',
+            width: isMobile ? '30px' : '34px', height: isMobile ? '30px' : '34px', borderRadius: '50%',
             background: 'rgba(34, 197, 94, 0.1)', border: `2px solid ${current.recoveryColor}`,
             display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
           }}>
-            <Heart size={isMobile ? 14 : 18} color={current.recoveryColor} />
+            <Heart size={isMobile ? 14 : 16} color={current.recoveryColor} />
           </div>
           <div style={{ minWidth: 0 }}>
-            <div className="mono-tag" style={{ fontSize: isMobile ? '0.56rem' : '0.65rem' }}>AI COACH MODE</div>
-            <div style={{ fontSize: isMobile ? '0.88rem' : '1.1rem', fontWeight: 700, color: current.recoveryColor, fontFamily: 'var(--font-heading)', lineHeight: 1.2 }}>
-              {current.recovery}{' '}
-              <span style={{ fontSize: isMobile ? '0.64rem' : '0.75rem', color: 'var(--text-secondary)', fontWeight: 400, display: isMobile ? 'block' : 'inline' }}>
-                {current.recoveryStatus}
-              </span>
+            <div className="mono-tag" style={{ fontSize: isMobile ? '0.56rem' : '0.62rem' }}>OPEN SECTION ↗</div>
+            <div style={{ fontSize: isMobile ? '0.86rem' : '0.96rem', fontWeight: 700, color: current.recoveryColor, fontFamily: 'var(--font-heading)', lineHeight: 1.2 }}>
+              {current.name}
             </div>
           </div>
-        </motion.div>
+        </motion.button>
 
-        {/* Badge 2: Band Focus */}
-        <motion.div
-          initial={{ opacity: 0, x: isMobile ? 0 : -20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ delay: 0.8, duration: 0.7 }}
+        {/* Card 2: Dynamic Highlight Link */}
+        <motion.button
+          type="button"
+          onClick={() => onNavigate?.(current.secondaryPageId)}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.55, duration: 0.6 }}
           className="glass-card"
-          style={isMobile ? {
-            padding: '0.75rem 0.85rem',
+          style={{
+            padding: isMobile ? '0.7rem 0.8rem' : '0.8rem 1rem',
             borderRadius: '14px',
             background: 'rgba(10, 10, 15, 0.88)',
             border: '1px solid rgba(147, 51, 234, 0.35)',
             display: 'flex',
             alignItems: 'center',
-            gap: '8px',
-            minWidth: 0
-          } : {
-            position: 'absolute',
-            bottom: '-25px',
-            left: '-24px',
-            padding: '0.85rem 1.25rem',
-            borderRadius: '16px',
-            background: 'rgba(10, 10, 15, 0.88)',
-            backdropFilter: 'blur(16px)',
-            border: '1px solid rgba(147, 51, 234, 0.35)',
-            boxShadow: '0 12px 30px rgba(0,0,0,0.6)',
-            display: 'flex',
-            alignItems: 'center',
-            gap: '12px',
-            zIndex: 20
+            gap: isMobile ? '8px' : '10px',
+            minWidth: 0,
+            textAlign: 'left',
+            cursor: 'pointer'
           }}
         >
           <div style={{
-            width: isMobile ? '30px' : '38px', height: isMobile ? '30px' : '38px', borderRadius: '50%',
+            width: isMobile ? '30px' : '34px', height: isMobile ? '30px' : '34px', borderRadius: '50%',
             background: 'rgba(147, 51, 234, 0.1)', border: '2px solid var(--accent-purple)',
             display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0
           }}>
-            <Activity size={isMobile ? 14 : 18} color="var(--accent-purple)" />
+            <Activity size={isMobile ? 14 : 16} color="var(--accent-purple)" />
           </div>
           <div style={{ minWidth: 0 }}>
-            <div className="mono-tag" style={{ fontSize: isMobile ? '0.56rem' : '0.65rem' }}>BAND FOCUS</div>
-            <div style={{ fontSize: isMobile ? '0.88rem' : '1.1rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)', lineHeight: 1.2 }}>
+            <div className="mono-tag" style={{ fontSize: isMobile ? '0.56rem' : '0.62rem' }}>{current.secondaryLabel}</div>
+            <div style={{ fontSize: isMobile ? '0.86rem' : '0.96rem', fontWeight: 700, color: 'var(--text-primary)', fontFamily: 'var(--font-heading)', lineHeight: 1.2 }}>
               {current.hrv}{' '}
-              <span style={{ fontSize: isMobile ? '0.64rem' : '0.75rem', color: 'var(--accent-red)', fontWeight: 600, display: isMobile ? 'block' : 'inline' }}>
+              <span style={{ fontSize: isMobile ? '0.6rem' : '0.68rem', color: 'var(--accent-red)', fontWeight: 600, display: isMobile ? 'block' : 'inline' }}>
                 {current.hrvDelta}
               </span>
             </div>
           </div>
-        </motion.div>
+        </motion.button>
       </div>
     </div>
   );
@@ -895,14 +911,14 @@ const BiometricRadar = ({ isMobile }) => {
 // =====================================================================
 // 2. HERO SECTION : Product Led Positioning
 // =====================================================================
-const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
+const HeroSection = ({ isMobile, onCtaClick, onExploreBand, onNavigate }) => {
   return (
     <section
       id="hero"
       style={{
         minHeight: isMobile ? 'auto' : '100vh',
-        paddingTop: isMobile ? '5.75rem' : '10.5rem',
-        paddingBottom: isMobile ? '3rem' : '6rem',
+        paddingTop: isMobile ? '5.25rem' : '6rem',
+        paddingBottom: isMobile ? '2.5rem' : '2.75rem',
         position: 'relative',
         overflow: 'hidden',
         display: 'flex',
@@ -921,18 +937,23 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
       <div className="container" style={{ position: 'relative', zIndex: 10 }}>
         <div style={{
           display: 'grid',
-          gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : '1.1fr 0.9fr',
-          gap: isMobile ? '2.25rem' : '4rem',
+          gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : '1.08fr 0.92fr',
+          gap: isMobile ? '2rem' : '3rem',
           alignItems: 'center'
         }}>
 
-          {/* Left Narrative - Directly immersed in the cinematic background */}
+          {/* Left Narrative - Sized to fit cleanly on one screen */}
           <div style={{ minWidth: 0 }}>
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
-              style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'center', gap: '8px' }}
+              style={{
+                marginBottom: isMobile ? '0.9rem' : '1rem',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}
             >
               <span className="label-tag" style={{
                 background: 'rgba(225, 29, 72, 0.08)',
@@ -948,7 +969,12 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
               initial={{ opacity: 0, y: 24, scale: 0.985, filter: 'blur(12px)' }}
               animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
               transition={{ duration: 1.05, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-              style={{ marginBottom: '1.5rem', lineHeight: 1.04, filter: 'drop-shadow(0 6px 28px rgba(0, 0, 0, 0.75))' }}
+              style={{
+                fontSize: isMobile ? 'clamp(1.85rem, 7.2vw, 2.35rem)' : 'clamp(2.15rem, 3.35vw, 3.05rem)',
+                marginBottom: isMobile ? '0.95rem' : '1.15rem',
+                lineHeight: 1.08,
+                filter: 'drop-shadow(0 6px 28px rgba(0, 0, 0, 0.75))'
+              }}
             >
               Don't just track and read insights.{' '}
               <span className="text-gradient-accent">
@@ -961,11 +987,11 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               style={{
-                fontSize: isMobile ? '1.05rem' : '1.22rem',
-                maxWidth: '580px',
-                marginBottom: '2.25rem',
+                fontSize: isMobile ? '0.98rem' : '1.1rem',
+                maxWidth: '560px',
+                marginBottom: isMobile ? '1.35rem' : '1.6rem',
                 color: 'var(--text-secondary)',
-                lineHeight: 1.7
+                lineHeight: 1.65
               }}
             >
               Meet your personal <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>AI health and fitness coach</strong>. Plan your routine, work towards your goals and leave the tracking to <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Yuguyu</strong>.
@@ -976,14 +1002,20 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.35 }}
-              style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', gap: '1rem', alignItems: isMobile ? 'stretch' : 'center', marginBottom: '2.5rem' }}
+              style={{
+                display: 'flex',
+                flexDirection: isMobile ? 'column' : 'row',
+                gap: '0.9rem',
+                alignItems: isMobile ? 'stretch' : 'center',
+                marginBottom: isMobile ? '1.35rem' : '1.6rem'
+              }}
             >
               <motion.button
                 whileHover={{ scale: 1.03 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={onCtaClick}
                 className="btn btn-accent"
-                style={{ padding: '0.95rem 2.2rem', fontSize: '1rem' }}
+                style={{ padding: '0.9rem 2rem', fontSize: '0.98rem' }}
               >
                 Get Early Access <ArrowRight size={17} style={{ marginLeft: '8px' }} />
               </motion.button>
@@ -992,7 +1024,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                 type="button"
                 onClick={(e) => { e.preventDefault(); if (onExploreBand) onExploreBand(); }}
                 className="btn btn-secondary"
-                style={{ padding: '0.95rem 1.8rem', fontSize: '1rem', textAlign: 'center', cursor: 'pointer' }}
+                style={{ padding: '0.9rem 1.7rem', fontSize: '0.98rem', textAlign: 'center', cursor: 'pointer' }}
               >
                 Explore The Band
               </button>
@@ -1007,29 +1039,29 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: '0.85rem',
-                marginBottom: '2rem'
+                marginBottom: isMobile ? '1.25rem' : '1.4rem'
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', flexShrink: 0 }}>
                 <img
                   src="/images/athlete_gym_strength.jpg"
                   alt="Strength Athlete in Cohort"
-                  style={{ width: isMobile ? '32px' : '38px', height: isMobile ? '32px' : '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)' }}
+                  style={{ width: isMobile ? '30px' : '34px', height: isMobile ? '30px' : '34px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)' }}
                 />
                 <img
                   src="/images/athlete_training_run.jpg"
                   alt="Endurance Athlete in Cohort"
-                  style={{ width: isMobile ? '32px' : '38px', height: isMobile ? '32px' : '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
+                  style={{ width: isMobile ? '30px' : '34px', height: isMobile ? '30px' : '34px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
                 />
                 <img
                   src="/images/sleep_recovery_rest.jpg"
                   alt="Recovery Athlete in Cohort"
-                  style={{ width: isMobile ? '32px' : '38px', height: isMobile ? '32px' : '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
+                  style={{ width: isMobile ? '30px' : '34px', height: isMobile ? '30px' : '34px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
                 />
                 <img
                   src="/images/nutrition_fuel_prep.jpg"
                   alt="Performance Nutritionist in Cohort"
-                  style={{ width: isMobile ? '32px' : '38px', height: isMobile ? '32px' : '38px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
+                  style={{ width: isMobile ? '30px' : '34px', height: isMobile ? '30px' : '34px', borderRadius: '50%', objectFit: 'cover', border: '2px solid var(--bg-primary)', marginLeft: '-10px' }}
                 />
               </div>
               <div style={{ fontSize: isMobile ? '0.8rem' : '0.84rem', color: 'var(--text-secondary)', lineHeight: 1.4, minWidth: 0, flex: 1 }}>
@@ -1047,12 +1079,12 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                 gridTemplateColumns: isMobile ? 'repeat(auto-fit, minmax(110px, 1fr))' : 'repeat(3, 1fr)',
                 gap: isMobile ? '0.85rem' : '1rem',
                 borderTop: '1px solid var(--border-light)',
-                paddingTop: '1.25rem',
+                paddingTop: '1.1rem',
                 maxWidth: '520px'
               }}
             >
               <div style={{ minWidth: 0 }}>
-                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   The Coach
                 </div>
                 <div className="mono-tag" style={{ fontSize: '0.64rem', marginTop: '2px' }}>
@@ -1061,7 +1093,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
               </div>
 
               <div style={{ minWidth: 0 }}>
-                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.25rem', fontWeight: 700, color: 'var(--accent-red)' }}>
+                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.2rem', fontWeight: 700, color: 'var(--accent-red)' }}>
                   The Band
                 </div>
                 <div className="mono-tag" style={{ fontSize: '0.64rem', marginTop: '2px' }}>
@@ -1070,7 +1102,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
               </div>
 
               <div style={{ minWidth: 0 }}>
-                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.25rem', fontWeight: 700, color: 'var(--text-primary)' }}>
+                <div className="mono-val" style={{ fontSize: isMobile ? '1rem' : '1.2rem', fontWeight: 700, color: 'var(--text-primary)' }}>
                   Yuguyu Games
                 </div>
                 <div className="mono-tag" style={{ fontSize: '0.64rem', marginTop: '2px' }}>
@@ -1080,14 +1112,14 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
             </motion.div>
           </div>
 
-          {/* Right Hardware / Radar Visual */}
+          {/* Right Interactive Navigation Radar */}
           <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 1, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
             style={{ position: 'relative', minWidth: 0 }}
           >
-            <BiometricRadar isMobile={isMobile} />
+            <BiometricRadar isMobile={isMobile} onNavigate={onNavigate} />
           </motion.div>
 
         </div>
@@ -3621,6 +3653,7 @@ const HomePage = ({ isMobile, onCtaClick, onNavigate }) => (
       isMobile={isMobile}
       onCtaClick={onCtaClick}
       onExploreBand={() => onNavigate('band')}
+      onNavigate={onNavigate}
     />
     <TelemetryRibbon />
     <ProblemSection isMobile={isMobile} />
@@ -4045,6 +4078,41 @@ const getPageFromHash = () => {
 // =====================================================================
 // ROOT APPLICATION
 // =====================================================================
+const PAGE_SEO = {
+  home: {
+    title: "Yuguyu: Don't just track and read insights. Put your coach to work.",
+    description: "Meet your personal AI health and fitness coach powered by a screenless wearable. Plan your routine, talk about your goals, and leave the tracking to Yuguyu."
+  },
+  coach: {
+    title: "The Coach | Yuguyu Personal AI Health & Fitness Coach",
+    description: "It starts with a conversation. Talk about your goals, daily meals, supplements, and lifestyle, and let your Yuguyu AI coach handle the planning and numbers."
+  },
+  band: {
+    title: "The Band | Yuguyu Screenless Fitness Wearable",
+    description: "Quietly working in the background. A screenless wearable that keeps your personal AI coach connected to your body without constant checking."
+  },
+  telemetry: {
+    title: "Tracked Signals | Yuguyu Health & Activity Intelligence",
+    description: "Quiet wearable signals paired with conversation context across sleep, recovery, heart metrics, workouts, and nutrition."
+  },
+  indices: {
+    title: "Core Insights | Yuguyu Personalised Guidance",
+    description: "Leave the numbers to your coach. Yuguyu follows your health metrics, spots meaningful patterns, and documents your fitness journey."
+  },
+  ecosystem: {
+    title: "Yuguyu Games & Ecosystem | Designed for the Fitness Community",
+    description: "Personal AI coach, screenless wearable, and Yuguyu Games, currently being designed and built for the fitness community."
+  },
+  privacy: {
+    title: "Privacy Policy | Yuguyu",
+    description: "How Yuguyu handles Early Access waitlist details, website analytics, heatmaps, and privacy transparency while we build."
+  },
+  terms: {
+    title: "Terms of Service | Yuguyu",
+    description: "Terms governing your use of yuguyu.com, illustrative product previews, and the Early Access waitlist."
+  }
+};
+
 function App() {
   const isMobile = useMediaQuery('(max-width: 768px)');
   const [isLightMode, setIsLightMode] = useState(false);
@@ -4070,6 +4138,19 @@ function App() {
   }, []);
 
   useEffect(() => {
+    const seo = PAGE_SEO[currentPage] || PAGE_SEO.home;
+    document.title = seo.title;
+
+    const updateMeta = (selector, value) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', value);
+    };
+    updateMeta('meta[name="description"]', seo.description);
+    updateMeta('meta[property="og:title"]', seo.title);
+    updateMeta('meta[property="og:description"]', seo.description);
+    updateMeta('meta[name="twitter:title"]', seo.title);
+    updateMeta('meta[name="twitter:description"]', seo.description);
+
     const pagePath = currentPage === 'home' ? '/' : `/${currentPage}`;
     if (typeof window.clarity === 'function') {
       window.clarity('set', 'page', currentPage);
@@ -4077,7 +4158,7 @@ function App() {
     if (typeof window.gtag === 'function') {
       window.gtag('event', 'page_view', {
         page_path: pagePath,
-        page_title: `Yuguyu: ${currentPage}`
+        page_title: seo.title
       });
     }
   }, [currentPage]);
