@@ -524,7 +524,7 @@ const BiometricRadar = ({ isMobile }) => {
       tag: "PLAN",
       values: [0.78, 0.92, 0.90, 0.82, 0.88, 0.86],
       recovery: "PLAN",
-      recoveryStatus: "BUILT TOGETHER",
+      recoveryStatus: "AROUND YOU",
       recoveryColor: "var(--accent-orange)",
       hrv: "Routine",
       hrvDelta: "TAILORED TO YOU",
@@ -950,9 +950,9 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
               transition={{ duration: 1.05, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               style={{ marginBottom: '1.5rem', lineHeight: 1.04, filter: 'drop-shadow(0 6px 28px rgba(0, 0, 0, 0.75))' }}
             >
-              Talk more.{' '}
+              Don't just track and read insights.{' '}
               <span className="text-gradient-accent">
-                Track less.
+                Put your coach to work.
               </span>
             </motion.h1>
 
@@ -968,7 +968,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                 lineHeight: 1.7
               }}
             >
-              Meet your personal <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>AI health and fitness coach</strong>. Plan your routine together, work towards your goals and leave the tracking to <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Yuguyu</strong>.
+              Meet your personal <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>AI health and fitness coach</strong>. Plan your routine, work towards your goals and leave the tracking to <strong style={{ color: 'var(--text-primary)', fontWeight: 600 }}>Yuguyu</strong>.
             </motion.p>
 
             {/* CTAs */}
@@ -1056,7 +1056,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
                   The Coach
                 </div>
                 <div className="mono-tag" style={{ fontSize: '0.64rem', marginTop: '2px' }}>
-                  Talk & Plan Together
+                  Talk &amp; Plan
                 </div>
               </div>
 
@@ -1102,7 +1102,7 @@ const HeroSection = ({ isMobile, onCtaClick, onExploreBand }) => {
 // =====================================================================
 const TelemetryRibbon = () => {
   const streamItems = [
-    { label: 'THE COACH', val: 'TALK TO YOUR COACH AND PLAN TOGETHER', status: 'BUILDING' },
+    { label: 'THE COACH', val: 'TALK TO YOUR COACH AND SHAPE YOUR PLAN', status: 'BUILDING' },
     { label: 'THE BAND', val: 'QUIETLY WORKING IN THE BACKGROUND', status: 'COMING' },
     { label: 'INTELLIGENCE', val: 'LEAVE THE NUMBERS TO YUGUYU', status: 'BUILDING' },
     { label: 'PERSONALISATION', val: 'LEARNS YOU AND YOUR BODY', status: 'BUILDING' },
@@ -1259,10 +1259,10 @@ const ProblemSection = ({ isMobile }) => {
               CORE PHILOSOPHY
             </span>
             <h3 style={{ fontSize: isMobile ? '1.35rem' : '1.75rem', marginBottom: '1rem' }}>
-              Talk to your coach. Plan together.
+              Talk to your coach. Build your plan.
             </h3>
             <p style={{ fontSize: isMobile ? '0.95rem' : '1.08rem', color: 'var(--text-secondary)', maxWidth: '660px', margin: '0 auto', lineHeight: 1.7 }}>
-              Yuguyu brings together a personal AI coach and a screenless wearable. Talk about your goals and lifestyle, plan your routine together, and leave the numbers to Yuguyu.
+              Yuguyu pairs a personal AI coach with a screenless wearable. Share your goals and lifestyle, plan your routine, and leave the numbers to Yuguyu.
             </p>
           </div>
         </Reveal>
@@ -1402,7 +1402,7 @@ const ScreenlessWearableSection = ({ isMobile, onCtaClick }) => {
                         PLANNING
                       </div>
                       <div style={{ fontSize: '0.92rem', fontWeight: 700, color: '#FFFFFF', letterSpacing: '-0.01em' }}>
-                        Together <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--accent-red)' }}>YOUR COACH</span>
+                        Guided <span style={{ fontSize: '0.68rem', fontWeight: 600, color: 'var(--accent-red)' }}>YOUR COACH</span>
                       </div>
                     </div>
                   </div>
@@ -1827,7 +1827,7 @@ const TelemetryMatrixSection = ({ isMobile }) => {
         { name: 'Workout Detection', desc: 'Automatic recognition of walking, running, and training sessions', sample: 'COMING' },
         { name: 'Route & Pace (Connected)', desc: 'Outdoor pace and distance via connected phone', sample: 'BUILDING' },
       ],
-      aiInterpretation: 'Your coach automatically combines daily walking, movement, and workouts together so you never have to manually log every step or session.'
+      aiInterpretation: 'Your coach automatically combines daily walking, movement, and workouts so you never have to manually log every step or session.'
     },
     {
       id: 'workout',
@@ -1841,7 +1841,7 @@ const TelemetryMatrixSection = ({ isMobile }) => {
         { name: 'Exercises, Sets, Reps & Weights', desc: 'Clean record of strength, conditioning, and bodyweight sessions', sample: 'BUILDING' },
         { name: 'Training Volume', desc: 'Workload documented across sessions, weeks, and blocks', sample: 'BUILDING' },
         { name: 'Personal Milestones', desc: 'Strength, endurance, and habit milestones saved automatically', sample: 'COMING' },
-        { name: 'Workout Duration', desc: 'Session lengths planned together around your schedule', sample: 'BUILDING' },
+        { name: 'Workout Duration', desc: 'Session lengths shaped around your schedule', sample: 'BUILDING' },
         { name: 'Planned Routines', desc: 'Workouts and splits built collaboratively with your coach', sample: 'BUILDING' },
         { name: 'Effort & RPE', desc: 'How sessions felt captured right alongside wearable data', sample: 'BUILDING' },
         { name: 'Session History', desc: 'Organized log of workouts and conversations over time', sample: 'BUILDING' },
@@ -1890,7 +1890,7 @@ const TelemetryMatrixSection = ({ isMobile }) => {
       source: 'APP + BAND (BUILDING)',
       sourceType: 'hybrid',
       headline: 'Conversations & Daily Context',
-      purpose: 'Combines conversations about your day, goals, and lifestyle with wearable signals so your coach understands you and your body together.',
+      purpose: 'Combines conversations about your day, goals, and lifestyle with wearable signals so your coach understands both you and your body.',
       metrics: [
         { name: 'Physiological Stress', desc: 'Autonomic strain patterns inferred from heart and recovery signals', sample: 'COMING' },
         { name: 'Mood & Energy Check In', desc: 'Share how you feel naturally with your coach', sample: 'BUILDING' },
@@ -2137,7 +2137,7 @@ const CalculatedIndicesSection = ({ isMobile }) => {
       score: 'BUILDING',
       status: 'Context + Body Data',
       color: 'var(--accent-orange)',
-      desc: 'Brings together what you share in conversation with patterns captured by the wearable.',
+      desc: 'Pairs what you share in conversation with patterns captured by the wearable.',
       impact: 'The more you talk and wear it, the more personal your coach becomes.'
     },
     {
@@ -2180,7 +2180,7 @@ const CalculatedIndicesSection = ({ isMobile }) => {
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1rem' : '1.15rem' }}>
-              Your conversations provide context. Your wearable provides data. Together, they help your coach deliver increasingly personalised guidance.
+              Your conversations provide context. Your wearable provides data. Combined, they help your coach deliver increasingly personalised guidance.
             </p>
           </Reveal>
         </div>
@@ -2323,11 +2323,11 @@ const DualEcosystemSection = ({ isMobile, onCtaClick }) => {
               <div className="flow-content">
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span className="source-badge-app">PILLAR 01</span>
-                  <span className="mono-tag">TALK & PLAN TOGETHER</span>
+                  <span className="mono-tag">CONVERSATIONAL PLANNING</span>
                 </div>
                 <h3 style={{ fontSize: '1.4rem', margin: 0 }}>The AI Coach & App</h3>
                 <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6, margin: 0 }}>
-                  Tell your coach what you want to achieve, how you live, and how you feel. Plan your workouts, nutrition, sleep, and recovery together while leaving tracking to Yuguyu.
+                  Tell your coach what you want to achieve, how you live, and how you feel. Plan your workouts, nutrition, sleep, and recovery while leaving tracking to Yuguyu.
                 </p>
                 <ul style={{ margin: '0.25rem 0 0 0', paddingLeft: '1.2rem', color: 'var(--text-tertiary)', fontSize: '0.85rem', display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
                   <li>Conversational planning around your goals and lifestyle</li>
@@ -2480,7 +2480,7 @@ const CoachInAction = ({ isMobile }) => {
 
   const scenarios = [
     {
-      label: "Make a Plan Together",
+      label: "Build Your Plan",
       athleteImage: "/images/athlete_gym_strength.jpg",
       athleteName: "Concept Scenario 01",
       athleteRole: "Training & Nutrition Planning",
@@ -2489,7 +2489,7 @@ const CoachInAction = ({ isMobile }) => {
       analysis: [
         "Your coach learns your schedule, preferences, and fitness goals through natural conversation.",
         "It pairs those goals with your daily energy and recovery patterns from the screenless band.",
-        "Together, you shape a clear workout and nutrition plan tailored to your everyday life."
+        "You and your coach shape a clear workout and nutrition plan tailored to your everyday life."
       ],
       directive: "Setting up four balanced strength sessions and simple meal guidelines around your workday, while your band tracks activity, sleep, and recovery quietly in the background."
     },
@@ -2517,7 +2517,7 @@ const CoachInAction = ({ isMobile }) => {
       analysis: [
         "Your conversation adds context that sensors alone cannot see, like mental fatigue or how you feel.",
         "Your wearable data adds how your body has been recovering over recent days.",
-        "Together, conversations and biometric context help your coach give truly personalised guidance."
+        "Combining conversations with biometric context helps your coach give truly personalised guidance."
       ],
       directive: "Let's swap the heavy conditioning for a brisk 30 minute run and mobility work before dinner, helping you recharge without overtaxing your evening energy."
     },
@@ -2533,7 +2533,7 @@ const CoachInAction = ({ isMobile }) => {
         "Your coach spots long term patterns across training load, sleep quality, and personal notes.",
         "You can explore the numbers whenever you wish without having to monitor them every day."
       ],
-      directive: "Your training volume and average sleep quality both climbed steadily this month. Let's review your milestones together and plan the next focus block for your goals."
+      directive: "Your training volume and average sleep quality both climbed steadily this month. Let's review your milestones and plan the next focus block for your goals."
     },
     {
       label: "Daily Logging",
@@ -2584,7 +2584,7 @@ const CoachInAction = ({ isMobile }) => {
           </Reveal>
           <Reveal delay={0.15}>
             <p style={{ fontSize: isMobile ? '1rem' : '1.15rem' }}>
-              Tell your coach what you want to achieve, how you live and how you feel. The more you talk, the better it knows you. Combined with quiet tracking from your wearable, you plan workouts, nutrition, sleep, and recovery together.
+              Tell your coach what you want to achieve, how you live and how you feel. The more you talk, the better it knows you. Combined with quiet tracking from your wearable, you plan your workouts, nutrition, sleep, and recovery.
             </p>
           </Reveal>
         </div>
@@ -2860,7 +2860,7 @@ const ClosingSection = ({ isMobile, onCtaClick }) => {
             maxWidth: '640px', margin: '0 auto 2.5rem auto',
             lineHeight: 1.7
           }}>
-            A more personal way to manage your health and fitness is coming. Talk to your coach, plan together, and leave the numbers to Yuguyu, alongside Yuguyu Games for the fitness community.
+            A more personal way to manage your health and fitness is coming. Talk to your coach, shape your routine, and leave the numbers to Yuguyu, alongside Yuguyu Games for the fitness community.
           </p>
         </Reveal>
         <Reveal delay={0.25}>
@@ -2967,7 +2967,7 @@ const ContactModal = ({ onClose, isMobile, onNavigate }) => {
             Join <span className="text-gradient-accent">Early Access</span> as we build.
           </h2>
           <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', marginBottom: '2rem', lineHeight: 1.6 }}>
-            Yuguyu is building a personal AI health and fitness coach powered by a screenless wearable, alongside Yuguyu Games. Join to follow updates and get early access as it comes together.
+            Yuguyu is building a personal AI health and fitness coach powered by a screenless wearable, alongside Yuguyu Games. Join to follow updates and get early access as it takes shape.
           </p>
         </div>
 
@@ -3272,7 +3272,7 @@ const Footer = ({ isMobile, onNavigate }) => (
         color: 'var(--text-tertiary)'
       }}>
         <span className="mono-tag" style={{ fontSize: '0.68rem' }}>
-          TALK TO YOUR COACH // PLAN TOGETHER // LEAVE THE NUMBERS TO YUGUYU
+          TALK TO YOUR COACH // PLAN YOUR ROUTINE // LEAVE THE NUMBERS TO YUGUYU
         </span>
       </div>
     </div>
@@ -3355,7 +3355,7 @@ const PlatformOverviewSection = ({ isMobile, onNavigate }) => {
       id: 'coach',
       tag: 'SECTION 01 // BUILDING',
       title: 'The Coach',
-      desc: 'It starts with a conversation. Talk to your coach about your goals and lifestyle, make a plan together, and leave the tracking to Yuguyu.',
+      desc: 'It starts with a conversation. Talk to your coach about your goals and lifestyle, build your plan, and leave the tracking to Yuguyu.',
       icon: <Brain size={24} color="var(--accent-red)" />,
       badge: 'BUILDING',
       cta: 'Explore The Coach'
@@ -3592,7 +3592,7 @@ const CoachArchitectureSection = ({ isMobile, onCtaClick }) => {
           <Reveal delay={0.1}>
             <div className="glass-card" style={{ padding: '2rem', height: '100%' }}>
               <Sliders size={24} color="var(--accent-red)" style={{ marginBottom: '1rem' }} />
-              <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Make a Plan Together</h4>
+              <h4 style={{ fontSize: '1.2rem', marginBottom: '0.75rem' }}>Build Your Routine</h4>
               <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: 1.6 }}>
                 From workouts and nutrition to sleep and recovery, collaborate with your coach to build a routine that fits your everyday life.
               </p>
@@ -3653,7 +3653,7 @@ const CoachPage = ({ isMobile, onCtaClick }) => (
       tag="BUILDING // SECTION 01"
       title="The"
       highlight="Coach"
-      description="It starts with a conversation. Talk to your coach about your goals and lifestyle, plan your routine together, and leave the numbers to Yuguyu."
+      description="It starts with a conversation. Talk about your goals and lifestyle, plan your routine, and leave the numbers to Yuguyu."
       isMobile={isMobile}
       bgImage="/images/athlete_training_run.jpg"
     />
