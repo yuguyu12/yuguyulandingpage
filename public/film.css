@@ -1,0 +1,77 @@
+#film {
+  position:fixed;
+  inset:0;
+  margin:auto;
+  padding:0;
+  width:min(94vw, 162dvh);
+  max-width:none;
+  max-height:none;
+  aspect-ratio:16 / 9;
+  background:#0c0b09;
+  color:#f8f6f1;
+  border:none;
+  border-radius:8px;
+  overflow:hidden;
+  isolation:isolate;
+}
+#film::backdrop { background:rgb(8 7 6 / .92) }
+html:has(#film[open]) { overflow:hidden }
+#film canvas { display:block; position:absolute; inset:0; width:100%; height:100%; cursor:pointer }
+.film-bar, .film-close, .film-msg { position:absolute; z-index:1 }
+#film button {
+  display:grid;
+  place-items:center;
+  flex:none;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:50%;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  padding:0;
+}
+#film button:focus-visible, #film input:focus-visible { outline:2px solid #fff; outline-offset:2px }
+#film button:disabled { opacity:.4; cursor:default }
+#film .film-close { top:12px; right:12px; background:rgb(15 14 11 / .55) }
+#film button:enabled:hover { background-color:rgb(255 255 255 / .18) }
+#film button svg { display:block; width:21px; height:21px; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; fill:none }
+#film .film-msg { top:47%; left:10%; right:10%; text-align:center; font:500 15px 'Inter',sans-serif }
+#film .film-bar {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:linear-gradient(transparent, rgb(0 0 0 / .82));
+  bottom:0;
+  width:100%;
+  padding:32px 16px 10px;
+  font:500 12px 'Plex Mono',monospace;
+  letter-spacing:.01em;
+  user-select:none;
+  pointer-events:none;
+}
+#film .film-bar > * { pointer-events:auto }
+#film .film-track {
+  flex:1;
+  min-width:0;
+  width:100%;
+  cursor:pointer;
+  height:44px;
+  appearance:none;
+  border-radius:0;
+  border:0;
+  padding:0;
+  margin:0;
+  background:linear-gradient(90deg,#ff4263 var(--t,0%),#ffffff66 var(--t,0%)) no-repeat center / 100% 3px;
+}
+#film .film-track::-webkit-slider-thumb { appearance:none; width:11px; height:11px; background:#fff; border-radius:50% }
+#film .film-track::-moz-range-thumb { width:11px; height:11px; background:#fff; border:0; border-radius:50% }
+@media (max-aspect-ratio:1/1) {
+  #film { width:min(94vw, 59dvh); aspect-ratio:2 / 3 }
+  #film .film-close { right:6px; top:6px }
+  #film .film-bar { gap:6px; padding:20px 6px 6px; font-size:11px }
+}
+@media (max-height:490px) and (orientation:landscape) {
+  #film .film-bar { padding:15px 6px 2px }
+  #film .film-close { top:3px; right:3px }
+}

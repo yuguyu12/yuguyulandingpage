@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100b10">
+  <title>Yuguyu — Know your rhythm</title>
+  <meta name="description" content="Explore the Yuguyu Band. Follow your sleep, strain and recovery in the Yuguyu Android app.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://yuguyu.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="Yuguyu">
+  <meta property="og:title" content="Yuguyu — Know your rhythm">
+  <meta property="og:description" content="Explore the Yuguyu Band. Follow your sleep, strain and recovery in the Yuguyu Android app.">
+  <meta property="og:url" content="https://yuguyu.com/">
+  <meta property="og:image" content="https://yuguyu.com/assets/dusk.webp">
+  <meta property="og:image:alt" content="Yuguyu Band — screenless fitness band for sleep, strain and recovery">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://yuguyu.com/">
+  <meta name="twitter:title" content="Yuguyu — Know your rhythm">
+  <meta name="twitter:description" content="Explore the Yuguyu Band. Follow your sleep, strain and recovery in the Yuguyu Android app.">
+  <meta name="twitter:image" content="https://yuguyu.com/assets/dusk.webp">
+  <meta name="twitter:image:alt" content="Yuguyu Band — screenless fitness band for sleep, strain and recovery">
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" href="favicon.png">
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/dusk.webp" as="image">
+  <link rel="preload" href="assets/obsidian.webp" as="image">
+  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="motion.css">
+  <link rel="stylesheet" href="film.css">
+  <link rel="stylesheet" href="day.css">
+  <link rel="stylesheet" href="day-charts.css">
+  <link rel="stylesheet" href="breath.css">
+  <link rel="stylesheet" href="sensor.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "name": "Yuguyu",
+          "url": "https://yuguyu.com/",
+          "logo": "https://yuguyu.com/favicon.png",
+          "sameAs": [
+            "https://www.instagram.com/yuguyuhealth",
+            "https://x.com/yuguyuhealth",
+            "https://www.linkedin.com/company/yuguyuhealth/"
+          ]
+        },
+        {
+          "@type": "WebSite",
+          "name": "Yuguyu",
+          "url": "https://yuguyu.com/",
+          "description": "Explore the Yuguyu Band. Follow your sleep, strain and recovery in the Yuguyu Android app."
+        }
+      ]
+    }
+  </script>
+  <!-- Microsoft Clarity Analytics & Heatmaps -->
+  <script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zv3tg3m439");
+  </script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JFY7EXR5B4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JFY7EXR5B4');
+  </script>
+  <script type="module" src="site.js"></script>
+  <script type="module" src="film.js"></script>
+</head>
+<body>
+<svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+  
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17M4.5 13l7.5 7.5 7.5-7.5"/></symbol>
+  <symbol id="ne" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="right" viewBox="0 0 24 24"><path d="M2.8 12h18M14 5l7 7-7 7"/></symbol>
+  <symbol id="left" viewBox="0 0 24 24"><path d="M21.2 12h-18M10 5l-7 7 7 7"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4a1 1 0 0 1 1.5-.9l13 8a1.1 1.1 0 0 1 0 1.8l-13 8A1 1 0 0 1 6 20z"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m3 12 6 6L21 6"/></symbol>
+  <symbol id="recover" viewBox="0 0 24 24"><path d="M21 8.5a9 9 0 1 0-.1 7.3M21 3v6h-6"/><path d="M7.5 12.2h2.3l1.9-3.5 2 6.8 1.3-3.3h2"/></symbol>
+  <symbol id="sleep" viewBox="0 0 24 24"><path d="M20.9 14.5A9.4 9.4 0 0 1 9.5 3.1a9.2 9.2 0 1 0 11.4 11.4z"/></symbol>
+  <symbol id="strain" viewBox="0 0 24 24"><path d="M13.5 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+  <symbol id="sensor" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+  <symbol id="coach" viewBox="0 0 24 24"><path d="M10 19H6a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3h-3l-5 3z"/><path d="M8 10v3m4-5v7m4-5v3"/></symbol>
+  <symbol id="temp" viewBox="0 0 24 24"><path d="M9 5a3 3 0 0 1 6 0v8a5 5 0 1 1-6 0zM12 10v7M18 5h3m-3 4h2"/></symbol>
+  <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M14 4h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="3"/></symbol>
+  <symbol id="sunrise" viewBox="0 0 24 24"><path d="M2 17h20M5 21h14M7 17a5 5 0 0 1 10 0M12 9V3m-3 3 3-3 3 3M4 10l1.7 1.7M20 10l-1.7 1.7"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  <symbol id="air" viewBox="0 0 24 24"><path d="M2 8h8a3 3 0 1 0-3-3M3 12h16a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></symbol>
+</defs></svg>
+<a href="#band" class="skip">Skip to product details</a>
+<header class="mast">
+  <div class="wrap topbar">
+    <a href="#overview" class="brand" aria-label="Yuguyu home"><img src="assets/yuguyu.png" alt="Yuguyu" width="432" height="432"></a>
+    <button id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
+    <nav id="navigation" aria-label="Main">
+      <a href="#overview" aria-current="location">Overview</a>
+      <a href="#band">The band</a>
+      <a href="#day">Your day</a>
+      <a href="#rhythm">Rhythm</a>
+      <a href="#app">App tour</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <button class="pill pale top-cta" data-join>Join waitlist <svg aria-hidden="true" class="ic ne"><use href="#ne"/></svg></button>
+  </div>
+  <div class="nav-trace" aria-hidden="true">
+    <svg viewBox="-62 -9 124 18" fill="none"><path d="M-62 0h45c3 0 3-2.5 5-2.5s2 2.5 5 2.5h3l1.7 2L0-6.4 2.6 4.4 5 0h2c3 0 3.5-3.2 6-3.2s3 3.2 7 3.2h42"/></svg>
+  </div>
+</header>
+<main>
+  <section id="overview" class="hero" aria-labelledby="hero-title">
+    <div class="scenery" aria-hidden="true"><img src="assets/dusk.webp" alt="" fetchpriority="high"></div>
+    <div class="veil"></div>
+    <div class="wrap hero-body">
+      <div class="intro">
+        <div class="eyebrow">
+          <svg viewBox="0 0 54 22" fill="none" aria-hidden="true">
+            <path id="pulse" d="M1 12h12l3.5-5.2 5 10.4L26 1l5 20 4-12 3 3h15" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" pathLength="100"/>
+            <use href="#pulse" class="beat"/>
+          </svg>Yuguyu Band
+        </div>
+        <h1 id="hero-title"><span>Know your</span> <span>rhythm<span class="period">.</span></span></h1>
+        <p>A screenless fitness band that tracks your sleep, strain and recovery, day and night.</p>
+        <div class="hero-actions">
+          <a href="#band" class="pill bright">Explore the band <svg aria-hidden="true" class="ic down"><use href="#down"/></svg></a>
+          <button class="watch" data-film><span class="watch-icon"><svg aria-hidden="true" class="ic play"><use href="#play"/></svg></span>Watch film</button>
+        </div>
+      </div>
+      <figure class="stage">
+        <svg class="orbit" viewBox="0 0 1000 1000" aria-hidden="true">
+          <ellipse class="rail" cx="500" cy="500" rx="463" ry="193"/>
+          <ellipse class="rail fine" cx="500" cy="500" rx="462" ry="205" transform="rotate(2 500 500)"/>
+          <ellipse class="comet haze" cx="500" cy="500" rx="463" ry="193" pathLength="100"/>
+          <ellipse class="comet tail" cx="500" cy="500" rx="463" ry="193" pathLength="100"/>
+          <ellipse class="comet flare" cx="500" cy="500" rx="463" ry="193" pathLength="100"/>
+          <ellipse class="comet spark" cx="500" cy="500" rx="463" ry="193" pathLength="100"/>
+        </svg>
+        <div class="stage-shift">
+          <div class="hover-band">
+            <img width="1254" height="1254" src="assets/obsidian.webp" alt="Yuguyu Band in Obsidian" data-product="Obsidian" class="chosen" fetchpriority="high">
+            <img width="1254" height="1254" src="assets/ember.webp" alt="Yuguyu Band in Ember" data-product="Ember" aria-hidden="true" loading="lazy">
+            <img width="1254" height="1254" src="assets/sand.webp" alt="Yuguyu Band in Sand" data-product="Sand" aria-hidden="true" loading="lazy">
+          </div>
+        </div>
+      </figure>
+      <div class="hero-base">
+        <a class="scroll-hint micro" href="#band"><span></span>Scroll to explore</a>
+        <div class="hero-shades">
+          <span class="shade-label" aria-live="polite">Obsidian</span>
+          <div role="group" aria-label="Preview a colour" class="swatches"><button type="button" data-shade="Obsidian" title="Obsidian" aria-label="Obsidian" aria-pressed="true"><span></span></button><button type="button" data-shade="Ember" title="Ember" aria-label="Ember" aria-pressed="false"><span></span></button><button type="button" data-shade="Sand" title="Sand" aria-label="Sand" aria-pressed="false"><span></span></button></div>
+        </div>
+        <button class="motion" type="button" aria-label="Pause background motion" title="Pause background motion"><svg aria-hidden="true" class="ic pause"><use href="#pause"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <img class="handoff" alt="" aria-hidden="true" src="assets/obsidian.webp" width="1254" height="1254">
+  <section class="hardware" id="band" aria-labelledby="band-title">
+    <div class="wrap split">
+      <div class="study" data-detail="0">
+        <div class="detail-art"><img class="colour-image" src="assets/obsidian.webp" width="1254" height="1254" alt="Woven Yuguyu Band in Obsidian" loading="lazy"></div>
+        <div class="sensor-guide"></div>
+        <div class="study-controls">
+          <div class="study-name"><span class="shade-label">Obsidian</span><div role="group" aria-label="Choose a strap colour" class="swatches"><button type="button" data-shade="Obsidian" title="Obsidian" aria-label="Obsidian" aria-pressed="true"><span></span></button><button type="button" data-shade="Ember" title="Ember" aria-label="Ember" aria-pressed="false"><span></span></button><button type="button" data-shade="Sand" title="Sand" aria-label="Sand" aria-pressed="false"><span></span></button></div></div>
+          <button class="restore" aria-label="Show entire band" title="Show entire band"><svg aria-hidden="true" class="ic expand"><use href="#expand"/></svg></button>
+        </div>
+      </div>
+      <div class="study-copy">
+        <div class="kicker micro">The band</div>
+        <h2 id="band-title" data-reveal>Off screen.<br>On your wrist.</h2>
+        <div class="features" aria-label="Band details">
+        <div class="feature">
+          <button aria-expanded="true" aria-controls="detail-0" data-focus="0"><span class="index micro">01</span>Screenless design<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button>
+          <div id="detail-0" class="fold"><div><p>Your wrist stays quiet. The band records in the background, and you choose when to open the app.</p></div></div>
+        </div>
+        <div class="feature">
+          <button aria-expanded="false" aria-controls="detail-1" data-focus="1"><span class="index micro">02</span>Woven strap<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button>
+          <div id="detail-1" class="fold"><div><p>Slide the loop to adjust the fit. The fabric wraps around your wrist and holds the sensor against your skin.</p></div></div>
+        </div>
+        <div class="feature">
+          <button aria-expanded="false" aria-controls="detail-2" data-focus="2"><span class="index micro">03</span>Touch sensor<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button>
+          <div id="detail-2" class="fold"><div><p>To record an ECG, start a check in the app and rest a fingertip from your other hand on the silver plate.</p>
+          <button type="button" data-guide><svg class="ic" aria-hidden="true"><use href="#play"/></svg>Play placement guide</button></div></div>
+        </div>
+        </div>
+        <button class="ink-link" data-join>Join the waitlist <svg aria-hidden="true" class="ic ne"><use href="#ne"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="day" id="day" data-scene="0" aria-label="A day with Yuguyu">
+    <div class="day-frame">
+      <div class="day-sky" aria-hidden="true">
+        <div class="day-light dawn"></div>
+        <div class="day-light noon"></div>
+        <div class="day-light midnight"></div>
+        <div class="galaxy"></div>
+        <div class="mountains"></div>
+      </div>
+      <div class="wrap day-content">
+        <div class="day-heading">
+          <div class="kicker micro">A day with Yuguyu</div>
+          <h2 aria-live="polite">Good morning.</h2>
+        </div>
+        <div class="day-product" aria-hidden="true">
+          <div class="day-sun"></div>
+          <div class="day-moon"></div>
+          <div class="day-float"><img width="1254" height="1254" class="colour-image" src="assets/obsidian.webp" loading="lazy" alt=""></div>
+        </div>
+        <div class="day-sample">
+          <div class="day-charts"></div>
+          <div class="day-note">Sample data</div>
+        </div>
+        <div class="day-rail">
+          <div class="day-options" role="group" aria-label="Choose a time of day">
+            <button type="button" data-time="0" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#sunrise"/></svg>Morning</button>
+            <button type="button" data-time="1" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#sun"/></svg>Afternoon</button>
+            <button type="button" data-time="2" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#sleep"/></svg>Night</button>
+          </div>
+          <a class="day-skip micro" href="#rhythm">Next section <svg class="ic" aria-hidden="true"><use href="#down"/></svg></a>
+          <button class="motion" type="button" aria-label="Pause background motion"><svg aria-hidden="true" class="ic"><use href="#pause"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rhythm" id="rhythm" data-mode="strain" aria-labelledby="rhythm-title">
+    <div class="galaxy" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="rhythm-copy">
+        <div class="kicker micro">Your daily rhythm</div>
+        <div aria-live="polite" aria-atomic="true">
+          <h2 id="rhythm-title"><span>Move</span><b>.</b></h2>
+          <p id="rhythm-detail">From your first step to your last rep, see how effort adds up in your daily strain score.</p>
+        </div>
+        <div class="rhythm-options" role="group" aria-label="Explore a rhythm">
+          <button data-mode="strain" aria-pressed="true"><svg aria-hidden="true" class="ic"><use href="#strain"/></svg>Strain</button>
+          <button data-mode="sleep" aria-pressed="false"><svg aria-hidden="true" class="ic"><use href="#sleep"/></svg>Sleep</button>
+          <button data-mode="recovery" aria-pressed="false"><svg aria-hidden="true" class="ic"><use href="#recover"/></svg>Recovery</button>
+        </div>
+      </div>
+      <div class="rhythm-art">
+        <canvas width="1" height="1" tabindex="0" role="img" aria-label="An interactive loop of light. Drag or use the arrow keys to rotate it."></canvas>
+        <span class="turn-hint micro" aria-hidden="true"><svg class="ic"><use href="#left"/></svg>Drag to rotate<svg class="ic"><use href="#right"/></svg></span>
+      </div>
+      <div class="rhythm-actions">
+        <button class="breath-cta" type="button" data-breathe aria-haspopup="dialog"><svg aria-hidden="true" class="ic"><use href="#air"/></svg>Try breathwork <span class="micro">30s</span></button>
+        <button class="watch" data-film><span class="watch-icon"><svg aria-hidden="true" class="ic play"><use href="#play"/></svg></span>Watch film <span class="micro runtime">00:20</span></button>
+        <button class="motion" type="button" aria-label="Pause background motion" title="Pause background motion"><svg aria-hidden="true" class="ic"><use href="#pause"/></svg><span>Pause motion</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="app" aria-labelledby="app-title">
+    <div class="galaxy" aria-hidden="true"></div>
+    <div class="wrap split">
+      <div class="tour-info">
+        <div class="kicker micro">The Yuguyu app</div>
+        <h2 id="app-title" data-reveal>Your day in detail.</h2>
+        <div class="tour-items" role="tablist" aria-label="App features" aria-orientation="vertical">
+          <button id="tab-today" role="tab" data-screen="0" aria-controls="display" aria-selected="true" tabindex="0">
+            <span class="tab-title"><svg aria-hidden="true" class="ic recover"><use href="#recover"/></svg>Recovery<svg aria-hidden="true" class="ic right"><use href="#right"/></svg></span>
+            <span class="fold"><span><span class="tab-desc">See how sleep and heart rate variability shape your recovery score. Add a check-in to bring your own experience into the picture.</span></span></span>
+          </button>
+          <button id="tab-sleep" role="tab" data-screen="1" aria-controls="display" aria-selected="false" tabindex="-1">
+            <span class="tab-title"><svg aria-hidden="true" class="ic sleep"><use href="#sleep"/></svg>Sleep & naps<svg aria-hidden="true" class="ic right"><use href="#right"/></svg></span>
+            <span class="fold"><span><span class="tab-desc">Follow the night through light, deep and REM sleep. Each nap has its own timeline and counts towards your daily sleep goal.</span></span></span>
+          </button>
+          <button id="tab-strain" role="tab" data-screen="2" aria-controls="display" aria-selected="false" tabindex="-1">
+            <span class="tab-title"><svg aria-hidden="true" class="ic strain"><use href="#strain"/></svg>Daily strain<svg aria-hidden="true" class="ic right"><use href="#right"/></svg></span>
+            <span class="fold"><span><span class="tab-desc">See where effort builds through the day. Follow activity in ten-minute intervals and track distance, steps and workouts.</span></span></span>
+          </button>
+          <button id="tab-temperature" role="tab" data-screen="3" aria-controls="display" aria-selected="false" tabindex="-1">
+            <span class="tab-title"><svg aria-hidden="true" class="ic temp"><use href="#temp"/></svg>Temperature<svg aria-hidden="true" class="ic right"><use href="#right"/></svg></span>
+            <span class="fold"><span><span class="tab-desc">Check how your skin temperature compares with your own baseline. Explore readings in Celsius or Fahrenheit, from a single day to a full year.</span></span></span>
+          </button>
+          <button id="tab-ecg" role="tab" data-screen="4" aria-controls="display" aria-selected="false" tabindex="-1">
+            <span class="tab-title"><svg aria-hidden="true" class="ic sensor"><use href="#sensor"/></svg>Spot checks<svg aria-hidden="true" class="ic right"><use href="#right"/></svg></span>
+            <span class="fold"><span><span class="tab-desc">Start an ECG, optical pulse or blood pressure check in the app. A short guide shows you where to place your hand for each reading.</span></span></span>
+          </button>
+          <button id="tab-coach" role="tab" data-screen="5" aria-controls="display" aria-selected="false" tabindex="-1">
+            <span class="tab-title"><svg aria-hidden="true" class="ic coach"><use href="#coach"/></svg>Coach & journal<svg aria-hidden="true" class="ic right"><use href="#right"/></svg></span>
+            <span class="fold"><span><span class="tab-desc">Use a prompt based on your readings to start a journal entry. Record how you feel and what might have affected your day.</span></span></span>
+          </button>
+        </div>
+      </div>
+      <div id="display" class="device-display" role="tabpanel" aria-labelledby="tab-today" aria-describedby="screen-description">
+        <div class="dial" aria-hidden="true"><span></span><span></span></div>
+        <button class="phone-display" aria-label="Enlarge screenshot">
+          <span class="preview">
+            <img width="864" height="2112" src="assets/app/today.webp" loading="lazy" alt="Today with recovery, sleep and strain scores and a heart rate trend" class="visible">
+            <img width="864" height="2112" src="assets/app/sleep.webp" loading="lazy" alt="Sleep stages through the night, with time in each stage" aria-hidden="true">
+            <img width="864" height="2112" src="assets/app/strain.webp" loading="lazy" alt="Strain, daily activity intervals and workout controls" aria-hidden="true">
+            <img width="864" height="2112" src="assets/app/temperature.webp" loading="lazy" alt="Skin temperature history with a unit switch and daily range" aria-hidden="true">
+            <img width="864" height="2112" src="assets/app/ecg.webp" loading="lazy" alt="ECG setup showing how to touch the top sensor" aria-hidden="true">
+            <img width="864" height="2112" src="assets/app/coach.webp" loading="lazy" alt="Coach with a daily question, feeling selector and journal shortcut" aria-hidden="true">
+          </span>
+        </button>
+        <div class="browse">
+          <button aria-label="Previous app screen" data-view="-1"><svg aria-hidden="true" class="ic left"><use href="#left"/></svg></button>
+          <span class="micro counter" aria-live="polite">01 / 06</span>
+          <button aria-label="Next app screen" data-view="1"><svg aria-hidden="true" class="ic right"><use href="#right"/></svg></button>
+        </div>
+      </div>
+      <div id="screen-description" class="mobile-explain"></div>
+      <div class="try-app">
+        <button data-demo aria-haspopup="dialog">Explore recovery</button>
+        <button data-guide hidden>Play placement guide</button>
+        <button data-breathe aria-haspopup="dialog" hidden>Try 30 seconds of breathwork</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" id="faq" aria-labelledby="questions">
+    <div class="wrap">
+      <div class="faq-title">
+        <div class="kicker micro">FAQ</div>
+        <h2 id="questions" data-reveal>Good to know.</h2>
+      </div>
+      <div class="answers">
+        <div><h3><button type="button" aria-expanded="false" aria-controls="answer-0">What does the band track?<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button></h3><div class="fold" id="answer-0"><div><p>Yuguyu tracks movement, heart rate, heart rate variability, blood oxygen, skin temperature and sleep. The app brings your readings together into daily recovery and strain scores.</p></div></div></div>
+        <div><h3><button type="button" aria-expanded="false" aria-controls="answer-1">How does it work without a screen?<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button></h3><div class="fold" id="answer-1"><div><p>Pair the band with the Yuguyu Android app over Bluetooth. Open the app to sync readings, check the battery, review your trends and start guided recordings.</p></div></div></div>
+        <div><h3><button type="button" aria-expanded="false" aria-controls="answer-2">Does a nap count towards my sleep?<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button></h3><div class="fold" id="answer-2"><div><p>Yes. The app uses the timing and duration of recorded sleep to identify likely naps. You can review them separately, and the time asleep counts towards your daily total.</p></div></div></div>
+        <div><h3><button type="button" aria-expanded="false" aria-controls="answer-3">Can I filter out steps from typing or riding?<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button></h3><div class="fold" id="answer-3"><div><p>The app filters likely false steps and offers Desk and Ride controls for times when your wrist moves without walking. You can also review intervals yourself. Wrist-based step counts are estimates.</p></div></div></div>
+        <div><h3><button type="button" aria-expanded="false" aria-controls="answer-4">Can I use the readings for medical decisions?<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button></h3><div class="fold" id="answer-4"><div><p>Yuguyu is for everyday wellness and tracking trends. Its readings, including blood pressure estimates and ECG traces, aren’t a diagnosis or a substitute for professional care.</p></div></div></div>
+        <div><h3><button type="button" aria-expanded="false" aria-controls="answer-5">When can I get a band?<svg aria-hidden="true" class="ic plus"><use href="#plus"/></svg></button></h3><div class="fold" id="answer-5"><div><p>Pricing and release dates haven’t been announced. You can join the waitlist with your preferred colour. There’s no payment or commitment.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+  <section class="closing" aria-labelledby="end-title">
+    <svg viewBox="0 0 1600 122" class="sky-pulse" aria-hidden="true">
+      <path id="sky-line" pathLength="100" d="M0 72H953 Q965 72 976 63 T1000 62 T1025 72 H1053 L1064 84 1080 13 1098 109 1112 67 1120 72 H1142 C1166 72 1172 49 1189 49 S1210 72 1236 72 H1600"/>
+      <use href="#sky-line"/>
+    </svg>
+    <div class="wrap">
+      <h2 id="end-title" data-reveal>Find your rhythm.</h2>
+      <button class="pill bright" data-join>Join waitlist <svg aria-hidden="true" class="ic ne"><use href="#ne"/></svg></button>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <a href="#overview" class="brand" aria-label="Yuguyu home"><img src="assets/yuguyu.png" alt="Yuguyu" width="432" height="432"></a>
+    <p>© 2026 Yuguyu</p>
+    <button class="privacy-link" aria-haspopup="dialog">Privacy</button>
+    <a href="#overview" class="back">Back to top <svg aria-hidden="true" class="ic down"><use href="#down"/></svg></a>
+  </div>
+</footer>
+
+<dialog class="modal" id="signup" aria-labelledby="signup-title">
+  <button class="dismiss" aria-label="Close" data-close><svg aria-hidden="true" class="ic close"><use href="#close"/></svg></button>
+  <div class="choice"><img class="colour-image" src="assets/obsidian.webp" alt="Woven Yuguyu Band in Obsidian"></div>
+  <div class="form-panel">
+    <div class="kicker micro">Yuguyu Band</div>
+    <h2 id="signup-title">Join the waitlist.</h2>
+    <form id="waitlist">
+      <p>Choose your colour and leave an email for launch updates.</p>
+      <div class="options"><div role="group" aria-label="Preferred colour" class="swatches"><button type="button" data-shade="Obsidian" title="Obsidian" aria-label="Obsidian" aria-pressed="true"><span></span></button><button type="button" data-shade="Ember" title="Ember" aria-label="Ember" aria-pressed="false"><span></span></button><button type="button" data-shade="Sand" title="Sand" aria-label="Sand" aria-pressed="false"><span></span></button></div><span class="shade-label">Obsidian</span></div>
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+      <p class="error" role="alert"></p>
+      <button class="pill bright submit">Join waitlist <svg aria-hidden="true" class="ic right"><use href="#right"/></svg></button>
+      <small>No payment or commitment. We’ll only write with Yuguyu launch updates.</small>
+    </form>
+    <div class="success" role="status" hidden>
+      <p>Your preference for <b></b> has been received. We’ll share updates ahead of launch.</p>
+      <button class="pill dark" data-close>Done <svg aria-hidden="true" class="ic tick"><use href="#tick"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<dialog id="privacy" class="modal" aria-labelledby="privacy-title">
+  <button class="dismiss" aria-label="Close" data-close><svg aria-hidden="true" class="ic close"><use href="#close"/></svg></button>
+  <div class="kicker micro">Yuguyu</div><h2 id="privacy-title">Your privacy</h2>
+  <p>If you join the waitlist, your email address and preferred band colour are submitted through Formspree strictly for launch updates and early access invitations.</p>
+  <p>The app tour uses sample screenshots. This website does not connect to your band or read health data from your phone.</p>
+  <p>We use Google Analytics and Microsoft Clarity to understand aggregate traffic and page interactions so we can improve the site.</p>
+</dialog>
+<dialog id="lightbox" aria-label="App screenshot">
+  <button class="dismiss" aria-label="Close" data-close><svg aria-hidden="true" class="ic close"><use href="#close"/></svg></button>
+  <button aria-label="Previous app screen" data-view="-1"><svg aria-hidden="true" class="ic left"><use href="#left"/></svg></button>
+  <div class="screen-viewport" role="region" aria-label="App screenshot">
+    <div class="preview"><img alt="" class="visible"></div>
+  </div>
+  <button aria-label="Next app screen" data-view="1"><svg aria-hidden="true" class="ic right"><use href="#right"/></svg></button>
+</dialog>
+<dialog id="app-demo" aria-labelledby="demo-title">
+  <button class="dismiss" aria-label="Close interactive demo" data-close><svg aria-hidden="true" class="ic"><use href="#close"/></svg></button>
+  <div class="micro kicker">Yuguyu app · Sample data</div>
+  <h2 id="demo-title"></h2>
+  <div class="day-charts"></div>
+</dialog>
+<dialog id="breath"></dialog>
+<dialog id="film" aria-label="Yuguyu brand film"></dialog>
+</body>
+</html>

@@ -1,0 +1,185 @@
+/* An ECG marker follows the active section, as it does in the Android app. */
+.mast nav a[aria-current]::before{display:none}
+.nav-trace{position:absolute;inset:auto 0 0;height:17px;pointer-events:none;overflow:hidden;color:var(--marker,#ff5674);transition:color .55s}
+.nav-trace svg{position:absolute;left:-62px;width:124px;height:18px;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 4px currentColor);mask-image:linear-gradient(90deg,transparent,#000 34% 66%,transparent);transform:translateX(var(--marker-x,-140px));transition:transform .34s cubic-bezier(.24,.68,.28,1)}
+.mast.compact .nav-trace{background:linear-gradient(transparent 48%,#ffffff12 48% 54%,transparent 54%)}
+.mast.menu .nav-trace{display:none}
+.mast.menu nav a[aria-current]::before{display:block}
+@media(min-width:761px) and (max-width:980px){
+  .mast nav{gap:clamp(15px,2.15vw,22px)}
+}
+@media(max-width:760px){
+  .nav-trace{height:13px}
+  .nav-trace svg{top:-3px;stroke-width:1.2}
+  .mast nav{padding-block:8px 16px}
+  .mast nav a{font-size:clamp(17px,4.6dvh,24px);padding-block:clamp(5px,2dvh,16px)}
+}
+
+/* Each star field is composited over a tint particular to its section. */
+.galaxy{position:absolute;inset:0;pointer-events:none;overflow:hidden;mix-blend-mode:screen;opacity:0;transition:opacity .9s}
+.galaxy canvas{display:block;position:absolute;inset:-9%;width:118%;height:118%}
+.galaxy .nebula{mix-blend-mode:multiply}
+.galaxy:before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,#817bc9,currentColor 62%,#477da6)}
+.galaxy .stars{opacity:.62;object-fit:cover}
+.galaxy.visible-sky .stars{animation:starlight 41s ease-in-out infinite alternate}
+.galaxy.visible-sky .nebula{animation:dust 54s ease-in-out infinite alternate}
+@keyframes starlight{from{transform:translate(-2%,3%)}to{transform:translate(2%,-3%)}}
+@keyframes dust{from{transform:translate(1%,2%) scale(1.02)}to{transform:translate(-1%,-3%) scale(1.12)}}
+.paused .galaxy canvas,body:has(dialog[open]) .galaxy canvas{animation-play-state:paused}
+.rhythm>.galaxy,.tour>.galaxy{z-index:-1;transition:color 1s,opacity .8s}
+.tour{position:relative}
+.tour>.visible-sky{color:var(--tone);opacity:.48}
+.rhythm>.visible-sky{color:var(--accent);opacity:.28}
+
+/* A central product, an interactive reading and a sky that changes with the hour. */
+.day{
+  --header:68px;--accent:#86f2d1;--rise:0;--span:clamp(780px,145svh,1520px);
+  position:relative;color:#fff;background:#151327;scroll-margin-top:4px
+}
+.day[data-scene="1"]{--accent:#ffc079}
+.day[data-scene="2"]{--accent:#b2c1ff}
+.day.is-pinned:after{content:"";display:block;height:var(--span)}
+.day-frame{display:flex;min-height:calc(100svh - var(--header));position:relative;isolation:isolate;overflow:clip}
+.day.is-pinned .day-frame{position:sticky;top:var(--header)}
+.day-sky,.day-light,.mountains,.day-sky:after{position:absolute;inset:0;pointer-events:none}
+.day-sky{z-index:-1;isolation:isolate;overflow:hidden}
+.day-light{opacity:0;transition:opacity 1.1s}
+.dawn{background:radial-gradient(ellipse 58% 62% at 81% 73%,#ffc27f 0%,#e17571 28%,transparent 75%),linear-gradient(173deg,#090e24,#4a487d 44%,#bd6977 73%,#1a0b1f)}
+.noon{background:radial-gradient(ellipse 64% 72% at 75% 44%,#ffbf56,#e85119 45%,transparent 85%),linear-gradient(170deg,#280f22,#b33511 65%,#220e0b)}
+.midnight{background:radial-gradient(ellipse at 75% 46%,#293e83,transparent 60%),linear-gradient(#05091c,#121c43 72%,#080915)}
+.day[data-scene="0"] .dawn,.day[data-scene="1"] .noon,.day[data-scene="2"] .midnight{opacity:1}
+.day-sky .galaxy{color:#bba1ff;inset:-4% 0 10%;transform:translateY(calc(var(--rise)*-12%))}
+.day[data-scene="0"] .visible-sky{opacity:calc(.88 - var(--morning,0)*.68)}
+.day[data-scene="2"] .visible-sky{opacity:.96}
+.mountains{
+  top:14%;background:url(assets/dusk.webp) center bottom/100% 100% no-repeat;
+  mask-image:linear-gradient(transparent 37%,#000 64%);transform:translateY(calc(5% - var(--rise)*5%));
+  filter:hue-rotate(-18deg) saturate(.78);transition:filter 1s,opacity 1s;mix-blend-mode:luminosity;opacity:.84
+}
+.day[data-scene="1"] .mountains{opacity:.96}
+.day[data-scene="2"] .mountains{opacity:.33;filter:brightness(.68)}
+.day-sky:after{content:"";background:linear-gradient(90deg,#08091ebd,#080a1b75 32%,transparent 75%),linear-gradient(0deg,#070911 0%,transparent 32%)}
+.day-content{
+  width:100%;display:grid;grid-template-columns:46% 54%;
+  grid-template-rows:1fr auto 1fr;min-width:0;position:relative
+}
+.day-heading{grid-column:1;grid-row:1;align-self:end;padding:42px 0 clamp(23px,3.6svh,45px)}
+.day-heading .kicker{margin-bottom:20px}
+.day-heading .kicker:before{background:var(--accent);box-shadow:0 0 16px var(--accent)}
+.day-heading h2{font-size:clamp(43px,min(5.4vw,10svh),96px);letter-spacing:-.048em;font-weight:500}
+.day-sample{grid-column:1;grid-row:2;width:min(100%,510px);position:relative}
+.day-note{margin:11px 0 0 2px;font-size:13px;color:#e9e6ec}
+.day-product{grid-column:2;grid-row:1/4;position:relative;pointer-events:none;z-index:-1}
+.day-float{
+  position:absolute;top:46%;left:52%;width:min(96%,68svh,760px);translate:-50% -50%;
+  rotate:calc(-17deg + var(--rise)*14deg);transition:rotate 1s var(--ease),scale 1s var(--ease);
+  filter:drop-shadow(15px 24px 30px #12051466)
+}
+.day-float img{width:100%;height:auto;animation:drift 9s ease-in-out infinite paused}
+.day[data-scene="1"] .day-float{rotate:calc(14deg + var(--rise)*12deg);scale:1.04}
+.day[data-scene="2"] .day-float{rotate:calc(-32deg + var(--rise)*9deg);scale:.91}
+.day-sun,.day-moon{
+  position:absolute;top:18%;right:1%;width:min(30%,20svh,235px);aspect-ratio:1;
+  border-radius:50%;transition:opacity 1s,transform 1.55s var(--ease)
+}
+.day-sun{
+  background:linear-gradient(#fffad8,#ffc997);box-shadow:0 0 48px #fff9bc66,0 0 155px 60px #ffb18766;
+  transform:translate(-40%,calc(135% - 114% * var(--morning,0)))
+}
+.day[data-scene="1"] .day-sun{transform:translate(-70%,-8%) scale(1.35);opacity:.9}
+.day[data-scene="2"] .day-sun{transform:translate(-85%,250%);opacity:0}
+.day-moon{opacity:0;transform:translateY(90%) scale(.6);top:9%;right:-1%}
+.day-moon canvas{width:100%;height:100%;filter:drop-shadow(0 0 14px #8ca1ff87) drop-shadow(0 0 44px #7089ff59);animation:lunar 22s ease-in-out infinite alternate paused}
+.day[data-scene="2"] .day-moon{opacity:1;transform:translateY(0)}
+@keyframes lunar{to{translate:-10% -6%;rotate:11deg}}
+body:not(.paused):not(:has(dialog[open])) .day.in-view :is(.day-float img,.day-moon canvas){animation-play-state:running}
+.day-rail{grid-row:3;grid-column:1/3;align-self:end;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:36px 0 clamp(25px,5svh,60px)}
+.day-skip{grid-column:1;grid-row:1;display:flex;gap:12px;width:max-content;align-items:center;color:#dedce2;font-size:11px;min-height:44px}
+.day-rail .motion{grid-column:3;justify-self:end;position:static}
+.day-options{position:relative;grid-column:2;display:flex;justify-content:space-between;width:clamp(390px,38vw,680px);border-top:1px solid #ffffff54}
+.day-options button{position:relative;display:flex;align-items:center;gap:9px;min-height:52px;padding-top:8px;color:#d7d6e0;font-size:16px;font-weight:510;letter-spacing:-.018em}
+.day-options button:before{content:"";position:absolute;width:7px;height:7px;border-radius:100%;top:-4px;left:50%;background:#9796a0}
+.day-options button[aria-pressed=true],.day-options button:hover{color:#fff}
+.day-options button[aria-pressed=true]:before{background:var(--accent);box-shadow:0 0 0 5px #ffffff22,0 0 20px var(--accent)}
+.day-options button[aria-pressed=true] .ic{color:var(--accent)}
+.paused .day :is(.day-light,.day-float,.day-sun,.day-moon,.mountains,.galaxy),.paused .nav-trace svg{transition:none}
+
+/* App activities */
+.rhythm-actions{flex-wrap:wrap;gap:16px 25px}
+.rhythm-actions .breath-cta{display:inline-flex;align-items:center;gap:10px;border-radius:38px;color:#0b1716;background:#96edda;font-weight:550;font-size:15px;min-height:49px;padding:0 20px;letter-spacing:-.025em;transition:transform .32s var(--ease),background .32s}
+.breath-cta .micro{font-size:11px;letter-spacing:0}
+.breath-cta:hover{background:#c4faee;transform:translateY(-2px)}
+.rhythm-actions .runtime{display:none}
+.tour .split{grid-template-rows:auto auto;row-gap:18px}
+.tour-info{align-self:end}
+.device-display{grid-column:2;grid-row:1/3}
+.try-app{grid-column:1;grid-row:2;align-self:start}
+.try-app button{display:flex;align-items:center;gap:14px;color:color-mix(in srgb,var(--tone),white 25%);font-size:16px;letter-spacing:-.01em;font-weight:530;min-height:44px}
+.try-app button:after{content:"↗";font-size:20px}
+.try-app button:hover{text-decoration:underline;text-underline-offset:6px}
+#app-demo{border:1px solid #ffffff30;border-radius:24px;max-width:calc(100vw - 24px);width:560px;padding:40px 24px 24px;color:#fff;background:radial-gradient(ellipse at 85% 0%,#303251,#0d101a 72%)}
+#app-demo .kicker{margin-bottom:16px;font-size:11px}
+#app-demo h2{font-size:clamp(31px,5vw,44px);margin-bottom:24px}
+@media(min-width:761px) and (max-width:1160px){
+  .rhythm-actions .breath-cta{font-size:14px;padding:0 14px}
+  .rhythm-actions{gap:5px 14px;padding-top:26px}
+  .rhythm-actions .motion{width:100%}
+  .day-heading h2{font-size:5.4vw}
+}
+@media(min-width:761px) and (max-height:840px){
+  .tour .split{row-gap:9px}
+  .tour{padding-block:clamp(28px,4svh,46px)}
+  .tab-title{padding-block:clamp(8px,1.4svh,12px)}
+  .day-heading{padding-block:27px 22px}
+  .day-rail{margin-block:29px 16px}
+}
+@media(max-width:760px){
+  .day{--header:62px;scroll-margin-top:0}
+  .day-content{grid-template-columns:100%;grid-template-rows:auto 1fr auto auto;justify-items:center}
+  .day-heading{width:min(100%,480px);padding:clamp(20px,3.8svh,42px) 0 0}
+  .day-heading .kicker{margin-bottom:10px}
+  .day-heading h2{font-size:clamp(36px,10vw,56px)}
+  .day-product{grid-column:1;grid-row:2;width:min(100%,495px);min-height:clamp(156px,24svh,300px)}
+  .day-float{top:50%;left:48%;width:auto;height:94%;aspect-ratio:1;max-width:86%}
+  .day-float img{width:auto;height:100%;max-height:82vw;object-fit:contain}
+  .day-sun,.day-moon{width:min(22%,10svh);right:3%;top:10%}
+  .day-sky:after{background:linear-gradient(180deg,#0c0a1e6e,transparent 35%,#0b061259 66%,#080811 100%)}
+  .mountains{top:6%;bottom:15%;background-size:auto 100%;mask-image:linear-gradient(transparent 37%,#000 64% 85%,transparent)}
+  .day-sample{grid-row:3;width:min(100%,480px)}
+  .day-note{margin:7px 0 0;font-size:12px;text-align:center}
+  .day-rail{display:block;grid-column:1;grid-row:4;width:min(100%,480px);margin:21px 0 10px}
+  .day-options{width:100%}
+  .day-options button{font-size:clamp(13px,3.65vw,16px);min-height:46px;gap:6px}
+  .day-skip{display:none}
+  .day-rail .motion{position:absolute;top:clamp(14px,3.4svh,40px);right:0}
+  .rhythm-actions{gap:6px 14px;justify-content:flex-start}
+  .rhythm-actions .breath-cta{min-height:44px;font-size:14px;padding:0 13px}
+  .rhythm-actions .motion{margin-left:auto}
+  .tour .split{row-gap:0}
+  .tour-info{align-self:stretch}
+  .try-app{order:1;margin-bottom:20px}
+  .mobile-explain{margin-bottom:0}
+  #app-demo{padding:30px 12px 14px}
+  #app-demo .kicker{font-size:10px;gap:7px;letter-spacing:.04em}
+}
+@media(max-width:520px){
+  .rhythm-actions{justify-content:space-between}
+  .rhythm-actions .motion{position:absolute;right:0;top:32px;width:38px;height:38px;border-radius:50%;justify-content:center;border:1px solid #ffffff66;margin:0;z-index:2}
+  .rhythm-actions .motion span{display:none}
+  .day-heading{padding-right:28px}
+}
+@media(max-width:370px){
+  .breath-cta .micro{display:none}
+  .rhythm-actions .watch{font-size:13px;gap:6px}
+  .day-rail .motion{top:10px;width:32px;height:32px}
+  .day-heading{padding-right:0}
+}
+@media(max-width:760px) and (max-height:660px){
+  .day-heading{padding-top:15px}
+  .day-heading .kicker{font-size:10px;margin-bottom:6px}
+  .day-heading h2{font-size:34px}
+  .day-product{min-height:132px}
+  .day-note{margin-top:3px}
+  .day-rail{margin:14px 0 4px}
+  .day-options button{min-height:40px}
+}

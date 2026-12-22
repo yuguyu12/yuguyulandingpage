@@ -1,0 +1,78 @@
+.day-charts{
+  --dc-tone:#64efc1;--dc-ink:#ff7492;--dc-track:23px;
+  display:grid;grid-template-rows:48px 5px 26px minmax(0,1fr);row-gap:13px;
+  width:100%;min-width:0;height:274px;padding:19px clamp(15px,2vw,25px) 17px;
+  color:#f8f9ff;font:500 15px/1.2 Inter,Arial,sans-serif;letter-spacing:-.02em;
+  background:linear-gradient(134deg,#1f2434de,#0a101aea 74%);border:1px solid #ffffff28;
+  border-radius:20px;box-shadow:inset 0 1px 0 #ffffff09,0 12px 44px #0002;
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);isolation:isolate;
+  font-variant-numeric:tabular-nums;container-type:inline-size
+}
+.day-charts :is(.dc-top,.dc-row,.dc-heading,.dc-reading,.dc-hint,.dc-units){display:flex;align-items:center}
+.day-charts :is(.dc-top,.dc-row){justify-content:space-between;gap:8px;white-space:nowrap}
+.day-charts .dc-heading{gap:9px;font-size:clamp(16px,5cqw,21px);font-weight:560;letter-spacing:-.03em}
+.day-charts .dc-heading .ic{width:1.15em;height:1.15em;color:var(--dc-tone)}
+.day-charts .dc-score{font-size:clamp(33px,10cqw,43px);font-weight:410;letter-spacing:-.05em;line-height:1}
+.day-charts .dc-score small{color:var(--dc-tone);font-size:.6em;letter-spacing:-.025em}
+.day-charts .dc-rail{display:flex;gap:3px;background:#ffffff20;border-radius:5px}
+.day-charts .dc-rail i{width:100%;height:100%;border-radius:inherit;transform-origin:left;background:linear-gradient(90deg,color-mix(in srgb,var(--dc-tone),#000 32%),var(--dc-tone))}
+.day-charts[data-chart=sleep] .dc-rail{background:none}
+.day-charts[data-chart=temperature] .dc-rail{background:none;align-items:center}
+.day-charts[data-chart=temperature] .dc-rail i{height:1px;background:#ffffff24}
+.day-charts .dc-reading{gap:9px;font-size:clamp(13px,3.8cqw,16px);font-weight:540}
+.day-charts .dc-value{color:var(--dc-ink)}
+.day-charts[data-chart=sleep] .dc-value{color:color-mix(in srgb,var(--dc-ink),white 28%)}
+.day-charts .dc-hint{gap:6px;color:#c0c5d0;font-size:clamp(11px,3.5cqw,13px);font-weight:430;letter-spacing:0}
+.day-charts .dc-hint span{font-size:1.3em}
+.day-charts .dc-units{border:1px solid #ffffff29;border-radius:18px;padding:2px;background:#ffffff0d}
+.day-charts .dc-units button{min-width:47px;height:27px;border-radius:16px;font-size:14px;color:#e0e2ea}
+.day-charts .dc-units button[aria-pressed=true]{background:var(--dc-tone);color:#15151c;font-weight:600}
+.day-charts .dc-graph{
+  display:grid;grid-template-columns:29px minmax(0,1fr);gap:11px;
+  padding:0 4px var(--dc-track) 0;user-select:none;min-width:0;min-height:0;font-size:12px;color:#b6becf
+}
+.day-charts[data-chart=sleep] .dc-graph{grid-template-columns:54px minmax(0,1fr)}
+.day-charts .dc-labels,.day-charts .dc-plot{position:relative}
+.day-charts .dc-labels span{position:absolute;right:0;translate:0 -50%;display:flex;gap:6px;align-items:center}
+.day-charts[data-chart=sleep] .dc-labels span{right:auto;left:0}
+.day-charts .dc-labels i{height:6px;width:6px;border-radius:100%}
+.day-charts .dc-plot svg{display:block;width:100%;height:100%;position:absolute;inset:0;color:var(--dc-ink)}
+.day-charts .dc-pointer{
+  width:1px;position:absolute;inset-block:0;left:var(--dc-x);translate:-50% 0;
+  background:linear-gradient(#ffffff26,#ffffffa8 28%,#ffffffa8 74%,#ffffff26)
+}
+.day-charts .dc-pointer:after{
+  content:"";position:absolute;left:50%;top:var(--dc-y);translate:-50% -50%;width:10px;height:10px;
+  background:var(--dc-ink);border:1.5px solid #fff;border-radius:50%;box-shadow:0 0 0 5px color-mix(in srgb,var(--dc-ink),transparent 81%)
+}
+.day-charts .dc-axis{display:flex;position:absolute;left:0;right:0;top:100%;height:var(--dc-track);justify-content:space-between;align-items:end}
+.day-charts .dc-time{
+  position:absolute;bottom:0;left:clamp(20px,var(--dc-x),100% - 20px);translate:-50% 0;color:#fff;
+  font-family:"Plex Mono",monospace;letter-spacing:0;font-weight:500
+}
+.day-charts .dc-plot input{
+  appearance:none;-webkit-appearance:none;position:absolute;left:-10px;top:-4px;
+  margin:0;padding:0;opacity:0;cursor:ew-resize;width:calc(100% + 20px);height:calc(100% + 8px);
+  touch-action:pan-y pinch-zoom
+}
+.day-charts .dc-plot input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:44px}
+.day-charts .dc-plot input::-moz-range-thumb{width:20px;height:44px}
+.day-charts .dc-plot:has(input:focus-visible){outline:2px solid var(--dc-tone);outline-offset:5px;border-radius:4px}
+@media(max-width:760px),(max-height:670px){
+  .day-charts{height:224px;grid-template-rows:39px 4px 26px minmax(0,1fr);row-gap:10px;padding:13px 16px 14px;border-radius:17px;--dc-track:20px}
+  .day-charts .dc-score{font-size:34px}
+  .day-charts .dc-graph{font-size:11px;column-gap:7px}
+}
+@container (max-width:310px){
+  .day-charts .dc-heading{gap:6px}
+  .day-charts .dc-score{font-size:30px}
+  .day-charts .dc-reading{gap:5px}
+  .day-charts .dc-hint{gap:3px}
+  .day-charts .dc-labels span{gap:4px}
+  .day-charts .dc-graph{font-size:11px;column-gap:7px}
+}
+@container (max-width:260px){
+  .day-charts .dc-heading .ic,.day-charts .dc-hint span{display:none}
+  .day-charts .dc-score{font-size:28px}
+  .day-charts .dc-reading{font-size:12px}
+}
