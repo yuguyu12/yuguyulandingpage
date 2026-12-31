@@ -385,13 +385,19 @@ form.addEventListener('submit',async e=>{
   e.preventDefault()
   if(submit.disabled)return
   errorText.textContent=''
+  const name=one('#name').value.trim()
   const email=one('#email').value.trim()
+  const phone=one('#phone').value.trim()
+  if(!name){
+    errorText.textContent='Enter your name.'
+    return
+  }
   if(email.length>254 || !/^[^\s@<>\x00-\x1f]+@([a-z0-9-]+\.)+[a-z]{2,}$/i.test(email)){
     errorText.textContent='Enter a valid email address.'
     return
   }
   submit.disabled=true
-  const data={email,color:colour}
+  const data={name,email,phone,color:colour}
   try{
     const reply=await fetch('https://formspree.io/f/mrppkyky',{
       method:'POST',

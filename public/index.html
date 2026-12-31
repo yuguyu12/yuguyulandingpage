@@ -353,6 +353,20 @@
 <footer>
   <div class="wrap">
     <a href="#overview" class="brand" aria-label="Yuguyu home"><img src="assets/yuguyu.png" alt="Yuguyu" width="432" height="432"></a>
+    <nav class="social-links" aria-label="Social media">
+      <a href="https://www.instagram.com/yuguyuhealth?lqvp=MXJ3aDlxYnJ4bXNjbw==" target="_blank" rel="noopener noreferrer" aria-label="Yuguyu on Instagram">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+        Instagram
+      </a>
+      <a href="https://x.com/yuguyuhealth?s=11" target="_blank" rel="noopener noreferrer" aria-label="Yuguyu on X">
+        <svg class="ic x-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        X
+      </a>
+      <a href="https://www.linkedin.com/company/yuguyuhealth/" target="_blank" rel="noopener noreferrer" aria-label="Yuguyu on LinkedIn">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+        LinkedIn
+      </a>
+    </nav>
     <p>© 2026 Yuguyu</p>
     <button class="privacy-link" aria-haspopup="dialog">Privacy</button>
     <a href="#overview" class="back">Back to top <svg aria-hidden="true" class="ic down"><use href="#down"/></svg></a>
@@ -366,10 +380,14 @@
     <div class="kicker micro">Yuguyu Band</div>
     <h2 id="signup-title">Join the waitlist.</h2>
     <form id="waitlist">
-      <p>Choose your colour and leave an email for launch updates.</p>
+      <p>Choose your colour and share your details for launch updates.</p>
       <div class="options"><div role="group" aria-label="Preferred colour" class="swatches"><button type="button" data-shade="Obsidian" title="Obsidian" aria-label="Obsidian" aria-pressed="true"><span></span></button><button type="button" data-shade="Ember" title="Ember" aria-label="Ember" aria-pressed="false"><span></span></button><button type="button" data-shade="Sand" title="Sand" aria-label="Sand" aria-pressed="false"><span></span></button></div><span class="shade-label">Obsidian</span></div>
+      <label for="name">Full name</label>
+      <input id="name" name="name" type="text" autocomplete="name" maxlength="120" placeholder="Your name" required>
       <label for="email">Email address</label>
       <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required>
+      <label for="phone">Phone number (optional)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+1 555 019 2834">
       <p class="error" role="alert"></p>
       <button class="pill bright submit">Join waitlist <svg aria-hidden="true" class="ic right"><use href="#right"/></svg></button>
       <small>No payment or commitment. We’ll only write with Yuguyu launch updates.</small>
@@ -383,7 +401,7 @@
 <dialog id="privacy" class="modal" aria-labelledby="privacy-title">
   <button class="dismiss" aria-label="Close" data-close><svg aria-hidden="true" class="ic close"><use href="#close"/></svg></button>
   <div class="kicker micro">Yuguyu</div><h2 id="privacy-title">Your privacy</h2>
-  <p>If you join the waitlist, your email address and preferred band colour are submitted through Formspree strictly for launch updates and early access invitations.</p>
+  <p>If you join the waitlist, your name, email address, optional phone number, and preferred band colour are submitted through Formspree strictly for launch updates and early access invitations.</p>
   <p>The app tour uses sample screenshots. This website does not connect to your band or read health data from your phone.</p>
   <p>We use Google Analytics and Microsoft Clarity to understand aggregate traffic and page interactions so we can improve the site.</p>
 </dialog>
